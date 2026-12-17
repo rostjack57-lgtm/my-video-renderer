@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial Black', sans-serif; }
+  body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(circle at top, #1e293b, #090d16);
+    color: #fff; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; padding: 80px; text-align: center;
+  }
+  #progress { position: absolute; top: 0; left: 0; height: 18px; background: #38bdf8; width: 0%; }
+  #badge {
+    background: #38bdf8; color: #090d16; padding: 14px 36px; border-radius: 50px;
+    font-size: 36px; letter-spacing: 2px; margin-bottom: 50px; text-transform: uppercase;
+  }
+  #icon { font-size: 180px; margin-bottom: 50px; display: inline-block; }
+  #headline { font-size: 74px; line-height: 1.2; text-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+  .highlight { color: #facc15; }
+</style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div id="badge">FACT #1</div>
+  <div id="icon">🧠</div>
+  <div id="headline">Your brain burns <span class="highlight">20%</span> of your body's energy.</div>
+
+<script>
+  // Your AI agent replaces this SCENES array for every new video
+  const SCENES = [
+    { start: 0, end: 5, badge: "DID YOU KNOW?", icon: "🤯", text: "Your brain is working <span class='highlight'>non-stop</span> right now." }
+  ];
+
+  window.seekTo = function(sec) {
+    const total = SCENES[SCENES.length - 1].end || 50;
+    document.getElementById('progress').style.width = Math.min(100, (sec / total) * 100) + '%';
+    const cur = SCENES.find(s => sec >= s.start && sec < s.end) || SCENES[SCENES.length - 1];
+    document.getElementById('badge').innerText = cur.badge;
+    document.getElementById('icon').innerText = cur.icon;
+    document.getElementById('headline').innerHTML = cur.text;
+    const bounce = Math.sin((sec - cur.start) * 6) * 12;
+    document.getElementById('icon').style.transform = `translateY(${bounce}px)`;
+  };
+</script>
+</body>
+</html>
