@@ -1,124 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1080, height=1920">
-<title>Octopus Hearts</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 1080px; height: 1920px; background: #001e3c; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
-#canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-#stickman { position: absolute; bottom: 200px; left: 540px; transform: translateX(-50%); z-index: 10; }
-.bento-card {
-  position: absolute; left: 90px; width: 900px;
-  background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
-  border-radius: 24px; padding: 40px; color: #fff;
-  opacity: 0; transform: translateY(50px);
-}
-.bento-card h2 { font-size: 48px; margin-bottom: 20px; color: #4fc3f7; }
-.bento-card p { font-size: 32px; line-height: 1.4; }
-.heart-icon { display: inline-block; width: 40px; height: 40px; background: #ff5252; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+  body { margin: 0; padding: 0; background: #090D16; color: white; font-family: 'Inter', sans-serif; overflow: hidden; }
+  #canvas { width: 720px; height: 1280px; position: relative; perspective: 1200px; overflow: hidden; background: radial-gradient(circle at 50% 50%, #111827 0%, #090D16 100%); }
+  
+  .bg-grid { position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background-image: linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px); background-size: 60px 60px; transform: rotateX(45deg); transition: 0.5s; }
+  
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform-style: preserve-3d; opacity: 0; transition: opacity 0.5s; }
+  
+  .bento-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 28px; padding: 30px; width: 600px; box-shadow: 0 25px 60px rgba(0,0,0,0.6); backdrop-filter: blur(10px); transform: translateZ(50px); margin-bottom: 20px; text-align: center; }
+  
+  .badge { display: inline-block; padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
+  .badge-blue { background: #38BDF8; color: #082F49; }
+  .badge-gold { background: #FACC15; color: #422006; }
+  .badge-purple { background: #A855F7; color: #2E1065; }
+  
+  h1 { font-size: 48px; margin: 0; line-height: 1.2; }
+  p { font-size: 24px; opacity: 0.8; margin-top: 10px; }
+  
+  .stickman { position: absolute; bottom: 100px; transform-style: preserve-3d; }
+  
+  .progress-bar { position: absolute; top: 0; left: 0; height: 6px; background: #38BDF8; width: 0%; z-index: 100; box-shadow: 0 0 10px #38BDF8; }
+
+  /* Animation utils */
+  .spring-in { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s; }
+  
+  #scene1 { opacity: 1; }
 </style>
 </head>
 <body>
-<canvas id="canvas"></canvas>
+<div id="canvas">
+  <div class="progress-bar" id="pb"></div>
+  <div class="bg-grid" id="grid"></div>
+  
+  <!-- Scene 1: Intro -->
+  <div class="scene" id="s1">
+    <div class="bento-card spring-in" id="c1">
+      <div class="badge badge-blue">OCEAN MYSTERY</div>
+      <h1>3 Hearts?</h1>
+      <p>Why do octopuses have so many?</p>
+    </div>
+    <div class="stickman" id="st1">
+      <svg width="200" height="300" viewBox="0 0 200 300">
+        <circle cx="100" cy="50" r="30" fill="white" />
+        <path d="M100 80 L100 200 M100 110 L40 150 M100 110 L160 150 M100 200 L60 280 M100 200 L140 280" stroke="white" stroke-width="8" fill="none" />
+      </svg>
+    </div>
+  </div>
 
-<!-- Stickman SVG -->
-<div id="stickman">
-<svg width="200" height="400" viewBox="0 0 200 400">
-  <circle cx="100" cy="50" r="40" fill="#fff" stroke="#000" stroke-width="4"/>
-  <line x1="100" y1="90" x2="100" y2="250" stroke="#000" stroke-width="6"/>
-  <line x1="100" y1="150" x2="40" y2="200" stroke="#000" stroke-width="6"/>
-  <line x1="100" y1="150" x2="160" y2="200" stroke="#000" stroke-width="6"/>
-  <line x1="100" y1="250" x2="60" y2="380" stroke="#000" stroke-width="6"/>
-  <line x1="100" y1="250" x2="140" y2="380" stroke="#000" stroke-width="6"/>
-</svg>
+  <!-- Scene 2: Gill Hearts -->
+  <div class="scene" id="s2">
+    <div class="bento-card spring-in" id="c2">
+      <div class="badge badge-gold">2 BRANCHIAL HEARTS</div>
+      <h1>Breathing Power</h1>
+      <p>Pumping blood to the gills for oxygen.</p>
+    </div>
+    <div id="gill-viz" style="transform: translateZ(80px)">
+       <svg width="300" height="200" viewBox="0 0 300 200">
+         <rect x="50" y="50" width="80" height="80" rx="10" fill="#EF4444" id="h-left" />
+         <rect x="170" y="50" width="80" height="80" rx="10" fill="#EF4444" id="h-right" />
+       </svg>
+    </div>
+  </div>
+
+  <!-- Scene 3: Systemic Heart -->
+  <div class="scene" id="s3">
+    <div class="bento-card spring-in" id="c3">
+      <div class="badge badge-purple">1 SYSTEMIC HEART</div>
+      <h1>The Big One</h1>
+      <p>Pumping oxygenated blood to the whole body.</p>
+    </div>
+    <div id="main-heart-viz" style="transform: translateZ(100px)">
+       <svg width="200" height="200" viewBox="0 0 200 200">
+         <path d="M100 170 L85 155 A40 40 0 1 1 140 100 A40 40 0 1 1 100 170" fill="#EF4444" />
+       </svg>
+    </div>
+  </div>
+
+  <!-- Scene 4: Blue Blood -->
+  <div class="scene" id="s4">
+    <div class="bento-card spring-in" id="c4">
+      <div class="badge badge-blue">BLUE BLOOD</div>
+      <h1>Hemocyanin</h1>
+      <p>Copper-rich and thick, needing extra pressure!</p>
+    </div>
+    <div style="width:100px; height:100px; background:#38BDF8; border-radius:50%; box-shadow: 0 0 50px #38BDF8; transform: translateZ(120px)"></div>
+  </div>
+
+  <!-- Scene 5: Swimming vs Crawling -->
+  <div class="scene" id="s5">
+    <div class="bento-card spring-in" id="c5">
+      <div class="badge badge-gold">THE CATCH</div>
+      <h1>Swimming is Hard</h1>
+      <p>The main heart stops when they swim!</p>
+    </div>
+    <div class="stickman" id="st5">
+      <svg width="200" height="300" viewBox="0 0 200 300">
+        <circle cx="100" cy="50" r="30" fill="white" />
+        <path d="M100 80 L100 200 M100 110 L160 80 M100 110 L160 140 M100 200 L140 230 M100 200 L140 270" stroke="white" stroke-width="8" fill="none" />
+      </svg>
+    </div>
+  </div>
+
 </div>
 
-<!-- Bento Cards -->
-<div class="bento-card" id="card1" style="top: 400px;">
-  <h2>Why 3 Hearts?</h2>
-  <p>Two pump blood to the gills for oxygen. One sends it to the body.</p>
-</div>
-
-<div class="bento-card" id="card2" style="top: 600px;">
-  <h2>The Swimming Problem</h2>
-  <p>The main heart stops when they swim. That's why they prefer crawling!</p>
-</div>
-
-<div class="bento-card" id="card3" style="top: 800px;">
-  <h2>Blue Blood</h2>
-  <p>Copper-based hemocyanin works better in cold, deep water than our iron-based blood.</p>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-canvas.width = 1080;
-canvas.height = 1920;
-
-let time = 0;
-let bgPhase = 0; // 0: surface, 1: mid-depth, 2: deep sea
-
-function drawBackground(t) {
-  const gradient = ctx.createLinearGradient(0, 0, 0, 1920);
-  
-  if (t < 8) {
-    // Surface light blue
-    gradient.addColorStop(0, '#4fc3f7');
-    gradient.addColorStop(1, '#0288d1');
-  } else if (t < 16) {
-    // Mid-depth teal
-    gradient.addColorStop(0, '#00838f');
-    gradient.addColorStop(1, '#004d40');
-  } else {
-    // Deep sea dark blue
-    gradient.addColorStop(0, '#001e3c');
-    gradient.addColorStop(1, '#000000');
+  function easeOutBack(t) {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   }
-  
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 1080, 1920);
-  
-  // Draw bubbles
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-  for (let i = 0; i < 20; i++) {
-    const x = (i * 50 + t * 10) % 1080;
-    const y = (i * 100 - t * 20) % 1920;
-    ctx.beginPath();
-    ctx.arc(x, y, 5 + Math.sin(t + i) * 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
 
-// GSAP Timeline
-const tl = gsap.timeline({ paused: true });
+  window.seekTo = function(sec) {
+    const pb = document.getElementById('pb');
+    pb.style.width = (sec / 25 * 100) + '%';
+    
+    const scenes = [
+      { id: 's1', start: 0, end: 5 },
+      { id: 's2', start: 5, end: 10 },
+      { id: 's3', start: 10, end: 15 },
+      { id: 's4', start: 15, end: 20 },
+      { id: 's5', start: 20, end: 25 }
+    ];
+    
+    const grid = document.getElementById('grid');
+    grid.style.transform = `rotateX(45deg) translateY(${sec * 20}px)`;
+    
+    scenes.forEach(s => {
+      const el = document.getElementById(s.id);
+      const card = el.querySelector('.bento-card');
+      const viz = el.querySelector('.stickman, div:not(.bento-card)');
+      
+      if (sec >= s.start && sec < s.end) {
+        el.style.opacity = 1;
+        const progress = (sec - s.start) / (s.end - s.start);
+        
+        // Bento card entry/float
+        if (progress < 0.2) {
+          const t = progress / 0.2;
+          const scale = 0.5 + easeOutBack(t) * 0.5;
+          card.style.transform = `translateZ(50px) scale(${scale})`;
+          card.style.opacity = t;
+        } else {
+          const float = Math.sin(sec * 2) * 5;
+          card.style.transform = `translateZ(50px) translateY(${float}px) rotateY(${Math.sin(sec) * 3}deg)`;
+        }
+        
+        // Background color shifts
+        const bgColors = ['#090D16', '#064E3B', '#1E1B4B', '#111827', '#090D16'];
+        const currentBgIdx = Math.floor(sec / 5);
+        document.getElementById('canvas').style.background = bgColors[currentBgIdx];
+        
+        // Viz animation
+        if (viz) {
+          viz.style.transform = `translateZ(100px) rotate(${Math.sin(sec * 3) * 5}deg) scale(${1 + Math.sin(sec) * 0.05})`;
+        }
 
-// Card animations
-tl.to('#card1', { opacity: 1, y: 0, duration: 1 }, 0)
-  .to('#card1', { opacity: 0, y: -50, duration: 0.5 }, 7)
-  .to('#card2', { opacity: 1, y: 0, duration: 1 }, 7.5)
-  .to('#card2', { opacity: 0, y: -50, duration: 0.5 }, 15)
-  .to('#card3', { opacity: 1, y: 0, duration: 1 }, 15.5)
-  .to('#card3', { opacity: 0, y: -50, duration: 0.5 }, 23);
-
-// Stickman wave animation
-tl.to('#stickman', { rotation: 5, duration: 0.5, repeat: -1, yoyo: true }, 0);
-
-function render() {
-  time += 1/60;
-  drawBackground(time);
-  requestAnimationFrame(render);
-}
-
-window.seekTo = function(sec) {
-  time = sec;
-  tl.progress(sec / 25);
-};
-
-render();
-tl.play();
+      } else {
+        el.style.opacity = 0;
+      }
+    });
+    
+    // Heart beating
+    if (sec >= 5 && sec < 10) {
+      const beat = 1 + Math.abs(Math.sin(sec * 10)) * 0.2;
+      document.getElementById('h-left').setAttribute('transform', `scale(${beat})`);
+      document.getElementById('h-right').setAttribute('transform', `scale(${beat})`);
+    }
+  };
 </script>
 </body>
 </html>
