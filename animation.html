@@ -7,371 +7,339 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px; height: 1920px;
-    background: #000;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0a0a1a;
+    font-family: 'Segoe UI', system-ui, sans-serif;
     color: #fff;
     overflow: hidden;
     position: relative;
   }
-  #canvas-container {
+  #scene {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
   }
   #progress-bar {
     position: absolute; top: 0; left: 0;
-    height: 6px; width: 0%;
-    background: linear-gradient(90deg, #ff6600, #ff2d2d, #9900ff);
+    height: 4px; width: 0%;
+    background: linear-gradient(90deg, #ff4444, #ffaa00);
     z-index: 100;
-    transition: width 0.1s linear;
   }
-  .overlay {
+  .caption {
+    position: absolute;
+    font-size: 64px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    text-shadow: 0 0 30px rgba(255,100,0,0.8);
+    width: 100%;
+    left: 0;
+  }
+  #impact-overlay {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: white;
+    opacity: 0;
     pointer-events: none;
-    padding: 80px;
-    z-index: 10;
+    z-index: 50;
   }
-  .caption {
-    font-size: 72px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    text-align: center;
-    line-height: 1.2;
-    text-shadow: 0 0 40px rgba(255,100,0,0.8), 0 0 80px rgba(255,50,0,0.4);
+  #speed-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     opacity: 0;
-    transform: scale(0.8);
-  }
-  .body-text {
-    font-size: 44px;
-    line-height: 1.6;
-    text-align: center;
-    color: rgba(255,255,255,0.9);
-    margin-top: 40px;
-    text-shadow: 0 0 20px rgba(0,0,0,0.8);
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  .number-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #ff6600, #ff2d2d);
-    color: #fff;
-    font-size: 36px;
-    font-weight: 900;
-    padding: 14px 40px;
-    border-radius: 50px;
-    margin-bottom: 50px;
-    letter-spacing: 3px;
-    text-shadow: 0 0 10px rgba(255,255,255,0.5);
-    opacity: 0;
-    transform: scale(0.5);
+    pointer-events: none;
+    z-index: 5;
   }
 </style>
 </head>
 <body>
 
 <div id="progress-bar"></div>
-<div id="canvas-container"></div>
+<div id="impact-overlay"></div>
+<svg id="speed-lines" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="speedGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+  <g id="lines"></g>
+</svg>
 
-<div class="overlay" id="overlay-0">
-  <div class="caption" id="caption-0">How Black Holes Warp Time</div>
-  <div class="body-text" id="body-0">Three mind-blowing facts</div>
-</div>
+<svg id="scene" viewBox="0 0 1080 1920">
+  <defs>
+    <!-- Moon glow -->
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffee"/>
+      <stop offset="60%" stop-color="#ffffcc"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <!-- Sword glow -->
+    <filter id="swordGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Spark filter -->
+    <filter id="sparkGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Background gradient -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a2e"/>
+      <stop offset="50%" stop-color="#1a1a3e"/>
+      <stop offset="100%" stop-color="#2a1a2e"/>
+    </linearGradient>
+  </defs>
 
-<div class="overlay" id="overlay-1">
-  <div class="number-badge" id="badge-1">FACT #1</div>
-  <div class="caption" id="caption-1">Time Dilation</div>
-  <div class="body-text" id="body-1">Near a black hole, time slows down dramatically. One hour here could mean years back on Earth.</div>
-</div>
+  <!-- Sky -->
+  <rect width="1080" height="1920" fill="url(#skyGrad)"/>
 
-<div class="overlay" id="overlay-2">
-  <div class="caption" id="caption-2">Einstein Was Right</div>
-  <div class="body-text" id="body-2">This isn't science fiction — it's general relativity in action.</div>
-</div>
+  <!-- Stars -->
+  <g id="stars"></g>
 
-<div class="overlay" id="overlay-3">
-  <div class="number-badge" id="badge-3">FACT #2</div>
-  <div class="caption" id="caption-3">The Accretion Disk</div>
-  <div class="body-text" id="body-3">Matter spirals in at near light speed, creating the brightest objects in the universe.</div>
-</div>
+  <!-- Moon -->
+  <circle cx="850" cy="200" r="80" fill="url(#moonGlow)" opacity="0.8"/>
+  <circle cx="850" cy="200" r="50" fill="#ffffee" opacity="0.9"/>
 
-<div class="overlay" id="overlay-4">
-  <div class="caption" id="caption-4">Outshining Galaxies</div>
-  <div class="body-text" id="body-4">Heated to millions of degrees, these disks outshine entire galaxies.</div>
-</div>
+  <!-- City skyline -->
+  <g id="skyline" fill="#0d0d1a">
+    <rect x="0" y="1200" width="120" height="720"/>
+    <rect x="100" y="1100" width="80" height="820"/>
+    <rect x="160" y="1250" width="100" height="670"/>
+    <rect x="240" y="1150" width="90" height="770"/>
+    <rect x="310" y="1200" width="110" height="720"/>
+    <rect x="400" y="1100" width="70" height="820"/>
+    <rect x="450" y="1250" width="100" height="670"/>
+    <rect x="530" y="1150" width="80" height="770"/>
+    <rect x="590" y="1200" width="120" height="720"/>
+    <rect x="690" y="1100" width="90" height="820"/>
+    <rect x="760" y="1250" width="100" height="670"/>
+    <rect x="840" y="1150" width="110" height="770"/>
+    <rect x="930" y="1200" width="150" height="720"/>
+  </g>
 
-<div class="overlay" id="overlay-5">
-  <div class="number-badge" id="badge-5">FACT #3</div>
-  <div class="caption" id="caption-5">Spaghettification</div>
-  <div class="body-text" id="body-5">Fall in, and extreme gravity stretches you into a thin strand of atoms.</div>
-</div>
+  <!-- Rooftop -->
+  <g id="rooftop">
+    <rect x="0" y="1400" width="1080" height="520" fill="#1a1a2a"/>
+    <rect x="0" y="1400" width="1080" height="20" fill="#2a2a3a"/>
+    <!-- Roof details -->
+    <rect x="50" y="1350" width="60" height="50" fill="#151525"/>
+    <rect x="900" y="1370" width="40" height="30" fill="#151525"/>
+    <!-- Railing -->
+    <line x1="0" y1="1380" x2="1080" y2="1380" stroke="#3a3a4a" stroke-width="4"/>
+    <line x1="100" y1="1380" x2="100" y2="1420" stroke="#3a3a4a" stroke-width="3"/>
+    <line x1="300" y1="1380" x2="300" y2="1420" stroke="#3a3a4a" stroke-width="3"/>
+    <line x1="500" y1="1380" x2="500" y2="1420" stroke="#3a3a4a" stroke-width="3"/>
+    <line x1="700" y1="1380" x2="700" y2="1420" stroke="#3a3a4a" stroke-width="3"/>
+    <line x1="900" y1="1380" x2="900" y2="1420" stroke="#3a3a4a" stroke-width="3"/>
+  </g>
 
-<div class="overlay" id="overlay-6">
-  <div class="caption" id="caption-6">Space & Time Bend</div>
-  <div class="body-text" id="body-6">Black holes prove space and time are not fixed — they warp around the most extreme objects in the cosmos.</div>
-</div>
+  <!-- Stickman 1 (Red) -->
+  <g id="stickman1" transform="translate(300, 1100)">
+    <!-- Head -->
+    <circle id="s1-head" cx="0" cy="-80" r="20" fill="none" stroke="#ff4444" stroke-width="4"/>
+    <!-- Eyes -->
+    <circle id="s1-eye-l" cx="-7" cy="-85" r="3" fill="#ff4444"/>
+    <circle id="s1-eye-r" cx="7" cy="-85" r="3" fill="#ff4444"/>
+    <!-- Mouth -->
+    <path id="s1-mouth" d="M -8 -70 Q 0 -65 8 -70" fill="none" stroke="#ff4444" stroke-width="2"/>
+    <!-- Torso -->
+    <line id="s1-torso" x1="0" y1="-60" x2="0" y2="0" stroke="#ff4444" stroke-width="4"/>
+    <!-- Left arm -->
+    <g id="s1-leftArm">
+      <line x1="0" y1="-50" x2="-30" y2="-20" stroke="#ff4444" stroke-width="3"/>
+    </g>
+    <!-- Right arm (sword arm) -->
+    <g id="s1-rightArm">
+      <line x1="0" y1="-50" x2="40" y2="-30" stroke="#ff4444" stroke-width="3"/>
+      <!-- Sword -->
+      <g id="s1-sword" transform="translate(40, -30)">
+        <line x1="0" y1="0" x2="60" y2="-40" stroke="#ffffff" stroke-width="3" filter="url(#swordGlow)"/>
+        <line x1="0" y1="0" x2="10" y2="5" stroke="#ffaa00" stroke-width="4"/>
+      </g>
+    </g>
+    <!-- Left leg -->
+    <g id="s1-leftLeg">
+      <line x1="0" y1="0" x2="-20" y2="60" stroke="#ff4444" stroke-width="3"/>
+    </g>
+    <!-- Right leg -->
+    <g id="s1-rightLeg">
+      <line x1="0" y1="0" x2="20" y2="60" stroke="#ff4444" stroke-width="3"/>
+    </g>
+  </g>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Stickman 2 (Blue) -->
+  <g id="stickman2" transform="translate(700, 1100)">
+    <!-- Head -->
+    <circle id="s2-head" cx="0" cy="-80" r="20" fill="none" stroke="#4488ff" stroke-width="4"/>
+    <!-- Eyes -->
+    <circle id="s2-eye-l" cx="-7" cy="-85" r="3" fill="#4488ff"/>
+    <circle id="s2-eye-r" cx="7" cy="-85" r="3" fill="#4488ff"/>
+    <!-- Mouth -->
+    <path id="s2-mouth" d="M -8 -70 Q 0 -65 8 -70" fill="none" stroke="#4488ff" stroke-width="2"/>
+    <!-- Torso -->
+    <line id="s2-torso" x1="0" y1="-60" x2="0" y2="0" stroke="#4488ff" stroke-width="4"/>
+    <!-- Left arm (sword arm) -->
+    <g id="s2-leftArm">
+      <line x1="0" y1="-50" x2="-40" y2="-30" stroke="#4488ff" stroke-width="3"/>
+      <!-- Sword -->
+      <g id="s2-sword" transform="translate(-40, -30)">
+        <line x1="0" y1="0" x2="-60" y2="-40" stroke="#ffffff" stroke-width="3" filter="url(#swordGlow)"/>
+        <line x1="0" y1="0" x2="-10" y2="5" stroke="#44aaff" stroke-width="4"/>
+      </g>
+    </g>
+    <!-- Right arm -->
+    <g id="s2-rightArm">
+      <line x1="0" y1="-50" x2="30" y2="-20" stroke="#4488ff" stroke-width="3"/>
+    </g>
+    <!-- Left leg -->
+    <g id="s2-leftLeg">
+      <line x1="0" y1="0" x2="-20" y2="60" stroke="#4488ff" stroke-width="3"/>
+    </g>
+    <!-- Right leg -->
+    <g id="s2-rightLeg">
+      <line x1="0" y1="0" x2="20" y2="60" stroke="#4488ff" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Sparks container -->
+  <g id="sparks" filter="url(#sparkGlow)"></g>
+
+  <!-- Captions -->
+  <text class="caption" id="caption-0" x="540" y="300">ROOFTOP DUEL</text>
+  <text class="caption" id="caption-1" x="540" y="300">STEEL MEETS STEEL</text>
+  <text class="caption" id="caption-2" x="540" y="300">ONE FINAL CLASH</text>
+  <text class="caption" id="caption-3" x="540" y="300">ONLY ONE WALKS AWAY</text>
+</svg>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
-// Scene setup
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, 1080/1920, 0.1, 2000);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(1080, 1920);
-renderer.setPixelRatio(1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
-document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-// Stars
-const starsGeometry = new THREE.BufferGeometry();
-const starsCount = 3000;
-const starsPositions = new Float32Array(starsCount * 3);
-const starsSizes = new Float32Array(starsCount);
-for (let i = 0; i < starsCount; i++) {
-  starsPositions[i*3] = (Math.random() - 0.5) * 1000;
-  starsPositions[i*3+1] = (Math.random() - 0.5) * 1000;
-  starsPositions[i*3+2] = (Math.random() - 0.5) * 1000;
-  starsSizes[i] = Math.random() * 2 + 0.5;
-}
-starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPositions, 3));
-starsGeometry.setAttribute('size', new THREE.BufferAttribute(starsSizes, 1));
-
-const starsMaterial = new THREE.PointsMaterial({
-  color: 0xffffff,
-  size: 1.5,
-  transparent: true,
-  opacity: 0.8,
-  sizeAttenuation: true
-});
-const stars = new THREE.Points(starsGeometry, starsMaterial);
-scene.add(stars);
-
-// Black hole (sphere with shader)
-const blackHoleGeometry = new THREE.SphereGeometry(3, 64, 64);
-const blackHoleMaterial = new THREE.ShaderMaterial({
-  uniforms: {
-    time: { value: 0 },
-    color1: { value: new THREE.Color(0x000000) },
-    color2: { value: new THREE.Color(0x110022) }
-  },
-  vertexShader: `
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    void main() {
-      vNormal = normalize(normalMatrix * normal);
-      vPosition = position;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
-  fragmentShader: `
-    uniform float time;
-    uniform vec3 color1;
-    uniform vec3 color2;
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    void main() {
-      float gradient = dot(vNormal, vec3(0.0, 0.0, 1.0));
-      vec3 color = mix(color1, color2, gradient * 0.5 + 0.5);
-      float glow = pow(1.0 - abs(gradient), 3.0);
-      color += vec3(0.5, 0.1, 0.0) * glow * 0.5;
-      gl_FragColor = vec4(color, 1.0);
-    }
-  `
-});
-const blackHole = new THREE.Mesh(blackHoleGeometry, blackHoleMaterial);
-scene.add(blackHole);
-
-// Accretion disk
-const diskGeometry = new THREE.RingGeometry(4, 12, 128, 8);
-const diskMaterial = new THREE.ShaderMaterial({
-  uniforms: {
-    time: { value: 0 },
-    innerColor: { value: new THREE.Color(0xff6600) },
-    outerColor: { value: new THREE.Color(0x9900ff) }
-  },
-  vertexShader: `
-    varying vec2 vUv;
-    varying vec3 vPosition;
-    void main() {
-      vUv = uv;
-      vPosition = position;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
-  fragmentShader: `
-    uniform float time;
-    uniform vec3 innerColor;
-    uniform vec3 outerColor;
-    varying vec2 vUv;
-    varying vec3 vPosition;
-    void main() {
-      float dist = length(vPosition.xy) / 12.0;
-      vec3 color = mix(innerColor, outerColor, dist);
-      float spiral = sin(atan(vPosition.y, vPosition.x) * 5.0 + time * 2.0) * 0.5 + 0.5;
-      color *= 0.7 + spiral * 0.3;
-      float alpha = smoothstep(1.0, 0.3, dist) * 0.8;
-      gl_FragColor = vec4(color, alpha);
-    }
-  `,
-  transparent: true,
-  side: THREE.DoubleSide
-});
-const disk = new THREE.Mesh(diskGeometry, diskMaterial);
-disk.rotation.x = Math.PI * 0.4;
-scene.add(disk);
-
-// Particle system for accretion disk
-const particleCount = 2000;
-const particleGeometry = new THREE.BufferGeometry();
-const particlePositions = new Float32Array(particleCount * 3);
-const particleColors = new Float32Array(particleCount * 3);
-const particleSizes = new Float32Array(particleCount);
-
-for (let i = 0; i < particleCount; i++) {
-  const angle = Math.random() * Math.PI * 2;
-  const radius = 4 + Math.random() * 8;
-  particlePositions[i*3] = Math.cos(angle) * radius;
-  particlePositions[i*3+1] = (Math.random() - 0.5) * 0.5;
-  particlePositions[i*3+2] = Math.sin(angle) * radius;
-  
-  const t = (radius - 4) / 8;
-  particleColors[i*3] = 1.0 - t * 0.5;
-  particleColors[i*3+1] = 0.3 + t * 0.2;
-  particleColors[i*3+2] = t * 0.8;
-  
-  particleSizes[i] = Math.random() * 2 + 0.5;
+// Generate stars
+const starsGroup = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+  const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  star.setAttribute('cx', Math.random() * 1080);
+  star.setAttribute('cy', Math.random() * 1200);
+  star.setAttribute('r', Math.random() * 2 + 0.5);
+  star.setAttribute('fill', '#ffffff');
+  star.setAttribute('opacity', Math.random() * 0.8 + 0.2);
+  starsGroup.appendChild(star);
 }
 
-particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
-particleGeometry.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
+// Generate speed lines
+const linesGroup = document.getElementById('lines');
+for (let i = 0; i < 20; i++) {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', Math.random() * 1080);
+  line.setAttribute('y1', Math.random() * 1920);
+  line.setAttribute('x2', Math.random() * 1080);
+  line.setAttribute('y2', Math.random() * 1920);
+  line.setAttribute('stroke', 'url(#speedGrad)');
+  line.setAttribute('stroke-width', Math.random() * 3 + 1);
+  linesGroup.appendChild(line);
+}
 
-const particleMaterial = new THREE.PointsMaterial({
-  size: 0.8,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.7,
-  blending: THREE.AdditiveBlending,
-  sizeAttenuation: true
-});
-const particles = new THREE.Points(particleGeometry, particleMaterial);
-particles.rotation.x = Math.PI * 0.4;
-scene.add(particles);
+const TOTAL_DURATION = 15;
+const sparkGroup = document.getElementById('sparks');
 
-// Lighting
-const ambientLight = new THREE.AmbientLight(0x333355, 0.5);
-scene.add(ambientLight);
+function createSparks(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    spark.setAttribute('cx', x);
+    spark.setAttribute('cy', y);
+    spark.setAttribute('r', Math.random() * 3 + 1);
+    spark.setAttribute('fill', Math.random() > 0.5 ? '#ffaa00' : '#ffffff');
+    sparkGroup.appendChild(spark);
+    
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 80 + 40;
+    gsap.to(spark, {
+      attr: {
+        cx: x + Math.cos(angle) * distance,
+        cy: y + Math.sin(angle) * distance
+      },
+      opacity: 0,
+      duration: 0.4 + Math.random() * 0.3,
+      onComplete: () => spark.remove()
+    });
+  }
+}
 
-const pointLight1 = new THREE.PointLight(0xff6600, 2, 50);
-pointLight1.position.set(10, 5, 10);
-scene.add(pointLight1);
-
-const pointLight2 = new THREE.PointLight(0x9900ff, 1.5, 50);
-pointLight2.position.set(-10, -5, -10);
-scene.add(pointLight2);
-
-// Camera position
-camera.position.set(0, 2, 20);
-camera.lookAt(0, 0, 0);
-
-// Animation timeline
-const TOTAL_DURATION = 50;
-let currentTime = 0;
-
-// GSAP timeline for scenes
+// Main timeline
 const timeline = gsap.timeline({ paused: true });
 
-// Scene 0: Intro (0-4s)
-timeline.to('#caption-0', { opacity: 1, scale: 1, duration: 1, ease: 'power2.out' }, 0);
-timeline.to('#body-0', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.5);
-timeline.to(camera.position, { x: 0, y: 2, z: 20, duration: 4, ease: 'none' }, 0);
+// Scene 0: Intro (0-2s)
+timeline.to('#caption-0', { opacity: 1, duration: 0.5 }, 0);
+timeline.to('#stickman1', { attr: { transform: 'translate(300px, 1100px)' }, duration: 0.5 }, 0);
+timeline.to('#stickman2', { attr: { transform: 'translate(700px, 1100px)' }, duration: 0.5 }, 0);
 
-// Scene 1: Fact 1 (4-12s)
-timeline.to('#caption-0', { opacity: 0, scale: 0.8, duration: 0.5 }, 4);
-timeline.to('#body-0', { opacity: 0, y: 30, duration: 0.5 }, 4);
-timeline.to('#badge-1', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 4.5);
-timeline.to('#caption-1', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 5);
-timeline.to('#body-1', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 5.5);
-timeline.to(camera.position, { x: 5, y: 3, z: 15, duration: 8, ease: 'none' }, 4);
+// Scene 1: Approach (2-4s)
+timeline.to('#caption-0', { opacity: 0, duration: 0.3 }, 2);
+timeline.to('#stickman1', { attr: { transform: 'translate(400px, 1100px)' }, duration: 2 }, 2);
+timeline.to('#stickman2', { attr: { transform: 'translate(600px, 1100px)' }, duration: 2 }, 2);
+timeline.to('#s1-rightArm', { rotate: -30, transformOrigin: '0 -50', duration: 0.5 }, 2);
+timeline.to('#s2-leftArm', { rotate: 30, transformOrigin: '0 -50', duration: 0.5 }, 2);
 
-// Scene 2: Einstein (12-18s)
-timeline.to('#badge-1', { opacity: 0, scale: 0.5, duration: 0.5 }, 12);
-timeline.to('#caption-1', { opacity: 0, scale: 0.8, duration: 0.5 }, 12);
-timeline.to('#body-1', { opacity: 0, y: 30, duration: 0.5 }, 12);
-timeline.to('#caption-2', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 12.5);
-timeline.to('#body-2', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 13);
-timeline.to(camera.position, { x: -3, y: 5, z: 12, duration: 6, ease: 'none' }, 12);
+// Scene 2: First clash (4-6s)
+timeline.to('#caption-1', { opacity: 1, duration: 0.3 }, 4);
+timeline.to('#stickman1', { attr: { transform: 'translate(450px, 1100px)' }, duration: 0.5 }, 4);
+timeline.to('#stickman2', { attr: { transform: 'translate(550px, 1100px)' }, duration: 0.5 }, 4);
+timeline.to('#s1-rightArm', { rotate: 45, transformOrigin: '0 -50', duration: 0.3 }, 4);
+timeline.to('#s2-leftArm', { rotate: -45, transformOrigin: '0 -50', duration: 0.3 }, 4);
+timeline.to('#impact-overlay', { opacity: 0.3, duration: 0.1 }, 4.3);
+timeline.to('#impact-overlay', { opacity: 0, duration: 0.2 }, 4.4);
+timeline.call(() => createSparks(500, 1050, 15), [], 4.3);
 
-// Scene 3: Fact 2 (18-26s)
-timeline.to('#caption-2', { opacity: 0, scale: 0.8, duration: 0.5 }, 18);
-timeline.to('#body-2', { opacity: 0, y: 30, duration: 0.5 }, 18);
-timeline.to('#badge-3', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 18.5);
-timeline.to('#caption-3', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 19);
-timeline.to('#body-3', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 19.5);
-timeline.to(camera.position, { x: 0, y: 8, z: 18, duration: 8, ease: 'none' }, 18);
+// Scene 3: Dodge and spin (6-9s)
+timeline.to('#caption-1', { opacity: 0, duration: 0.3 }, 6);
+timeline.to('#stickman1', { attr: { transform: 'translate(350px, 1100px)' }, duration: 0.5 }, 6);
+timeline.to('#stickman2', { attr: { transform: 'translate(650px, 1100px)' }, duration: 0.5 }, 6);
+timeline.to('#s1-rightArm', { rotate: -60, transformOrigin: '0 -50', duration: 0.5 }, 6);
+timeline.to('#s2-leftArm', { rotate: 60, transformOrigin: '0 -50', duration: 0.5 }, 6);
+timeline.to('#stickman1', { attr: { transform: 'translate(480px, 1050px)' }, duration: 1, ease: 'power2.inOut' }, 7);
+timeline.to('#stickman2', { attr: { transform: 'translate(520px, 1050px)' }, duration: 1, ease: 'power2.inOut' }, 7);
+timeline.to('#speed-lines', { opacity: 0.5, duration: 0.3 }, 7.5);
+timeline.to('#speed-lines', { opacity: 0, duration: 0.5 }, 8);
+timeline.call(() => createSparks(500, 1000, 20), [], 7.8);
 
-// Scene 4: Outshining (26-32s)
-timeline.to('#badge-3', { opacity: 0, scale: 0.5, duration: 0.5 }, 26);
-timeline.to('#caption-3', { opacity: 0, scale: 0.8, duration: 0.5 }, 26);
-timeline.to('#body-3', { opacity: 0, y: 30, duration: 0.5 }, 26);
-timeline.to('#caption-4', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 26.5);
-timeline.to('#body-4', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 27);
-timeline.to(camera.position, { x: 8, y: 4, z: 10, duration: 6, ease: 'none' }, 26);
+// Scene 4: Final clash (9-12s)
+timeline.to('#caption-2', { opacity: 1, duration: 0.3 }, 9);
+timeline.to('#stickman1', { attr: { transform: 'translate(420px, 1100px)' }, duration: 0.5 }, 9);
+timeline.to('#stickman2', { attr: { transform: 'translate(580px, 1100px)' }, duration: 0.5 }, 9);
+timeline.to('#s1-rightArm', { rotate: 90, transformOrigin: '0 -50', duration: 0.4 }, 10);
+timeline.to('#s2-leftArm', { rotate: -90, transformOrigin: '0 -50', duration: 0.4 }, 10);
+timeline.to('#impact-overlay', { opacity: 0.5, duration: 0.1 }, 10.5);
+timeline.to('#impact-overlay', { opacity: 0, duration: 0.3 }, 10.6);
+timeline.call(() => createSparks(500, 1050, 25), [], 10.5);
+timeline.to('#stickman2', { attr: { transform: 'translate(650px, 1200px)' }, duration: 0.5, ease: 'power2.in' }, 11);
 
-// Scene 5: Fact 3 (32-40s)
-timeline.to('#caption-4', { opacity: 0, scale: 0.8, duration: 0.5 }, 32);
-timeline.to('#body-4', { opacity: 0, y: 30, duration: 0.5 }, 32);
-timeline.to('#badge-5', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 32.5);
-timeline.to('#caption-5', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 33);
-timeline.to('#body-5', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 33.5);
-timeline.to(camera.position, { x: -5, y: 2, z: 8, duration: 8, ease: 'none' }, 32);
-
-// Scene 6: Outro (40-50s)
-timeline.to('#badge-5', { opacity: 0, scale: 0.5, duration: 0.5 }, 40);
-timeline.to('#caption-5', { opacity: 0, scale: 0.8, duration: 0.5 }, 40);
-timeline.to('#body-5', { opacity: 0, y: 30, duration: 0.5 }, 40);
-timeline.to('#caption-6', { opacity: 1, scale: 1, duration: 1, ease: 'power2.out' }, 40.5);
-timeline.to('#body-6', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 41);
-timeline.to(camera.position, { x: 0, y: 0, z: 25, duration: 10, ease: 'none' }, 40);
+// Scene 5: Victory (12-15s)
+timeline.to('#caption-2', { opacity: 0, duration: 0.3 }, 12);
+timeline.to('#caption-3', { opacity: 1, duration: 0.5 }, 12);
+timeline.to('#stickman1', { attr: { transform: 'translate(500px, 1100px)' }, duration: 0.5 }, 12);
+timeline.to('#s1-rightArm', { rotate: 45, transformOrigin: '0 -50', duration: 0.5 }, 12);
+timeline.to('#stickman2', { attr: { transform: 'translate(700px, 1300px)' }, duration: 0.5, ease: 'power2.in' }, 12);
+timeline.to('#caption-3', { opacity: 0, duration: 0.5 }, 14);
 
 // Seek function
 window.seekTo = function(sec) {
-  currentTime = sec;
-  timeline.progress(sec / TOTAL_DURATION);
+  const progress = sec / TOTAL_DURATION;
+  timeline.progress(progress);
   
-  const pct = (sec / TOTAL_DURATION) * 100;
-  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-bar').style.width = (progress * 100) + '%';
 };
 
-// Animation loop
-function animate() {
-  requestAnimationFrame(animate);
-  
-  // Rotate disk and particles
-  disk.rotation.z += 0.005;
-  particles.rotation.z += 0.008;
-  
-  // Update shader uniforms
-  blackHoleMaterial.uniforms.time.value += 0.016;
-  diskMaterial.uniforms.time.value += 0.016;
-  
-  // Rotate stars slowly
-  stars.rotation.y += 0.0002;
-  
-  renderer.render(scene, camera);
-}
-
-animate();
-
-// Start animation
+// Initialize
 window.seekTo(0);
 </script>
 </body>
