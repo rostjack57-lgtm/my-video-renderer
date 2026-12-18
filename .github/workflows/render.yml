@@ -5,6 +5,10 @@ on:
       - 'animation.html'
       - 'script.txt'
 
+concurrency:
+  group: render-video
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -18,7 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Cache Playwright Browsers
         id: playwright-cache
