@@ -1,174 +1,239 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-<style>
-  body { margin: 0; padding: 0; background: #090D16; color: white; font-family: 'Inter', sans-serif; overflow: hidden; }
-  #canvas { width: 720px; height: 1280px; position: relative; perspective: 1200px; overflow: hidden; background: radial-gradient(circle at 50% 50%, #111827 0%, #090D16 100%); }
-  
-  .bg-grid { position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background-image: linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px); background-size: 60px 60px; transform: rotateX(45deg); transition: 0.5s; }
-  
-  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform-style: preserve-3d; opacity: 0; transition: opacity 0.5s; }
-  
-  .bento-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 28px; padding: 30px; width: 600px; box-shadow: 0 25px 60px rgba(0,0,0,0.6); backdrop-filter: blur(10px); transform: translateZ(50px); margin-bottom: 20px; text-align: center; }
-  
-  .badge { display: inline-block; padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
-  .badge-blue { background: #38BDF8; color: #082F49; }
-  .badge-gold { background: #FACC15; color: #422006; }
-  .badge-purple { background: #A855F7; color: #2E1065; }
-  
-  h1 { font-size: 48px; margin: 0; line-height: 1.2; }
-  p { font-size: 24px; opacity: 0.8; margin-top: 10px; }
-  
-  .stickman { position: absolute; bottom: 100px; transform-style: preserve-3d; }
-  
-  .progress-bar { position: absolute; top: 0; left: 0; height: 6px; background: #38BDF8; width: 0%; z-index: 100; box-shadow: 0 0 10px #38BDF8; }
-
-  /* Animation utils */
-  .spring-in { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s; }
-  
-  #scene1 { opacity: 1; }
-</style>
+    <style>
+        :root {
+            --bg: #090D16;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --border: 1px solid rgba(255, 255, 255, 0.14);
+            --accent: #38BDF8;
+            --accent-2: #FACC15;
+            --accent-3: #A855F7;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 720px;
+            height: 1280px;
+            background: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #viewport {
+            width: 720px;
+            height: 1280px;
+            position: relative;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            transition: background 1s ease;
+        }
+        .grid {
+            position: absolute;
+            width: 200%; height: 200%;
+            top: -50%; left: -50%;
+            background-image: radial-gradient(circle, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotateX(60deg) translateZ(-100px);
+            opacity: 0.5;
+        }
+        .progress-bar {
+            position: absolute;
+            top: 40px; left: 60px; right: 60px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+        }
+        .bento-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: var(--card-bg);
+            border: var(--border);
+            border-radius: 28px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            margin-bottom: 20px;
+            width: 100%;
+            transform: translateZ(50px);
+            opacity: 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .title { font-size: 48px; font-weight: 800; line-height: 1.1; margin: 0; }
+        .text { font-size: 24px; opacity: 0.8; margin-top: 15px; }
+        
+        #octopus-stickman {
+            position: absolute;
+            bottom: 100px;
+            width: 400px;
+            height: 400px;
+            z-index: 10;
+        }
+        
+        .heart {
+            fill: #ff4d4d;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.8));
+        }
+        
+        .blood-stream {
+            stroke-width: 4;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+    </style>
 </head>
 <body>
-<div id="canvas">
-  <div class="progress-bar" id="pb"></div>
-  <div class="bg-grid" id="grid"></div>
-  
-  <!-- Scene 1: Intro -->
-  <div class="scene" id="s1">
-    <div class="bento-card spring-in" id="c1">
-      <div class="badge badge-blue">OCEAN MYSTERY</div>
-      <h1>3 Hearts?</h1>
-      <p>Why do octopuses have so many?</p>
-    </div>
-    <div class="stickman" id="st1">
-      <svg width="200" height="300" viewBox="0 0 200 300">
-        <circle cx="100" cy="50" r="30" fill="white" />
-        <path d="M100 80 L100 200 M100 110 L40 150 M100 110 L160 150 M100 200 L60 280 M100 200 L140 280" stroke="white" stroke-width="8" fill="none" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- Scene 2: Gill Hearts -->
-  <div class="scene" id="s2">
-    <div class="bento-card spring-in" id="c2">
-      <div class="badge badge-gold">2 BRANCHIAL HEARTS</div>
-      <h1>Breathing Power</h1>
-      <p>Pumping blood to the gills for oxygen.</p>
-    </div>
-    <div id="gill-viz" style="transform: translateZ(80px)">
-       <svg width="300" height="200" viewBox="0 0 300 200">
-         <rect x="50" y="50" width="80" height="80" rx="10" fill="#EF4444" id="h-left" />
-         <rect x="170" y="50" width="80" height="80" rx="10" fill="#EF4444" id="h-right" />
-       </svg>
-    </div>
-  </div>
-
-  <!-- Scene 3: Systemic Heart -->
-  <div class="scene" id="s3">
-    <div class="bento-card spring-in" id="c3">
-      <div class="badge badge-purple">1 SYSTEMIC HEART</div>
-      <h1>The Big One</h1>
-      <p>Pumping oxygenated blood to the whole body.</p>
-    </div>
-    <div id="main-heart-viz" style="transform: translateZ(100px)">
-       <svg width="200" height="200" viewBox="0 0 200 200">
-         <path d="M100 170 L85 155 A40 40 0 1 1 140 100 A40 40 0 1 1 100 170" fill="#EF4444" />
-       </svg>
-    </div>
-  </div>
-
-  <!-- Scene 4: Blue Blood -->
-  <div class="scene" id="s4">
-    <div class="bento-card spring-in" id="c4">
-      <div class="badge badge-blue">BLUE BLOOD</div>
-      <h1>Hemocyanin</h1>
-      <p>Copper-rich and thick, needing extra pressure!</p>
-    </div>
-    <div style="width:100px; height:100px; background:#38BDF8; border-radius:50%; box-shadow: 0 0 50px #38BDF8; transform: translateZ(120px)"></div>
-  </div>
-
-  <!-- Scene 5: Swimming vs Crawling -->
-  <div class="scene" id="s5">
-    <div class="bento-card spring-in" id="c5">
-      <div class="badge badge-gold">THE CATCH</div>
-      <h1>Swimming is Hard</h1>
-      <p>The main heart stops when they swim!</p>
-    </div>
-    <div class="stickman" id="st5">
-      <svg width="200" height="300" viewBox="0 0 200 300">
-        <circle cx="100" cy="50" r="30" fill="white" />
-        <path d="M100 80 L100 200 M100 110 L160 80 M100 110 L160 140 M100 200 L140 230 M100 200 L140 270" stroke="white" stroke-width="8" fill="none" />
-      </svg>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  function easeOutBack(t) {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  }
-
-  window.seekTo = function(sec) {
-    const pb = document.getElementById('pb');
-    pb.style.width = (sec / 25 * 100) + '%';
-    
-    const scenes = [
-      { id: 's1', start: 0, end: 5 },
-      { id: 's2', start: 5, end: 10 },
-      { id: 's3', start: 10, end: 15 },
-      { id: 's4', start: 15, end: 20 },
-      { id: 's5', start: 20, end: 25 }
-    ];
-    
-    const grid = document.getElementById('grid');
-    grid.style.transform = `rotateX(45deg) translateY(${sec * 20}px)`;
-    
-    scenes.forEach(s => {
-      const el = document.getElementById(s.id);
-      const card = el.querySelector('.bento-card');
-      const viz = el.querySelector('.stickman, div:not(.bento-card)');
-      
-      if (sec >= s.start && sec < s.end) {
-        el.style.opacity = 1;
-        const progress = (sec - s.start) / (s.end - s.start);
+    <div id="viewport">
+        <div id="bg" class="background">
+            <div class="grid"></div>
+        </div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
         
-        // Bento card entry/float
-        if (progress < 0.2) {
-          const t = progress / 0.2;
-          const scale = 0.5 + easeOutBack(t) * 0.5;
-          card.style.transform = `translateZ(50px) scale(${scale})`;
-          card.style.opacity = t;
-        } else {
-          const float = Math.sin(sec * 2) * 5;
-          card.style.transform = `translateZ(50px) translateY(${float}px) rotateY(${Math.sin(sec) * 3}deg)`;
-        }
-        
-        // Background color shifts
-        const bgColors = ['#090D16', '#064E3B', '#1E1B4B', '#111827', '#090D16'];
-        const currentBgIdx = Math.floor(sec / 5);
-        document.getElementById('canvas').style.background = bgColors[currentBgIdx];
-        
-        // Viz animation
-        if (viz) {
-          viz.style.transform = `translateZ(100px) rotate(${Math.sin(sec * 3) * 5}deg) scale(${1 + Math.sin(sec) * 0.05})`;
+        <div class="bento-container">
+            <div id="scene-1" class="card" style="margin-top: 200px;">
+                <div class="badge" style="background: var(--accent);">Evolutionary Marvel</div>
+                <h1 class="title">3 HEARTS?</h1>
+                <p class="text">Why does an <span style="color:var(--accent-2)">Octopus</span> need so much heart?</p>
+            </div>
+
+            <div id="scene-2" class="card">
+                <div class="badge" style="background: var(--accent-3);">The Secret</div>
+                <h1 class="title">BLUE BLOOD</h1>
+                <p class="text">It's copper-based <span style="color:var(--accent-2)">Hemocyanin</span>!</p>
+            </div>
+
+            <div id="scene-3" class="card">
+                <div class="badge" style="background: var(--accent-2);">The System</div>
+                <div style="display: flex; justify-content: space-between;">
+                    <div style="width: 45%;">
+                        <h2 style="margin:0; font-size: 32px;">2 GILL HEARTS</h2>
+                        <p style="font-size: 18px; opacity: 0.7;">Pumping to the gills</p>
+                    </div>
+                    <div style="width: 45%;">
+                        <h2 style="margin:0; font-size: 32px;">1 MAIN HEART</h2>
+                        <p style="font-size: 18px; opacity: 0.7;">Powering the body</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <svg id="octopus-stickman" viewBox="0 0 400 400">
+            <!-- Octopus Body -->
+            <path id="head" d="M150,150 Q200,80 250,150 Q250,200 200,220 Q150,200 150,150" fill="#38BDF8" />
+            <!-- Hearts -->
+            <path id="heart-systemic" class="heart" d="M200,180 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" transform="scale(1.5)" />
+            <path id="heart-branchial-1" class="heart" d="M170,210 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" />
+            <path id="heart-branchial-2" class="heart" d="M230,210 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" />
+            
+            <!-- Tentacles (simplified) -->
+            <g id="tentacles" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" fill="none">
+                <path d="M160,200 Q120,250 80,300" />
+                <path d="M180,215 Q160,280 140,350" />
+                <path d="M200,220 Q200,300 200,380" />
+                <path d="M220,215 Q240,280 260,350" />
+                <path d="M240,200 Q280,250 320,300" />
+                <path d="M150,180 Q100,180 50,200" />
+                <path d="M250,180 Q300,180 350,200" />
+                <path d="M200,150 Q200,100 200,50" opacity="0.3" /> <!-- ghost arm -->
+            </g>
+        </svg>
+    </div>
+
+    <script>
+        const scene1 = document.getElementById('scene-1');
+        const scene2 = document.getElementById('scene-2');
+        const scene3 = document.getElementById('scene-3');
+        const octopus = document.getElementById('octopus-stickman');
+        const systemicHeart = document.getElementById('heart-systemic');
+        const b1Heart = document.getElementById('heart-branchial-1');
+        const b2Heart = document.getElementById('heart-branchial-2');
+        const bg = document.getElementById('bg');
+        const progress = document.getElementById('progress-fill');
+
+        function easeOutBack(t) {
+            const c1 = 1.70158;
+            const c3 = c1 + 1;
+            return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
         }
 
-      } else {
-        el.style.opacity = 0;
-      }
-    });
-    
-    // Heart beating
-    if (sec >= 5 && sec < 10) {
-      const beat = 1 + Math.abs(Math.sin(sec * 10)) * 0.2;
-      document.getElementById('h-left').setAttribute('transform', `scale(${beat})`);
-      document.getElementById('h-right').setAttribute('transform', `scale(${beat})`);
-    }
-  };
-</script>
+        window.seekTo = function(sec) {
+            const duration = 25;
+            const p = Math.min(sec / duration, 1);
+            progress.style.width = (p * 100) + '%';
+
+            // Scene 1: 0-6s
+            if (sec < 6) {
+                const t = Math.min(sec / 1, 1);
+                scene1.style.opacity = t;
+                scene1.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
+                bg.style.background = '#090D16';
+            } else {
+                scene1.style.opacity = Math.max(0, 1 - (sec-6));
+            }
+
+            // Scene 2: 6-14s
+            if (sec >= 6 && sec < 14) {
+                const t = Math.min((sec - 6) / 1, 1);
+                scene2.style.opacity = t;
+                scene2.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
+                bg.style.background = '#051622'; // Deeper blue
+            } else {
+                scene2.style.opacity = Math.max(0, 1 - (sec-14));
+            }
+
+            // Scene 3: 14-25s
+            if (sec >= 14) {
+                const t = Math.min((sec - 14) / 1, 1);
+                scene3.style.opacity = t;
+                scene3.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
+                bg.style.background = '#020A10'; // Midnight blue
+            }
+
+            // Octopus Motion
+            const float = Math.sin(sec * 2) * 20;
+            const sway = Math.cos(sec * 1.5) * 10;
+            octopus.style.transform = `translate(${sway}px, ${float}px) rotate(${sway/2}deg)`;
+
+            // Heartbeats
+            const heartRate = sec < 14 ? 1 : 2; // Speed up later
+            const beat = 1 + Math.pow(Math.sin(sec * Math.PI * heartRate), 4) * 0.2;
+            systemicHeart.style.transform = `translate(200px, 180px) scale(${beat * 1.5}) translate(-200px, -180px)`;
+            b1Heart.style.transform = `translate(170px, 210px) scale(${beat}) translate(-170px, -210px)`;
+            b2Heart.style.transform = `translate(230px, 210px) scale(${beat}) translate(-230px, -210px)`;
+        };
+    </script>
 </body>
 </html>
