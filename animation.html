@@ -1,239 +1,106 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-    <style>
-        :root {
-            --bg: #090D16;
-            --card-bg: rgba(255, 255, 255, 0.06);
-            --border: 1px solid rgba(255, 255, 255, 0.14);
-            --accent: #38BDF8;
-            --accent-2: #FACC15;
-            --accent-3: #A855F7;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            width: 720px;
-            height: 1280px;
-            background: var(--bg);
-            color: white;
-            font-family: 'Inter', sans-serif;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        #viewport {
-            width: 720px;
-            height: 1280px;
-            position: relative;
-            perspective: 1000px;
-            transform-style: preserve-3d;
-        }
-        .background {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            transition: background 1s ease;
-        }
-        .grid {
-            position: absolute;
-            width: 200%; height: 200%;
-            top: -50%; left: -50%;
-            background-image: radial-gradient(circle, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            transform: rotateX(60deg) translateZ(-100px);
-            opacity: 0.5;
-        }
-        .progress-bar {
-            position: absolute;
-            top: 40px; left: 60px; right: 60px;
-            height: 6px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-        #progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--accent);
-        }
-        .bento-container {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 60px;
-            box-sizing: border-box;
-        }
-        .card {
-            background: var(--card-bg);
-            border: var(--border);
-            border-radius: 28px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-            margin-bottom: 20px;
-            width: 100%;
-            transform: translateZ(50px);
-            opacity: 0;
-        }
-        .badge {
-            display: inline-block;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-        .title { font-size: 48px; font-weight: 800; line-height: 1.1; margin: 0; }
-        .text { font-size: 24px; opacity: 0.8; margin-top: 15px; }
-        
-        #octopus-stickman {
-            position: absolute;
-            bottom: 100px;
-            width: 400px;
-            height: 400px;
-            z-index: 10;
-        }
-        
-        .heart {
-            fill: #ff4d4d;
-            filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.8));
-        }
-        
-        .blood-stream {
-            stroke-width: 4;
-            fill: none;
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-        }
-    </style>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Arial Black", sans-serif; }
+  body {
+    width: 720px; height: 1280px; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #132238 0%, #070b14 100%);
+    color: #fff; perspective: 1100px; position: relative;
+  }
+  #grid {
+    position: absolute; inset: -150px; opacity: 0.22;
+    background-image: linear-gradient(rgba(56,189,248,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.25) 1px, transparent 1px);
+    background-size: 56px 56px; transform: rotateX(62deg); transform-origin: bottom;
+  }
+  #hud-top {
+    position: absolute; top: 44px; left: 40px; right: 40px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  #pill {
+    background: rgba(15,23,42,0.88); border: 2px solid #38bdf8; color: #38bdf8;
+    padding: 10px 24px; border-radius: 99px; font-size: 22px; font-weight: 900;
+  }
+  #title {
+    position: absolute; top: 116px; left: 40px; right: 40px; text-align: center; z-index: 10;
+    font-size: 40px; font-weight: 900; text-shadow: 0 6px 24px rgba(0,0,0,0.85);
+  }
+  #stage {
+    position: absolute; top: 210px; left: 20px; right: 20px; height: 780px; z-index: 4;
+    display: flex; align-items: center; justify-content: center; transform-style: preserve-3d;
+  }
+  .hl { color: #facc15; }
+</style>
 </head>
 <body>
-    <div id="viewport">
-        <div id="bg" class="background">
-            <div class="grid"></div>
-        </div>
-        <div class="progress-bar"><div id="progress-fill"></div></div>
-        
-        <div class="bento-container">
-            <div id="scene-1" class="card" style="margin-top: 200px;">
-                <div class="badge" style="background: var(--accent);">Evolutionary Marvel</div>
-                <h1 class="title">3 HEARTS?</h1>
-                <p class="text">Why does an <span style="color:var(--accent-2)">Octopus</span> need so much heart?</p>
-            </div>
+  <div id="grid"></div>
+  <div id="hud-top"><div id="pill">EXPLAINER</div><div id="step" style="color:#94a3b8;font-weight:800;font-size:22px;">1/5</div></div>
+  <div id="title">Loading...</div>
+  <div id="stage"><svg id="canvas" width="680" height="760" viewBox="0 0 680 760"></svg></div>
 
-            <div id="scene-2" class="card">
-                <div class="badge" style="background: var(--accent-3);">The Secret</div>
-                <h1 class="title">BLUE BLOOD</h1>
-                <p class="text">It's copper-based <span style="color:var(--accent-2)">Hemocyanin</span>!</p>
-            </div>
+<script>
+  const DATA = {"scenes": [
+  {
+    "start": 0,
+    "end": 5,
+    "badge": "ALTITUDE",
+    "accent": "#38bdf8",
+    "title": "At <span class='hl'>35,000 ft</span> the Air Is Too Thin",
+    "svg": "<g transform='translate(340,380) scale(__PULSE__)'>\n  <!-- Outside: thin air particles -->\n  <g opacity='0.3'>\n    <circle cx='-200' cy='-120' r='4' fill='#94a3b8'/>\n    <circle cx='-180' cy='-140' r='3' fill='#94a3b8'/>\n    <circle cx='-220' cy='-110' r='2' fill='#94a3b8'/>\n    <circle cx='200' cy='-130' r='3' fill='#94a3b8'/>\n    <circle cx='220' cy='-115' r='2' fill='#94a3b8'/>\n    <circle cx='180' cy='-145' r='4' fill='#94a3b8'/>\n    <text x='0' y='-160' text-anchor='middle' font-size='20' fill='#94a3b8'>OUTSIDE: 0.2 atm</text>\n  </g>\n  <!-- Fuselage cutaway -->\n  <path d='M-260,-180 Q-260,180 0,220 Q260,180 260,-180 Q260,-200 -260,-200 Z' fill='none' stroke='#38bdf8' stroke-width='8'/>\n  <path d='M-250,-175 Q-250,170 0,210 Q250,170 250,-175' fill='#0f172a' stroke='#64748b' stroke-width='3'/>\n  <!-- Inside: dense air particles -->\n  <g opacity='1'>\n    <circle cx='-150' cy='-50' r='5' fill='#38bdf8'/>\n    <circle cx='-120' cy='-70' r='4' fill='#38bdf8'/>\n    <circle cx='-180' cy='-40' r='4' fill='#38bdf8'/>\n    <circle cx='150' cy='-60' r='5' fill='#38bdf8'/>\n    <circle cx='120' cy='-80' r='4' fill='#38bdf8'/>\n    <circle cx='180' cy='-50' r='4' fill='#38bdf8'/>\n    <circle cx='0' cy='20' r='6' fill='#facc15'/>\n    <circle cx='-50' cy='60' r='5' fill='#38bdf8'/>\n    <circle cx='50' cy='60' r='5' fill='#38bdf8'/>\n    <text x='0' y='180' text-anchor='middle' font-size='22' fill='#38bdf8' font-weight='bold'>INSIDE: 0.8 atm</text>\n  </g>\n</g>"
+  },
+  {
+    "start": 5,
+    "end": 10,
+    "badge": "PHYSICS",
+    "accent": "#f97316",
+    "title": "<span class='hl'>Pressure Pushes Outward</span> on Every Wall",
+    "svg": "<g transform='translate(340,380) scale(__PULSE__)'>\n  <!-- Fuselage outline -->\n  <path d='M-260,-180 Q-260,180 0,220 Q260,180 260,-180 Q260,-200 -260,-200 Z' fill='#0f172a' stroke='#334155' stroke-width='4'/>\n  <path d='M-250,-175 Q-250,170 0,210 Q250,170 250,-175' fill='#1e293b' stroke='#475569' stroke-width='2'/>\n  <!-- Animated outward pressure arrows -->\n  <g stroke='#f97316' stroke-width='4' fill='#f97316'>\n    <!-- Top arrows -->\n    <g transform='translate(-180,-150) scale(1,__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(0,-170) scale(1,__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(180,-150) scale(1,__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n    <!-- Side arrows -->\n    <g transform='translate(-240,-60) scale(__PULSE__,1)'>\n      <path d='M0,0 L-50,0 M-40,-6 L-50,0 L-40,6'/>\n      <text x='-65' y='5' text-anchor='end' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(-240,60) scale(__PULSE__,1)'>\n      <path d='M0,0 L-50,0 M-40,-6 L-50,0 L-40,6'/>\n      <text x='-65' y='5' text-anchor='end' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(240,-60) scale(-__PULSE__,1)'>\n      <path d='M0,0 L-50,0 M-40,-6 L-50,0 L-40,6'/>\n      <text x='65' y='5' text-anchor='start' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(240,60) scale(-__PULSE__,1)'>\n      <path d='M0,0 L-50,0 M-40,-6 L-50,0 L-40,6'/>\n      <text x='65' y='5' text-anchor='start' font-size='16'>ΔP</text>\n    </g>\n    <!-- Bottom arrows -->\n    <g transform='translate(-180,160) scale(1,-__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(0,180) scale(1,-__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n    <g transform='translate(180,160) scale(1,-__PULSE__)'>\n      <path d='M0,0 L0,-40 M-6,-30 L0,-40 L6,-30'/>\n      <text x='0' y='-50' text-anchor='middle' font-size='16'>ΔP</text>\n    </g>\n  </g>\n  <text x='0' y='220' text-anchor='middle' font-size='20' fill='#f97316' font-weight='bold'>~8 PSI pushing OUT</text>\n</g>"
+  },
+  {
+    "start": 10,
+    "end": 15,
+    "badge": "HUMAN",
+    "accent": "#22c55e",
+    "title": "Your <span class='hl'>Ears Pop</span> — But You Breathe Easy",
+    "svg": "<g transform='translate(340,380) scale(__PULSE__)'>\n  <!-- Fuselage cross-section -->\n  <path d='M-260,-180 Q-260,180 0,220 Q260,180 260,-180 Q260,-200 -260,-200 Z' fill='#0f172a' stroke='#334155' stroke-width='4'/>\n  <path d='M-250,-175 Q-250,170 0,210 Q250,170 250,-175' fill='#1e293b' stroke='#475569' stroke-width='2'/>\n  <!-- Stickman passenger -->\n  <g transform='translate(-60,40) scale(1.2)'>\n    <!-- Head -->\n    <circle cx='0' cy='-70' r='22' fill='none' stroke='#e2e8f0' stroke-width='3'/>\n    <!-- Ear pressure lines -->\n    <g stroke='#facc15' stroke-width='2' opacity='__PULSE__'>\n      <path d='M-28,-70 L-40,-70 M-36,-66 L-40,-70 L-36,-74'/>\n      <path d='M28,-70 L40,-70 M36,-66 L40,-70 L36,-74'/>\n    </g>\n    <!-- Body -->\n    <path d='M0,-48 L0,-10' stroke='#e2e8f0' stroke-width='3' fill='none'/>\n    <!-- Arms -->\n    <path d='M0,-40 L-30,-20' stroke='#e2e8f0' stroke-width='3' fill='none'/>\n    <path d='M0,-40 L30,-20' stroke='#e2e8f0' stroke-width='3' fill='none'/>\n    <!-- Legs -->\n    <path d='M0,-10 L-20,30' stroke='#e2e8f0' stroke-width='3' fill='none'/>\n    <path d='M0,-10 L20,30' stroke='#e2e8f0' stroke-width='3' fill='none'/>\n    <!-- Breathing indicator -->\n    <g transform='translate(0,-85) scale(__PULSE__)'>\n      <path d='M-15,0 Q-10,-10 0,0 Q10,-10 15,0' fill='none' stroke='#22c55e' stroke-width='2'/>\n      <text x='0' y='-20' text-anchor='middle' font-size='14' fill='#22c55e'>inhale</text>\n    </g>\n  </g>\n  <!-- Second stickman relaxed -->\n  <g transform='translate(120,40) scale(1.2)'>\n    <circle cx='0' cy='-70' r='22' fill='none' stroke='#22c55e' stroke-width='3'/>\n    <path d='M0,-48 L0,-10' stroke='#22c55e' stroke-width='3' fill='none'/>\n    <path d='M0,-40 L-30,-20' stroke='#22c55e' stroke-width='3' fill='none'/>\n    <path d='M0,-40 L30,-20' stroke='#22c55e' stroke-width='3' fill='none'/>\n    <path d='M0,-10 L-20,30' stroke='#22c55e' stroke-width='3' fill='none'/>\n    <path d='M0,-10 L20,30' stroke='#22c55e' stroke-width='3' fill='none'/>\n    <!-- Smile -->\n    <path d='M-10,-78 Q0,-72 10,-78' fill='none' stroke='#22c55e' stroke-width='2'/>\n  </g>\n  <text x='-60' y='160' text-anchor='middle' font-size='18' fill='#facc15'>Ears equalize</text>\n  <text x='120' y='160' text-anchor='middle' font-size='18' fill='#22c55e'>Comfortable</text>\n  <text x='0' y='210' text-anchor='middle' font-size='22' fill='#22c55e' font-weight='bold'>Cabin = 6,000-8,000 ft equivalent</text>\n</g>"
+  },
+  {
+    "start": 15,
+    "end": 20,
+    "badge": "SAFETY",
+    "accent": "#38bdf8",
+    "title": "Every Flight: <span class='hl'>Pressurized, Safe, Breathable</span>",
+    "svg": "<g transform='translate(340,380) scale(__PULSE__)'>\n  <!-- Airplane silhouette -->\n  <g transform='scale(0.8)'>\n    <!-- Fuselage -->\n    <ellipse cx='0' cy='0' rx='180' ry='35' fill='#1e293b' stroke='#38bdf8' stroke-width='3'/>\n    <!-- Windows -->\n    <g fill='#fef08a'>\n      <rect x='-150' y='-15' width='18' height='12' rx='3'/>\n      <rect x='-110' y='-15' width='18' height='12' rx='3'/>\n      <rect x='-70' y='-15' width='18' height='12' rx='3'/>\n      <rect x='-30' y='-15' width='18' height='12' rx='3'/>\n      <rect x='10' y='-15' width='18' height='12' rx='3'/>\n      <rect x='50' y='-15' width='18' height='12' rx='3'/>\n      <rect x='90' y='-15' width='18' height='12' rx='3'/>\n      <rect x='130' y='-15' width='18' height='12' rx='3'/>\n    </g>\n    <!-- Wings -->\n    <path d='M-180,0 L-300,60 L-200,60 Z' fill='#1e293b' stroke='#38bdf8' stroke-width='2'/>\n    <path d='M180,0 L300,60 L200,60 Z' fill='#1e293b' stroke='#38bdf8' stroke-width='2'/>\n    <!-- Tail -->\n    <path d='M160,0 L240,-60 L180,-60 Z' fill='#1e293b' stroke='#38bdf8' stroke-width='2'/>\n    <path d='M0,-35 L0,-90 L40,-70 Z' fill='#1e293b' stroke='#38bdf8' stroke-width='2'/>\n  </g>\n  <!-- Pressure system icon -->\n  <g transform='translate(0,130)'>\n    <circle cx='0' cy='0' r='50' fill='none' stroke='#38bdf8' stroke-width='3' stroke-dasharray='10 5'/>\n    <g transform='rotate(__SHIFT__)'>\n      <path d='M0,-50 L0,-70 M-5,-60 L0,-70 L5,-60' stroke='#38bdf8' stroke-width='3' fill='#38bdf8'/>\n    </g>\n    <text x='0' y='90' text-anchor='middle' font-size='20' fill='#38bdf8' font-weight='bold'>PACKS + OUTFLOW VALVE</text>\n  </g>\n  <!-- Checkmarks -->\n  <g fill='#22c55e'>\n    <text x='-200' y='220' font-size='24'>✓</text><text x='-170' y='220' font-size='20'>Oxygen</text>\n    <text x='-40' y='220' font-size='24'>✓</text><text x='-10' y='220' font-size='20'>Pressure</text>\n    <text x='130' y='220' font-size='24'>✓</text><text x='160' y='220' font-size='20'>Temp</text>\n  </g>\n</g>"
+  }
+]}
+;
+  function easeOutBack(x) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  window.seekTo = function(sec) {
+    const idx = Math.max(0, DATA.scenes.findIndex(x => sec >= x.start && sec < x.end));
+    const s = DATA.scenes[idx] || DATA.scenes[DATA.scenes.length - 1];
+    const localT = sec - s.start;
+    const enter = easeOutBack(Math.min(1, localT / 0.45));
+    const accent = s.accent || "#38bdf8";
 
-            <div id="scene-3" class="card">
-                <div class="badge" style="background: var(--accent-2);">The System</div>
-                <div style="display: flex; justify-content: space-between;">
-                    <div style="width: 45%;">
-                        <h2 style="margin:0; font-size: 32px;">2 GILL HEARTS</h2>
-                        <p style="font-size: 18px; opacity: 0.7;">Pumping to the gills</p>
-                    </div>
-                    <div style="width: 45%;">
-                        <h2 style="margin:0; font-size: 32px;">1 MAIN HEART</h2>
-                        <p style="font-size: 18px; opacity: 0.7;">Powering the body</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    document.body.style.background = s.bg || "radial-gradient(circle at 50% 42%, #132238 0%, #070b14 100%)";
+    document.getElementById("pill").innerText = s.badge || "EXPLAINER";
+    document.getElementById("pill").style.borderColor = accent;
+    document.getElementById("pill").style.color = accent;
+    document.getElementById("step").innerText = (idx + 1) + " / " + DATA.scenes.length;
+    document.getElementById("title").innerHTML = s.title || "";
+    document.getElementById("grid").style.backgroundPosition = `0px ${sec * 45}px`;
 
-        <svg id="octopus-stickman" viewBox="0 0 400 400">
-            <!-- Octopus Body -->
-            <path id="head" d="M150,150 Q200,80 250,150 Q250,200 200,220 Q150,200 150,150" fill="#38BDF8" />
-            <!-- Hearts -->
-            <path id="heart-systemic" class="heart" d="M200,180 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" transform="scale(1.5)" />
-            <path id="heart-branchial-1" class="heart" d="M170,210 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" />
-            <path id="heart-branchial-2" class="heart" d="M230,210 q0,-5 5,-5 t5,5 t-5,10 t-5,-10 t5,-5" />
-            
-            <!-- Tentacles (simplified) -->
-            <g id="tentacles" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" fill="none">
-                <path d="M160,200 Q120,250 80,300" />
-                <path d="M180,215 Q160,280 140,350" />
-                <path d="M200,220 Q200,300 200,380" />
-                <path d="M220,215 Q240,280 260,350" />
-                <path d="M240,200 Q280,250 320,300" />
-                <path d="M150,180 Q100,180 50,200" />
-                <path d="M250,180 Q300,180 350,200" />
-                <path d="M200,150 Q200,100 200,50" opacity="0.3" /> <!-- ghost arm -->
-            </g>
-        </svg>
-    </div>
+    const rotY = Math.sin(sec * 1.1) * 12;
+    const zoom = (0.9 + 0.1 * enter) + Math.min(0.05, localT * 0.015);
+    document.getElementById("stage").style.transform = `rotateY(${rotY}deg) scale(${zoom})`;
 
-    <script>
-        const scene1 = document.getElementById('scene-1');
-        const scene2 = document.getElementById('scene-2');
-        const scene3 = document.getElementById('scene-3');
-        const octopus = document.getElementById('octopus-stickman');
-        const systemicHeart = document.getElementById('heart-systemic');
-        const b1Heart = document.getElementById('heart-branchial-1');
-        const b2Heart = document.getElementById('heart-branchial-2');
-        const bg = document.getElementById('bg');
-        const progress = document.getElementById('progress-fill');
-
-        function easeOutBack(t) {
-            const c1 = 1.70158;
-            const c3 = c1 + 1;
-            return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-        }
-
-        window.seekTo = function(sec) {
-            const duration = 25;
-            const p = Math.min(sec / duration, 1);
-            progress.style.width = (p * 100) + '%';
-
-            // Scene 1: 0-6s
-            if (sec < 6) {
-                const t = Math.min(sec / 1, 1);
-                scene1.style.opacity = t;
-                scene1.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
-                bg.style.background = '#090D16';
-            } else {
-                scene1.style.opacity = Math.max(0, 1 - (sec-6));
-            }
-
-            // Scene 2: 6-14s
-            if (sec >= 6 && sec < 14) {
-                const t = Math.min((sec - 6) / 1, 1);
-                scene2.style.opacity = t;
-                scene2.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
-                bg.style.background = '#051622'; // Deeper blue
-            } else {
-                scene2.style.opacity = Math.max(0, 1 - (sec-14));
-            }
-
-            // Scene 3: 14-25s
-            if (sec >= 14) {
-                const t = Math.min((sec - 14) / 1, 1);
-                scene3.style.opacity = t;
-                scene3.style.transform = `translateY(${(1-easeOutBack(t))*50}px) scale(${0.9 + t*0.1}) translateZ(50px)`;
-                bg.style.background = '#020A10'; // Midnight blue
-            }
-
-            // Octopus Motion
-            const float = Math.sin(sec * 2) * 20;
-            const sway = Math.cos(sec * 1.5) * 10;
-            octopus.style.transform = `translate(${sway}px, ${float}px) rotate(${sway/2}deg)`;
-
-            // Heartbeats
-            const heartRate = sec < 14 ? 1 : 2; // Speed up later
-            const beat = 1 + Math.pow(Math.sin(sec * Math.PI * heartRate), 4) * 0.2;
-            systemicHeart.style.transform = `translate(200px, 180px) scale(${beat * 1.5}) translate(-200px, -180px)`;
-            b1Heart.style.transform = `translate(170px, 210px) scale(${beat}) translate(-170px, -210px)`;
-            b2Heart.style.transform = `translate(230px, 210px) scale(${beat}) translate(-230px, -210px)`;
-        };
-    </script>
+    const pulse = 1 + Math.sin(sec * 8) * 0.08;
+    const shift = Math.sin(sec * 6) * 14;
+    document.getElementById("canvas").innerHTML = (s.svg || "")
+      .replaceAll("__PULSE__", pulse.toFixed(3))
+      .replaceAll("__SHIFT__", shift.toFixed(1));
+  };
+</script>
 </body>
 </html>
