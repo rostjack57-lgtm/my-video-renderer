@@ -7,324 +7,372 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px; height: 1920px;
-    background: linear-gradient(180deg, #0a0e27 0%, #0d1b3e 40%, #061224 100%);
+    background: #000;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: #fff;
     overflow: hidden;
     position: relative;
   }
-
-  /* Bubbles */
-  .bubble {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(100,200,255,0.3), rgba(100,200,255,0.05));
-    border: 1px solid rgba(100,200,255,0.15);
-    animation: float-up linear infinite;
-  }
-  @keyframes float-up {
-    0% { transform: translateY(0) scale(1); opacity: 0.7; }
-    100% { transform: translateY(-2000px) scale(0.3); opacity: 0; }
-  }
-
-  /* Progress bar */
-  #progress-bar {
-    position: absolute; top: 0; left: 0;
-    height: 8px; width: 0%;
-    background: linear-gradient(90deg, #00d4ff, #7b2ffc, #ff2daa);
-    z-index: 100;
-    transition: width 0.3s linear;
-  }
-
-  /* Scene container */
-  .scene {
+  #canvas-container {
     position: absolute;
     top: 0; left: 0;
-    width: 1080px; height: 1920px;
+    width: 100%; height: 100%;
+  }
+  #progress-bar {
+    position: absolute; top: 0; left: 0;
+    height: 6px; width: 0%;
+    background: linear-gradient(90deg, #ff6600, #ff2d2d, #9900ff);
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+  .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: scale(0.9);
-    transition: opacity 0.6s ease, transform 0.6s ease;
     pointer-events: none;
-    padding: 60px;
+    padding: 80px;
+    z-index: 10;
   }
-  .scene.active {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-  }
-
-  /* Card style */
-  .card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 40px;
-    padding: 80px 60px;
-    text-align: center;
-    backdrop-filter: blur(20px);
-    max-width: 900px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-  }
-
-  .icon {
-    font-size: 180px;
-    margin-bottom: 40px;
-    display: block;
-    filter: drop-shadow(0 10px 30px rgba(0,150,255,0.4));
-  }
-
   .caption {
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.3;
+    font-size: 72px;
+    font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    background: linear-gradient(135deg, #00d4ff, #7b2ffc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    letter-spacing: 3px;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 0 0 40px rgba(255,100,0,0.8), 0 0 80px rgba(255,50,0,0.4);
+    opacity: 0;
+    transform: scale(0.8);
   }
-
   .body-text {
-    font-size: 42px;
+    font-size: 44px;
     line-height: 1.6;
-    color: rgba(255,255,255,0.85);
-    font-weight: 400;
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    margin-top: 40px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+    opacity: 0;
+    transform: translateY(30px);
   }
-
   .number-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #ff2daa, #7b2ffc);
+    background: linear-gradient(135deg, #ff6600, #ff2d2d);
     color: #fff;
     font-size: 36px;
     font-weight: 900;
-    padding: 12px 36px;
+    padding: 14px 40px;
     border-radius: 50px;
-    margin-bottom: 40px;
+    margin-bottom: 50px;
     letter-spacing: 3px;
-  }
-
-  /* SVG icons */
-  svg.icon-svg {
-    width: 200px; height: 200px;
-    margin-bottom: 40px;
-    filter: drop-shadow(0 10px 30px rgba(0,150,255,0.5));
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    opacity: 0;
+    transform: scale(0.5);
   }
 </style>
 </head>
 <body>
 
 <div id="progress-bar"></div>
+<div id="canvas-container"></div>
 
-<!-- Bubbles -->
+<div class="overlay" id="overlay-0">
+  <div class="caption" id="caption-0">How Black Holes Warp Time</div>
+  <div class="body-text" id="body-0">Three mind-blowing facts</div>
+</div>
+
+<div class="overlay" id="overlay-1">
+  <div class="number-badge" id="badge-1">FACT #1</div>
+  <div class="caption" id="caption-1">Time Dilation</div>
+  <div class="body-text" id="body-1">Near a black hole, time slows down dramatically. One hour here could mean years back on Earth.</div>
+</div>
+
+<div class="overlay" id="overlay-2">
+  <div class="caption" id="caption-2">Einstein Was Right</div>
+  <div class="body-text" id="body-2">This isn't science fiction — it's general relativity in action.</div>
+</div>
+
+<div class="overlay" id="overlay-3">
+  <div class="number-badge" id="badge-3">FACT #2</div>
+  <div class="caption" id="caption-3">The Accretion Disk</div>
+  <div class="body-text" id="body-3">Matter spirals in at near light speed, creating the brightest objects in the universe.</div>
+</div>
+
+<div class="overlay" id="overlay-4">
+  <div class="caption" id="caption-4">Outshining Galaxies</div>
+  <div class="body-text" id="body-4">Heated to millions of degrees, these disks outshine entire galaxies.</div>
+</div>
+
+<div class="overlay" id="overlay-5">
+  <div class="number-badge" id="badge-5">FACT #3</div>
+  <div class="caption" id="caption-5">Spaghettification</div>
+  <div class="body-text" id="body-5">Fall in, and extreme gravity stretches you into a thin strand of atoms.</div>
+</div>
+
+<div class="overlay" id="overlay-6">
+  <div class="caption" id="caption-6">Space & Time Bend</div>
+  <div class="body-text" id="body-6">Black holes prove space and time are not fixed — they warp around the most extreme objects in the cosmos.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
-  for (let i = 0; i < 25; i++) {
-    const b = document.createElement('div');
-    b.className = 'bubble';
-    const size = Math.random() * 40 + 10;
-    b.style.width = size + 'px';
-    b.style.height = size + 'px';
-    b.style.left = Math.random() * 1080 + 'px';
-    b.style.top = (1920 + Math.random() * 400) + 'px';
-    b.style.animationDuration = (Math.random() * 8 + 6) + 's';
-    b.style.animationDelay = (Math.random() * 10) + 's';
-    document.body.appendChild(b);
-  }
-</script>
+// Scene setup
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, 1080/1920, 0.1, 2000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(1080, 1920);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-<!-- Scene 0: Intro -->
-<div class="scene active" id="scene-0">
-  <div class="card">
-    <span class="icon">🌊</span>
-    <div class="caption">3 Crazy Deep-Sea Discoveries</div>
-    <div class="body-text">That will blow your mind.</div>
-  </div>
-</div>
+// Stars
+const starsGeometry = new THREE.BufferGeometry();
+const starsCount = 3000;
+const starsPositions = new Float32Array(starsCount * 3);
+const starsSizes = new Float32Array(starsCount);
+for (let i = 0; i < starsCount; i++) {
+  starsPositions[i*3] = (Math.random() - 0.5) * 1000;
+  starsPositions[i*3+1] = (Math.random() - 0.5) * 1000;
+  starsPositions[i*3+2] = (Math.random() - 0.5) * 1000;
+  starsSizes[i] = Math.random() * 2 + 0.5;
+}
+starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPositions, 3));
+starsGeometry.setAttribute('size', new THREE.BufferAttribute(starsSizes, 1));
 
-<!-- Scene 1: Number One -->
-<div class="scene" id="scene-1">
-  <div class="card">
-    <div class="number-badge">DISCOVERY #1</div>
-    <svg class="icon-svg" viewBox="0 0 200 200">
-      <defs><radialGradient id="jg"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#0044aa"/></radialGradient></defs>
-      <ellipse cx="100" cy="80" rx="50" ry="40" fill="url(#jg)" opacity="0.9"/>
-      <path d="M60 80 Q50 140 70 160 Q80 170 80 140 Q80 120 90 160 Q100 180 100 140 Q100 120 110 160 Q120 170 130 140 Q140 120 140 80" fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.7"/>
-      <circle cx="85" cy="70" r="5" fill="#fff"/>
-      <circle cx="115" cy="70" r="5" fill="#fff"/>
-    </svg>
-    <div class="caption">The Immortal Jellyfish</div>
-  </div>
-</div>
+const starsMaterial = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 1.5,
+  transparent: true,
+  opacity: 0.8,
+  sizeAttenuation: true
+});
+const stars = new THREE.Points(starsGeometry, starsMaterial);
+scene.add(stars);
 
-<!-- Scene 2: Jellyfish detail -->
-<div class="scene" id="scene-2">
-  <div class="card">
-    <span class="icon">♾️</span>
-    <div class="body-text">Scientists found a tiny jellyfish called Turritopsis dohrnii that can reverse its aging process. When it gets sick or old, it transforms back into a baby and starts life all over again.</div>
-  </div>
-</div>
-
-<!-- Scene 3: Biologically immortal -->
-<div class="scene" id="scene-3">
-  <div class="card">
-    <span class="icon">✨</span>
-    <div class="caption">Biologically Immortal</div>
-    <div class="body-text">It is basically biologically immortal.</div>
-  </div>
-</div>
-
-<!-- Scene 4: Number Two -->
-<div class="scene" id="scene-4">
-  <div class="card">
-    <div class="number-badge">DISCOVERY #2</div>
-    <svg class="icon-svg" viewBox="0 0 200 200">
-      <rect x="20" y="100" width="160" height="80" rx="10" fill="#0d1b3e" stroke="#1a3a6a" stroke-width="2"/>
-      <ellipse cx="100" cy="100" rx="70" ry="15" fill="#1a5276" opacity="0.8"/>
-      <path d="M30 100 Q65 85 100 100 Q135 115 170 100" fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.6"/>
-      <circle cx="60" cy="130" r="3" fill="#00d4ff" opacity="0.5"/>
-      <circle cx="130" cy="140" r="4" fill="#00d4ff" opacity="0.4"/>
-    </svg>
-    <div class="caption">Underwater Lakes</div>
-  </div>
-</div>
-
-<!-- Scene 5: Brine pools -->
-<div class="scene" id="scene-5">
-  <div class="card">
-    <span class="icon">🏔️</span>
-    <div class="body-text">Deep in the ocean floor, there are actual lakes with their own shorelines and waves. These brine pools are five times saltier than the surrounding ocean.</div>
-  </div>
-</div>
-
-<!-- Scene 6: Toxic -->
-<div class="scene" id="scene-6">
-  <div class="card">
-    <span class="icon">☠️</span>
-    <div class="caption">Toxic Waters</div>
-    <div class="body-text">And toxic to almost everything that swims inside them.</div>
-  </div>
-</div>
-
-<!-- Scene 7: Number Three -->
-<div class="scene" id="scene-7">
-  <div class="card">
-    <div class="number-badge">DISCOVERY #3</div>
-    <svg class="icon-svg" viewBox="0 0 200 200">
-      <rect x="70" y="30" width="20" height="140" rx="10" fill="#cc3333"/>
-      <rect x="110" y="50" width="18" height="120" rx="9" fill="#aa2222"/>
-      <rect x="50" y="60" width="16" height="110" rx="8" fill="#dd4444"/>
-      <ellipse cx="100" cy="170" rx="80" ry="20" fill="#331111" opacity="0.6"/>
-      <circle cx="80" cy="175" r="5" fill="#ff6600" opacity="0.8"/>
-      <circle cx="120" cy="178" r="4" fill="#ff4400" opacity="0.7"/>
-      <circle cx="100" cy="172" r="6" fill="#ff8800" opacity="0.6"/>
-    </svg>
-    <div class="caption">Giant Tube Worms</div>
-  </div>
-</div>
-
-<!-- Scene 8: Tube worm detail -->
-<div class="scene" id="scene-8">
-  <div class="card">
-    <span class="icon">🌋</span>
-    <div class="body-text">Near boiling volcanic vents, scientists discovered creatures over eight feet tall with no mouth, no stomach, and no eyes.</div>
-  </div>
-</div>
-
-<!-- Scene 9: Bacteria -->
-<div class="scene" id="scene-9">
-  <div class="card">
-    <span class="icon">🦠</span>
-    <div class="caption">Powered by Bacteria</div>
-    <div class="body-text">They survive entirely by hosting bacteria inside their bodies that turn toxic chemicals into food.</div>
-  </div>
-</div>
-
-<!-- Scene 10: Outro -->
-<div class="scene" id="scene-10">
-  <div class="card">
-    <span class="icon">🚀</span>
-    <div class="caption">More Alien Than Space</div>
-    <div class="body-text">The deep ocean is more alien than outer space.</div>
-  </div>
-</div>
-
-<!-- Scene 11: End card -->
-<div class="scene" id="scene-11">
-  <div class="card">
-    <span class="icon">🐙</span>
-    <div class="caption">Follow for More</div>
-    <div class="body-text">Crazy facts from the deep.</div>
-  </div>
-</div>
-
-<script>
-const TOTAL_DURATION = 50;
-const scenes = [
-  { id: 'scene-0', start: 0, end: 4 },
-  { id: 'scene-1', start: 4, end: 8 },
-  { id: 'scene-2', start: 8, end: 16 },
-  { id: 'scene-3', start: 16, end: 20 },
-  { id: 'scene-4', start: 20, end: 24 },
-  { id: 'scene-5', start: 24, end: 31 },
-  { id: 'scene-6', start: 31, end: 35 },
-  { id: 'scene-7', start: 35, end: 38 },
-  { id: 'scene-8', start: 38, end: 42 },
-  { id: 'scene-9', start: 42, end: 46 },
-  { id: 'scene-10', start: 46, end: 49 },
-  { id: 'scene-11', start: 49, end: 50 }
-];
-
-let currentTime = 0;
-let playing = false;
-let lastTimestamp = null;
-
-function updateScene(time) {
-  currentTime = Math.min(time, TOTAL_DURATION);
-  const pct = (currentTime / TOTAL_DURATION) * 100;
-  document.getElementById('progress-bar').style.width = pct + '%';
-
-  scenes.forEach(s => {
-    const el = document.getElementById(s.id);
-    if (currentTime >= s.start && currentTime < s.end) {
-      el.classList.add('active');
-    } else {
-      el.classList.remove('active');
+// Black hole (sphere with shader)
+const blackHoleGeometry = new THREE.SphereGeometry(3, 64, 64);
+const blackHoleMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 0 },
+    color1: { value: new THREE.Color(0x000000) },
+    color2: { value: new THREE.Color(0x110022) }
+  },
+  vertexShader: `
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
+      vPosition = position;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
-  });
+  `,
+  fragmentShader: `
+    uniform float time;
+    uniform vec3 color1;
+    uniform vec3 color2;
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      float gradient = dot(vNormal, vec3(0.0, 0.0, 1.0));
+      vec3 color = mix(color1, color2, gradient * 0.5 + 0.5);
+      float glow = pow(1.0 - abs(gradient), 3.0);
+      color += vec3(0.5, 0.1, 0.0) * glow * 0.5;
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `
+});
+const blackHole = new THREE.Mesh(blackHoleGeometry, blackHoleMaterial);
+scene.add(blackHole);
+
+// Accretion disk
+const diskGeometry = new THREE.RingGeometry(4, 12, 128, 8);
+const diskMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 0 },
+    innerColor: { value: new THREE.Color(0xff6600) },
+    outerColor: { value: new THREE.Color(0x9900ff) }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vPosition;
+    void main() {
+      vUv = uv;
+      vPosition = position;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float time;
+    uniform vec3 innerColor;
+    uniform vec3 outerColor;
+    varying vec2 vUv;
+    varying vec3 vPosition;
+    void main() {
+      float dist = length(vPosition.xy) / 12.0;
+      vec3 color = mix(innerColor, outerColor, dist);
+      float spiral = sin(atan(vPosition.y, vPosition.x) * 5.0 + time * 2.0) * 0.5 + 0.5;
+      color *= 0.7 + spiral * 0.3;
+      float alpha = smoothstep(1.0, 0.3, dist) * 0.8;
+      gl_FragColor = vec4(color, alpha);
+    }
+  `,
+  transparent: true,
+  side: THREE.DoubleSide
+});
+const disk = new THREE.Mesh(diskGeometry, diskMaterial);
+disk.rotation.x = Math.PI * 0.4;
+scene.add(disk);
+
+// Particle system for accretion disk
+const particleCount = 2000;
+const particleGeometry = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+const particleColors = new Float32Array(particleCount * 3);
+const particleSizes = new Float32Array(particleCount);
+
+for (let i = 0; i < particleCount; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 4 + Math.random() * 8;
+  particlePositions[i*3] = Math.cos(angle) * radius;
+  particlePositions[i*3+1] = (Math.random() - 0.5) * 0.5;
+  particlePositions[i*3+2] = Math.sin(angle) * radius;
+  
+  const t = (radius - 4) / 8;
+  particleColors[i*3] = 1.0 - t * 0.5;
+  particleColors[i*3+1] = 0.3 + t * 0.2;
+  particleColors[i*3+2] = t * 0.8;
+  
+  particleSizes[i] = Math.random() * 2 + 0.5;
 }
 
-function tick(timestamp) {
-  if (!playing) return;
-  if (lastTimestamp === null) lastTimestamp = timestamp;
-  const delta = (timestamp - lastTimestamp) / 1000;
-  lastTimestamp = timestamp;
-  currentTime += delta;
-  updateScene(currentTime);
-  if (currentTime < TOTAL_DURATION) {
-    requestAnimationFrame(tick);
-  }
-}
+particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+particleGeometry.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
 
+const particleMaterial = new THREE.PointsMaterial({
+  size: 0.8,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.7,
+  blending: THREE.AdditiveBlending,
+  sizeAttenuation: true
+});
+const particles = new THREE.Points(particleGeometry, particleMaterial);
+particles.rotation.x = Math.PI * 0.4;
+scene.add(particles);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x333355, 0.5);
+scene.add(ambientLight);
+
+const pointLight1 = new THREE.PointLight(0xff6600, 2, 50);
+pointLight1.position.set(10, 5, 10);
+scene.add(pointLight1);
+
+const pointLight2 = new THREE.PointLight(0x9900ff, 1.5, 50);
+pointLight2.position.set(-10, -5, -10);
+scene.add(pointLight2);
+
+// Camera position
+camera.position.set(0, 2, 20);
+camera.lookAt(0, 0, 0);
+
+// Animation timeline
+const TOTAL_DURATION = 50;
+let currentTime = 0;
+
+// GSAP timeline for scenes
+const timeline = gsap.timeline({ paused: true });
+
+// Scene 0: Intro (0-4s)
+timeline.to('#caption-0', { opacity: 1, scale: 1, duration: 1, ease: 'power2.out' }, 0);
+timeline.to('#body-0', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.5);
+timeline.to(camera.position, { x: 0, y: 2, z: 20, duration: 4, ease: 'none' }, 0);
+
+// Scene 1: Fact 1 (4-12s)
+timeline.to('#caption-0', { opacity: 0, scale: 0.8, duration: 0.5 }, 4);
+timeline.to('#body-0', { opacity: 0, y: 30, duration: 0.5 }, 4);
+timeline.to('#badge-1', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 4.5);
+timeline.to('#caption-1', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 5);
+timeline.to('#body-1', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 5.5);
+timeline.to(camera.position, { x: 5, y: 3, z: 15, duration: 8, ease: 'none' }, 4);
+
+// Scene 2: Einstein (12-18s)
+timeline.to('#badge-1', { opacity: 0, scale: 0.5, duration: 0.5 }, 12);
+timeline.to('#caption-1', { opacity: 0, scale: 0.8, duration: 0.5 }, 12);
+timeline.to('#body-1', { opacity: 0, y: 30, duration: 0.5 }, 12);
+timeline.to('#caption-2', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 12.5);
+timeline.to('#body-2', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 13);
+timeline.to(camera.position, { x: -3, y: 5, z: 12, duration: 6, ease: 'none' }, 12);
+
+// Scene 3: Fact 2 (18-26s)
+timeline.to('#caption-2', { opacity: 0, scale: 0.8, duration: 0.5 }, 18);
+timeline.to('#body-2', { opacity: 0, y: 30, duration: 0.5 }, 18);
+timeline.to('#badge-3', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 18.5);
+timeline.to('#caption-3', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 19);
+timeline.to('#body-3', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 19.5);
+timeline.to(camera.position, { x: 0, y: 8, z: 18, duration: 8, ease: 'none' }, 18);
+
+// Scene 4: Outshining (26-32s)
+timeline.to('#badge-3', { opacity: 0, scale: 0.5, duration: 0.5 }, 26);
+timeline.to('#caption-3', { opacity: 0, scale: 0.8, duration: 0.5 }, 26);
+timeline.to('#body-3', { opacity: 0, y: 30, duration: 0.5 }, 26);
+timeline.to('#caption-4', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 26.5);
+timeline.to('#body-4', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 27);
+timeline.to(camera.position, { x: 8, y: 4, z: 10, duration: 6, ease: 'none' }, 26);
+
+// Scene 5: Fact 3 (32-40s)
+timeline.to('#caption-4', { opacity: 0, scale: 0.8, duration: 0.5 }, 32);
+timeline.to('#body-4', { opacity: 0, y: 30, duration: 0.5 }, 32);
+timeline.to('#badge-5', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out' }, 32.5);
+timeline.to('#caption-5', { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 33);
+timeline.to('#body-5', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 33.5);
+timeline.to(camera.position, { x: -5, y: 2, z: 8, duration: 8, ease: 'none' }, 32);
+
+// Scene 6: Outro (40-50s)
+timeline.to('#badge-5', { opacity: 0, scale: 0.5, duration: 0.5 }, 40);
+timeline.to('#caption-5', { opacity: 0, scale: 0.8, duration: 0.5 }, 40);
+timeline.to('#body-5', { opacity: 0, y: 30, duration: 0.5 }, 40);
+timeline.to('#caption-6', { opacity: 1, scale: 1, duration: 1, ease: 'power2.out' }, 40.5);
+timeline.to('#body-6', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 41);
+timeline.to(camera.position, { x: 0, y: 0, z: 25, duration: 10, ease: 'none' }, 40);
+
+// Seek function
 window.seekTo = function(sec) {
   currentTime = sec;
-  updateScene(sec);
+  timeline.progress(sec / TOTAL_DURATION);
+  
+  const pct = (sec / TOTAL_DURATION) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
 };
 
-window.play = function() {
-  playing = true;
-  lastTimestamp = null;
-  requestAnimationFrame(tick);
-};
+// Animation loop
+function animate() {
+  requestAnimationFrame(animate);
+  
+  // Rotate disk and particles
+  disk.rotation.z += 0.005;
+  particles.rotation.z += 0.008;
+  
+  // Update shader uniforms
+  blackHoleMaterial.uniforms.time.value += 0.016;
+  diskMaterial.uniforms.time.value += 0.016;
+  
+  // Rotate stars slowly
+  stars.rotation.y += 0.0002;
+  
+  renderer.render(scene, camera);
+}
 
-window.pause = function() {
-  playing = false;
-};
+animate();
 
-updateScene(0);
+// Start animation
+window.seekTo(0);
 </script>
 </body>
 </html>
