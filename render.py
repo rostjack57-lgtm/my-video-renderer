@@ -34,7 +34,7 @@ subprocess.run([
     "-map", "[bg]", "-t", str(dur), "bg_sfx.wav"
 ], check=True)
 
-# 3. Pipe 720x1280 JPEG frames -> Lanczos 1080x1920 upscale + voiceover + SFX + burned subtitles
+# 3. Pipe 720x1280 JPEG frames -> Lanczos 1080x1920 upscale + voiceover + SFX + bottom subtitles
 ffmpeg_proc = subprocess.Popen([
     "ffmpeg", "-y",
     "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
@@ -43,7 +43,7 @@ ffmpeg_proc = subprocess.Popen([
     "-t", str(dur),
     "-filter_complex",
     "[0:v]scale=1080:1920:flags=lanczos,"
-    "subtitles=subs.srt:force_style='Alignment=2,MarginV=240,FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=3'[v];"
+    "subtitles=subs.srt:force_style='Alignment=2,MarginV=65,FontSize=15,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=2'[v];"
     "[1:a][2:a]amix=inputs=2:duration=first:normalize=0[a]",
     "-map", "[v]", "-map", "[a]",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
