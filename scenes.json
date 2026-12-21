@@ -1,0 +1,65 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 4.5,
+   "label": "CANOPY",
+   "accent": "#38bdf8",
+   "sfx": "whoosh",
+   "camera": {
+    "zoom": [
+     1.35,
+     1.0
+    ],
+    "pan": [
+     0.0,
+     0.0,
+     0.0,
+     -40.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "ease": "inOut"
+   },
+   "layers": {
+    "base": "<defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#38bdf8'/><stop offset='1' stop-color='#facc15'/></linearGradient></defs><rect width='720' height='1280' fill='url(#sk)'/>",
+    "far": "<rect y='560' width='720' height='720' fill='#14532d'/><circle cx='120' cy='600' r='150' fill='#052e16'/><circle cx='420' cy='560' r='190' fill='#052e16'/><circle cx='650' cy='640' r='160' fill='#052e16'/>",
+    "mid": "<rect y='760' width='720' height='520' fill='#22c55e' opacity='0.75'/>",
+    "hero": "<g transform='translate(360 820) scale(__PULSE__)'><ellipse rx='230' ry='70' fill='#14532d'/><ellipse rx='120' ry='36' fill='#22c55e'/></g>",
+    "fg": "<rect y='1180' width='720' height='100' fill='#052e16'/>"
+   }
+  },
+  {
+   "start": 4.5,
+   "end": 9.0,
+   "label": "JAGUAR",
+   "accent": "#facc15",
+   "sfx": "boom",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "pan": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0
+    ],
+    "shake": 10,
+    "ease": "out"
+   },
+   "layers": {
+    "base": "<rect width='720' height='1280' fill='#052e16'/>",
+    "mid": "<g transform='translate(__SHIFT__ 0)'><circle cx='360' cy='640' r='260' fill='#14532d'/><circle cx='300' cy='620' r='22' fill='#facc15'/><circle cx='420' cy='620' r='22' fill='#facc15'/></g>"
+   }
+  }
+ ],
+ "duration": 9.0
+}
