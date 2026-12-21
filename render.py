@@ -57,9 +57,9 @@ async def tts_once(text, voice, rate_str, mp3_path):
     return words
 
 
-def make_voice(text, mp3_path, target):
-    """Speak the script, then speed the voice up until it fits the storyboard."""
-    rate = BASE_RATE
+def make_voice(text, mp3_path, target, start_rate=BASE_RATE):
+    """Speak the script at the requested pace, then speed up only if it does not fit."""
+    rate = start_rate
     words = []
     for attempt in range(5):
         rate_str = f"{rate:+d}%"
@@ -189,7 +189,9 @@ def main():
     print(f"[plan] {len(scenes)} scenes, locked duration {target:.2f}s, {total_frames} frames @ {FPS} fps")
 
     voice_mp3 = sfx_dir / "voice.mp3"
-    words, rate = make_voice(text, voice_mp3, target)
+    # optional "pace" in scenes.json: percent voice-rate offset (-10 = slower, +10 = faster)
+    pace = int(data.get("pace", BASE_RATE))
+    words, rate = make_voice(text, voice_mp3, target, pace)
     vd = probe_duration(voice_mp3)
     cues = build_cues(words)
     derived = False
