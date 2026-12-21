@@ -178,7 +178,8 @@ def build_bed(scenes, target, out_wav):
 def main():
     html = HTML_PATH.read_text(encoding="utf-8")
     text = SCRIPT_PATH.read_text(encoding="utf-8").strip()
-    m = re.search(r"const DATA = (\{.*?\});", html, re.S)
+    # DATA sits alone on one line; a greedy line match survives "};" inside SVG text
+    m = re.search(r"^const DATA = (.+);\s*$", html, re.M)
     if not m:
         sys.exit("animation.html has no DATA block — rebuild it with push_video.sh")
     data = json.loads(m.group(1))
@@ -191,12 +192,26 @@ def main():
     words, rate = make_voice(text, voice_mp3, target)
     vd = probe_duration(voice_mp3)
     cues = build_cues(words)
+    derived = False
+    if not cues:                       # no word boundaries came back: fall back to even 2-word cues
+        toks = re.findall(r"\S+", text)
+        step_t = target / max(1, len(toks))
+        cues = [{"t": " ".join(toks[i:i + 2]), "s": round(i * step_t, 3), "e": round((i + 2) * step_t, 3)}
+                for i in range(0, len(toks), 2)]
+        print(f"[voice] WARNING: no word boundaries returned — using {len(cues)} fallback cues spread over the scenes")
+        words = [{"w": c["t"], "s": c["s"], "e": c["e"]} for c in cues]
+        derived = True
+    # only the spoken part matters: trailing silence in the mp3 is trimmed by atrim
+    speech_end = vd if derived else (max(w["e"] for w in words) if words else vd)
+    speech_end = max(speech_end, vd - 1.0)      # mp3 silence tail is usually < 1 s
     speed = 1.0
-    if vd > target - 0.1 or cues[-1]["e"] > target:
-        speed = min(2.0, max(vd, cues[-1]["e"]) / (target - 0.15))
-        print(f"[voice] voice runs to {max(vd, cues[-1]['e']):.2f}s > {target}s: time-compressing x{speed:.3f}")
-        cues = [{"t": c["t"], "s": round(c["s"] / speed, 3), "e": round(c["e"] / speed, 3)} for c in cues]
-    (ROOT / "words.json").write_text(json.dumps({"voice": VOICE, "rate": f"{rate:+d}%", "words": words, "cues": cues}, ensure_ascii=False, indent=1), encoding="utf-8")
+    if speech_end > target - 0.1:      # voice itself is too long -> time-compress it (keep captions in sync)
+        speed = min(2.0, speech_end / (target - 0.15))
+        print(f"[voice] voice runs to {speech_end:.2f}s > {target}s: time-compressing x{speed:.3f}")
+        words = [dict(w, s=round(w["s"] / speed, 3), e=round(w["e"] / speed, 3)) for w in words]
+        cues = [dict(c, s=round(c["s"] / speed, 3), e=round(c["e"] / speed, 3)) for c in cues]
+    (ROOT / "words.json").write_text(json.dumps({"voice": VOICE, "rate": f"{rate:+d}%", "tempo": round(speed, 4),
+                                                   "words": words, "cues": cues}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[voice] final: {VOICE} {rate:+d}%  {vd:.2f}s  {len(words)} words  {len(cues)} caption cues")
 
     bed_wav = sfx_dir / "bed.wav"
