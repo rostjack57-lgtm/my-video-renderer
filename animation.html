@@ -77,12 +77,20 @@ function captionSvg(cue, sec) {
   var txt = esc(cue.t);
   var x = 360, y = 902;
   var lines = String(cue.t).split(/\s+/);
+  // shrink the font only when a word is long enough to spill past the safe width
+  var maxChars = 0;
+  for (var i = 0; i < lines.length; i++) maxChars = Math.max(maxChars, lines[i].length);
+  var fs = Math.max(30, Math.min(62, Math.floor(620 / (0.60 * Math.max(1, maxChars)))));
   var one = txt;
   if (String(cue.t).length > 15 && lines.length > 1) {
-    one = '<tspan x="' + x + '" dy="0">' + esc(lines[0]) + '</tspan><tspan x="' + x + '" dy="66">' + esc(lines.slice(1).join(' ')) + '</tspan>';
+    var l1 = lines[0], l2 = lines.slice(1).join(' ');
+    var fs2 = Math.min(fs, Math.floor(620 / (0.60 * Math.max(l1.length, l2.length))));
+    fs = Math.max(30, fs2);
+    one = '<tspan x="' + x + '" dy="0">' + esc(l1) + '</tspan><tspan x="' + x + '" dy="' + Math.round(fs * 1.08) + '">' + esc(l2) + '</tspan>';
   }
+  var style = fs < 62 ? ' style="font-size:' + fs + 'px"' : '';
   return '<g transform="translate(' + x + ' ' + y + ') scale(' + pop.toFixed(3) + ') translate(' + (-x) + ' ' + (-y) + ')">' +
-         '<text class="cap" x="' + x + '" y="' + y + '" text-anchor="middle">' + one + '</text></g>';
+         '<text class="cap" x="' + x + '" y="' + y + '" text-anchor="middle"' + style + '>' + one + '</text></g>';
 }
 
 /* ---------- main frame function ---------- */
@@ -142,10 +150,11 @@ window.seekTo = function (sec) {
            ') scale(' + zoom.toFixed(4) + ') translate(-360 -640)">' + tok(s.svg || '') + '</g>';
   }
 
-  /* soft vignette to seat captions and focus the frame (disable per scene with "vignette": false) */
+  /* soft vignette to seat captions and focus the frame (disable per scene with "vignette": false).
+     ids are prefixed vig0/cap0 so art that reuses "vig" or "cap" cannot collide. */
   var vignette = s.vignette === false ? '' :
-    '<rect x="0" y="0" width="720" height="1280" fill="url(#vig)" pointer-events="none"/>' +
-    '<defs><radialGradient id="vig" cx="50%" cy="46%" r="72%">' +
+    '<rect x="0" y="0" width="720" height="1280" fill="url(#vig0)" pointer-events="none"/>' +
+    '<defs><radialGradient id="vig0" cx="50%" cy="46%" r="72%">' +
     '<stop offset="55%" stop-color="#000" stop-opacity="0"/>' +
     '<stop offset="100%" stop-color="#000" stop-opacity="0.42"/></radialGradient></defs>';
 
