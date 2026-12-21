@@ -47,7 +47,7 @@ jobs:
           python - <<'PY'
           import json, re, subprocess, sys, pathlib
           html = pathlib.Path("animation.html").read_text()
-          target = float(json.loads(re.search(r"const DATA = (\{.*?\});", html, re.S).group(1))["duration"])
+          target = float(json.loads(re.search(r"^const DATA = (.+);\s*$", html, re.M).group(1))["duration"])
           out = subprocess.check_output(["ffprobe","-v","error","-show_entries",
                 "format=duration:stream=width,height,r_frame_rate","-of","json","final_video.mp4"])
           info = json.loads(out)
