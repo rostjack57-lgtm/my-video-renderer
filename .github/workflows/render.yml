@@ -4,6 +4,9 @@ on:
     paths:
       - 'animation.html'
       - 'script.txt'
+      - 'scenes.json'
+      - 'render.py'
+  workflow_dispatch:
 
 concurrency:
   group: render-video
@@ -28,21 +31,50 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-chromium
+          key: ${{ runner.os }}-chromium-1.66
 
       - name: Install Tools
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-liberation
           pip install edge-tts playwright
-          playwright install chromium
+          playwright install --with-deps chromium
 
       - name: Render Video
         run: python render.py
+
+      - name: Verify Duration And Specs
+        run: |
+          python - <<'PY'
+          import json, re, subprocess, sys, pathlib
+          html = pathlib.Path("animation.html").read_text()
+          target = float(json.loads(re.search(r"const DATA = (\{.*?\});", html, re.S).group(1))["duration"])
+          out = subprocess.check_output(["ffprobe","-v","error","-show_entries",
+                "format=duration:stream=width,height,r_frame_rate","-of","json","final_video.mp4"])
+          info = json.loads(out)
+          dur = float(info["format"]["duration"])
+          v = [s for s in info["streams"] if s.get("width")][0]
+          print("target", target, "got", dur, v)
+          assert abs(dur - target) <= 0.06, f"duration drift: {dur} vs {target}"
+          assert (v["width"], v["height"]) == (1080, 1920) and v["r_frame_rate"] == "24/1"
+          PY
+
+      - name: Save Caption Timing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-assets
+          path: |
+            words.json
+            script.txt
+            scenes.json
+          if-no-files-found: ignore
 
       - name: Publish Direct MP4 Link
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-video
-          files: final_video.mp4
+          files: |
+            final_video.mp4
+            words.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
