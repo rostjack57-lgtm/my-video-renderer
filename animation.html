@@ -23,10 +23,37 @@
 </head>
 <body>
   <div id="label"></div>
-  <svg id="canvas" viewBox="0 0 720 1280" width="720" height="1280" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="canvas" viewBox="0 0 720 1280" width="720" height="1280" preserveAspectRatio="xMidYMid slice">
+    <defs id="sdefs">
+      <radialGradient id="vig0" cx="50%" cy="46%" r="72%">
+        <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0.42"/>
+      </radialGradient>
+      <radialGradient id="shad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#000" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="mote" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="dofFar" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur stdDeviation="3.2"/>
+        <feColorMatrix type="saturate" values="0.82"/>
+      </filter>
+      <filter id="dofFg" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur stdDeviation="5.5"/>
+      </filter>
+      <pattern id="grainPat" patternUnits="userSpaceOnUse" width="128" height="128">
+        <image id="grainImg" x="0" y="0" width="128" height="128" preserveAspectRatio="none"/>
+      </pattern>
+    </defs>
+    <g id="stage"></g>
+  </svg>
 
 <script>
-const DATA = {"pace": -8, "scenes": [{"start": 0.0, "end": 4.75, "label": "SURFACE", "accent": "#38bdf8", "sfx": "whoosh", "camera": {"zoom": [1.0, 1.18], "pan": [0.0, 0.0, 0.0, -40.0], "rot": [0.0, 0.0], "ease": "inOut"}, "layers": {"base": "<defs><linearGradient id='s1_sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2563eb'/><stop offset='0.55' stop-color='#7dd3fc'/><stop offset='1' stop-color='#fef9c3'/><\/linearGradient><radialGradient id='s1_sun' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fffbeb'/><stop offset='0.45' stop-color='#fde68a'/><stop offset='1' stop-color='#facc15' stop-opacity='0'/><\/radialGradient><\/defs><rect x='-80' y='-80' width='880' height='680' fill='url(#s1_sky)'/><circle cx='560' cy='180' r='200' fill='url(#s1_sun)'/><circle cx='560' cy='180' r='58' fill='#fffbeb'/>", "far": "<g fill='#ffffff' opacity='0.8'><ellipse cx='150' cy='250' rx='95' ry='26'/><ellipse cx='220' cy='232' rx='62' ry='24'/><ellipse cx='640' cy='336' rx='85' ry='22'/><ellipse cx='588' cy='324' rx='55' ry='20'/><\/g><path d='M-80 450 Q40 352 170 450 Z' fill='#0f766e'/><path d='M470 450 Q600 362 720 450 L720 470 L470 470 Z' fill='#0e7490'/><rect x='-80' y='448' width='880' height='14' fill='#0f766e' opacity='0.55'/>", "mid": "<defs><linearGradient id='s1_sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#38bdf8'/><stop offset='0.22' stop-color='#0284c7'/><stop offset='1' stop-color='#082f49'/><\/linearGradient><\/defs><rect x='-80' y='450' width='880' height='910' fill='url(#s1_sea)'/><path d='M-80 462 Q-10 444 60 462 T200 462 T340 462 T480 462 T620 462 T760 462 T900 462' stroke='#bae6fd' stroke-width='9' fill='none' opacity='0.75'/><g fill='#bae6fd' opacity='0.14'><path d='M140 470 L20 1360 L210 1360 L290 470 Z'/><path d='M420 470 L350 1360 L500 1360 L560 470 Z'/><path d='M680 470 L610 1360 L770 1360 L840 470 Z'/><\/g><g fill='#7dd3fc' opacity='0.16'><path d='M250 470 L180 1360 L330 1360 L400 470 Z'/><\/g><g transform=\"translate(540 700) scale(1.3 1.3)\" fill=\"#7dd3fc\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(600 760) scale(-1.0 1.0)\" fill=\"#7dd3fc\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g>", "hero": "<g transform='translate(0 __SHIFT__)'><path d='M236 450 L484 450 L444 504 L276 504 Z' fill='#9a3412'/><path d='M236 450 L484 450 L474 468 L246 468 Z' fill='#f97316'/><g transform=\"translate(360 446) rotate(0) scale(0.95)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"-46\" y=\"-176\" width=\"26\" height=\"58\" rx=\"9\" fill=\"#f97316\"/><path d=\"M0 -96 L-18 -4 M0 -96 L18 -4\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -185 L0 -96\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -166 L-36 -136 M0 -166 L54 -100\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"0\" cy=\"-216\" r=\"31\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"7\"/><circle cx=\"-10\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"9\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><\/g><\/g>", "fg": "<path d='M-80 1210 Q40 1150 170 1205 T430 1200 T690 1205 T880 1190 L880 1360 L-80 1360 Z' fill='#041e2e' opacity='0.92'/><g fill='#e0f2fe' opacity='0.5'><circle cx='520' cy='1120' r='9'/><circle cx='556' cy='1082' r='6'/><circle cx='586' cy='1034' r='4'/><\/g>"}}, {"start": 4.75, "end": 10.15, "label": "SUNLIGHT ZONE", "accent": "#22d3ee", "sfx": "water", "camera": {"zoom": [1.05, 1.2], "pan": [0.0, 30.0, 0.0, -50.0], "rot": [0.0, 0.0], "ease": "inOut"}, "layers": {"base": "<defs><linearGradient id='s2_bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7dd3fc'/><stop offset='0.35' stop-color='#0ea5e9'/><stop offset='1' stop-color='#075985'/><\/linearGradient><radialGradient id='s2_glow' cx='0.5' cy='0' r='0.75'><stop offset='0' stop-color='#e0f2fe' stop-opacity='0.85'/><stop offset='1' stop-color='#38bdf8' stop-opacity='0'/><\/radialGradient><\/defs><rect x='-80' y='-120' width='880' height='1520' fill='url(#s2_bg)'/><rect x='-80' y='-120' width='880' height='640' fill='url(#s2_glow)'/>", "far": "<g fill='#e0f2fe' opacity='0.17'><path d='M90 -60 L-60 1360 L180 1360 L250 -60 Z'/><path d='M330 -60 L240 1360 L400 1360 L470 -60 Z'/><path d='M640 -60 L560 1360 L740 1360 L820 -60 Z'/><\/g><g fill='#0369a1' opacity='0.45' transform='translate(520 250) rotate(-8)'><ellipse cx='0' cy='0' rx='96' ry='30'/><path d='M-92 0 L-150 -36 L-136 0 L-150 36 Z'/><path d='M-10 -26 L18 -68 L36 -22 Z'/><path d='M0 22 L-22 54 L14 30 Z'/><\/g><g transform=\"translate(120 470) scale(1.2 1.2)\" fill=\"#0369a1\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(180 520) scale(1.0 1.0)\" fill=\"#0369a1\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(238 462) scale(1.0 1.0)\" fill=\"#0369a1\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(96 560) scale(0.9 0.9)\" fill=\"#0369a1\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(160 610) scale(0.9 0.9)\" fill=\"#0369a1\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g>", "mid": "<path d='M-80 1360 L-80 1080 Q0 1010 110 1060 Q220 1000 330 1070 Q450 1005 560 1075 Q680 1020 800 1070 L800 1360 Z' fill='#0c4a6e'/><path d='M-80 1360 L-80 1130 Q60 1080 190 1130 Q320 1075 470 1140 Q620 1090 800 1150 L800 1360 Z' fill='#082f49'/><g fill='none' stroke-linecap='round'><path d='M120 1110 q-8 -72 -42 -112 M120 1110 q8 -62 46 -98 M120 1110 q-2 -40 -14 -62' stroke='#fb7185' stroke-width='16'/><path d='M600 1122 q-10 -80 -46 -120 M600 1122 q10 -70 52 -100' stroke='#f472b6' stroke-width='16'/><path d='M420 1126 q4 -70 -10 -122 q-8 -30 4 -52' stroke='#22c55e' stroke-width='13'/><path d='M470 1126 q4 -60 -8 -104' stroke='#16a34a' stroke-width='11'/><\/g><g transform=\"translate(180 700) scale(1.5 1.5)\" fill=\"#fde68a\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(250 760) scale(-1.2 1.2)\" fill=\"#fbbf24\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(540 640) scale(1.3 1.3)\" fill=\"#fdba74\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(600 700) scale(1.1 1.1)\" fill=\"#fdba74\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g><g transform=\"translate(660 620) scale(-1.0 1.0)\" fill=\"#fde68a\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"7\"/><path d=\"M-14 0 L-28 -9 L-28 9 Z\"/><\/g>", "hero": "<g transform=\"translate(340 560) rotate(-38) scale(1.0)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"-46\" y=\"-176\" width=\"26\" height=\"58\" rx=\"9\" fill=\"#f97316\"/><path d=\"M0 -96 L-40 -72 L-64 -86 M0 -96 L-38 -34 L-62 -26\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -185 L0 -96\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -166 L58 -190 M0 -166 L52 -140\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"0\" cy=\"-216\" r=\"31\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"7\"/><circle cx=\"-10\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"9\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><\/g><g fill='#e0f2fe' opacity='0.65'><circle cx='238' cy='500' r='9'/><circle cx='212' cy='470' r='6'/><circle cx='196' cy='440' r='4'/><\/g>", "fg": "<path d='M-80 1360 L-80 1010 Q40 1000 70 1090 Q92 1160 122 1360 Z' fill='#021526'/><path d='M800 1360 L800 1020 Q700 1010 660 1100 Q640 1180 618 1360 Z' fill='#021526'/><g fill='#bae6fd' opacity='0.35'><circle cx='250' cy='1150' r='7'/><circle cx='300' cy='1080' r='5'/><circle cx='640' cy='820' r='6'/><circle cx='100' cy='760' r='5'/><\/g>"}}, {"start": 10.15, "end": 13.25, "label": "TWILIGHT ZONE", "accent": "#a78bfa", "sfx": "rise", "camera": {"zoom": [1.08, 1.2], "pan": [0.0, 0.0, 0.0, -30.0], "rot": [0.0, 0.0], "ease": "inOut"}, "layers": {"base": "<defs><linearGradient id='s3_bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0c4a6e'/><stop offset='0.45' stop-color='#082f49'/><stop offset='1' stop-color='#020617'/><\/linearGradient><radialGradient id='s3_lure' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fef9c3'/><stop offset='0.3' stop-color='#fde047' stop-opacity='0.8'/><stop offset='1' stop-color='#fde047' stop-opacity='0'/><\/radialGradient><\/defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s3_bg)'/>", "far": "<g fill='#67e8f9' opacity='0.4'><path d='M70 340 q46 -62 92 0 z'/><path d='M92 356 q-10 62 4 92 M116 362 q0 60 6 94 M140 356 q10 62 -2 92' stroke='#67e8f9' stroke-width='5' fill='none'/><\/g><g fill='#a5f3fc' opacity='0.45'><circle cx='600' cy='300' r='7'/><circle cx='660' cy='420' r='5'/><circle cx='210' cy='560' r='6'/><circle cx='120' cy='720' r='4'/><circle cx='640' cy='700' r='5'/><circle cx='300' cy='260' r='4'/><\/g>", "mid": "<g transform='translate(420 470) scale(0.94)'><path d='M150 20 q80 -70 130 -44 q-56 46 -124 78 z' fill='#24688f'/><circle cx='40' cy='30' r='138' fill='#1f5a7d'/><path d='M-40 -40 L-210 -84 L-150 6 Z' fill='#0e334d'/><path d='M-40 70 L-200 112 L-120 34 Z' fill='#0e334d'/><circle cx='40' cy='30' r='138' fill='none' stroke='#3d8fbd' stroke-width='5' opacity='0.55'/><g fill='#f8fafc'><path d='M-190 -70 L-176 -30 L-164 -62 Z'/><path d='M-150 -50 L-138 -16 L-124 -48 Z'/><path d='M-176 96 L-158 62 L-142 84 Z'/><path d='M-136 82 L-120 52 L-104 70 Z'/><\/g><circle cx='10' cy='-6' r='27' fill='#e2e8f0'/><circle cx='4' cy='-4' r='11' fill='#0f172a'/><path d='M40 -100 q-60 -80 -150 -60' stroke='#4da3d0' stroke-width='10' fill='none' stroke-linecap='round'/><g transform='translate(-110 -160) scale(__PULSE__) translate(110 160)'><circle cx='-110' cy='-160' r='150' fill='url(#s3_lure)'/><circle cx='-110' cy='-160' r='26' fill='#fef9c3'/><\/g><\/g>", "hero": "<path d='M300 985 L640 360 L780 580 Z' fill='#e0f2fe' opacity='0.13'/><g transform='translate(205 1075)'><ellipse cx='0' cy='0' rx='148' ry='104' fill='#f59e0b' stroke='#b45309' stroke-width='8'/><ellipse cx='0' cy='34' rx='144' ry='68' fill='#d97706' opacity='0.35'/><circle cx='150' cy='0' r='22' fill='#b45309'/><path d='M62 -96 L62 -142 L100 -142' stroke='#b45309' stroke-width='13' fill='none' stroke-linecap='round'/><circle cx='0' cy='0' r='74' fill='#0ea5e9' stroke='#fde68a' stroke-width='10'/><g transform=\"translate(0 62) rotate(0) scale(0.5)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"-46\" y=\"-176\" width=\"26\" height=\"58\" rx=\"9\" fill=\"#f97316\"/><path d=\"M0 -96 L-14 -4 M0 -96 L16 -4\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -185 L0 -96\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -166 L40 -150\" stroke=\"#0f172a\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"0\" cy=\"-216\" r=\"31\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"7\"/><circle cx=\"-10\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"9\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><\/g><circle cx='336' cy='990' r='18' fill='#fef9c3'/><\/g>", "fg": "<g fill='#a5f3fc' opacity='0.45'><circle cx='560' cy='1120' r='6'/><circle cx='620' cy='1030' r='4'/><circle cx='120' cy='380' r='5'/><circle cx='660' cy='860' r='4'/><circle cx='280' cy='300' r='4'/><\/g>"}}, {"start": 13.25, "end": 16.4, "label": "THE TRENCH", "accent": "#fb923c", "sfx": "boom", "camera": {"zoom": [1.02, 1.14], "pan": [0.0, 0.0, 0.0, -26.0], "rot": [0.0, 0.0], "shake": 12, "ease": "out"}, "layers": {"base": "<defs><linearGradient id='s4_bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#11507e'/><stop offset='0.4' stop-color='#0a3554'/><stop offset='1' stop-color='#04182a'/><\/linearGradient><radialGradient id='s4_g1'><stop offset='0' stop-color='#38bdf8' stop-opacity='0.5'/><stop offset='1' stop-color='#38bdf8' stop-opacity='0'/><\/radialGradient><radialGradient id='s4_g2'><stop offset='0' stop-color='#7dd3fc' stop-opacity='0.34'/><stop offset='1' stop-color='#7dd3fc' stop-opacity='0'/><\/radialGradient><\/defs><rect x='-80' y='0' width='880' height='1370' fill='url(#s4_bg)'/><ellipse cx='366' cy='1180' rx='360' ry='330' fill='url(#s4_g1)'/><ellipse cx='366' cy='420' rx='300' ry='280' fill='url(#s4_g2)'/>", "far": "<path d='M-80 160 L250 160 L300 440 L270 700 L330 980 L280 1270 L-80 1270 Z' fill='#12496b'/><path d='M800 160 L470 160 L420 440 L450 700 L390 980 L440 1270 L800 1270 Z' fill='#0d3a58'/><path d='M250 160 L300 440 L270 700 L330 980 L280 1270' stroke='#3b9fd0' stroke-width='8' fill='none' opacity='0.85'/><path d='M470 160 L420 440 L450 700 L390 980 L440 1270' stroke='#2b8fbf' stroke-width='8' fill='none' opacity='0.85'/><g><path d='M292 262 L366 148 L440 262 Z' fill='#334155'/><path d='M346 180 L366 148 L386 180 L376 172 L366 190 L356 172 Z' fill='#f1f5f9'/><text x='456' y='236' font-family='Liberation Sans, Arial, sans-serif' font-weight='900' font-size='36' fill='#93c5fd'>8.8 km<\/text><path d='M366 276 L366 1120' stroke='#38bdf8' stroke-width='5' stroke-dasharray='14 18' opacity='0.6'/><text x='386' y='1150' font-family='Liberation Sans, Arial, sans-serif' font-weight='900' font-size='38' fill='#7dd3fc'>11 km<\/text><\/g>", "mid": "<ellipse cx='360' cy='1240' rx='260' ry='160' fill='url(#s4_g1)'/><g fill='#7dd3fc' opacity='0.6'><circle cx='392' cy='520' r='7'/><circle cx='462' cy='760' r='5'/><circle cx='334' cy='880' r='6'/><circle cx='474' cy='1010' r='4'/><circle cx='300' cy='640' r='4'/><circle cx='214' cy='880' r='5'/><circle cx='530' cy='620' r='6'/><circle cx='250' cy='1080' r='4'/><\/g>", "hero": "<path d='M404 642 L600 1200 L260 1200 Z' fill='#fef3c7' opacity='0.12'/><path d='M120 664 L444 664 L492 734 L96 734 Z' fill='#0e3a58'/><path d='M120 664 L444 664 L440 682 L126 682 Z' fill='#1b5c86'/><g transform=\"translate(300 656) rotate(0) scale(0.92)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"-46\" y=\"-176\" width=\"26\" height=\"58\" rx=\"9\" fill=\"#f97316\"/><path d=\"M0 -96 L-30 -54 L-12 -4 M0 -96 L24 -50 L36 -4\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -185 L0 -100\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -166 L-30 -128 M0 -166 L40 -118\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"0\" cy=\"-216\" r=\"31\" fill=\"#f8fafc\" stroke=\"#f1f5f9\" stroke-width=\"7\"/><circle cx=\"-10\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"9\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><\/g><circle cx='356' cy='716' r='12' fill='#fde68a'/>", "fg": "<path d='M-80 1370 L-80 1190 L150 1110 L300 1210 L470 1120 L800 1220 L800 1370 Z' fill='#04161f'/><path d='M-80 1190 L150 1110 L300 1210 L470 1120 L800 1220' stroke='#2b8fbf' stroke-width='5' fill='none' opacity='0.45'/><g fill='#7dd3fc' opacity='0.45'><circle cx='560' cy='1060' r='5'/><circle cx='120' cy='1040' r='4'/><\/g>"}}, {"start": 16.4, "end": 20.0, "label": "UNCHARTED", "accent": "#22d3ee", "sfx": "chime", "camera": {"zoom": [1.3, 1.0], "pan": [0.0, 0.0, 0.0, 0.0], "rot": [0.0, 0.0], "ease": "outExpo"}, "layers": {"base": "<defs><linearGradient id='s5_bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#08304d'/><stop offset='0.5' stop-color='#051d33'/><stop offset='1' stop-color='#03111e'/><\/linearGradient><radialGradient id='s5_g1'><stop offset='0' stop-color='#22d3ee' stop-opacity='0.4'/><stop offset='1' stop-color='#22d3ee' stop-opacity='0'/><\/radialGradient><radialGradient id='s5_g2'><stop offset='0' stop-color='#0ea5e9' stop-opacity='0.5'/><stop offset='1' stop-color='#0ea5e9' stop-opacity='0'/><\/radialGradient><radialGradient id='s5_gl'><stop offset='0' stop-color='#fef9c3' stop-opacity='0.75'/><stop offset='0.3' stop-color='#fde68a' stop-opacity='0.34'/><stop offset='1' stop-color='#fde68a' stop-opacity='0'/><\/radialGradient><radialGradient id='s5_gv'><stop offset='0' stop-color='#fb923c' stop-opacity='0.6'/><stop offset='1' stop-color='#fb923c' stop-opacity='0'/><\/radialGradient><\/defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s5_bg)'/><ellipse cx='360' cy='300' rx='360' ry='280' fill='url(#s5_g1)'/><ellipse cx='360' cy='1120' rx='460' ry='360' fill='url(#s5_g2)'/>", "far": "<text x='360' y='268' text-anchor='middle' font-family='Liberation Sans, Arial, sans-serif' font-weight='900' font-size='128' fill='#22d3ee'>80%<\/text><text x='360' y='342' text-anchor='middle' font-family='Liberation Sans, Arial, sans-serif' font-weight='900' font-size='42' letter-spacing='8' fill='#a5f3fc'>UNMAPPED<\/text><ellipse cx='415' cy='1180' rx='320' ry='210' fill='url(#s5_g2)'/><g stroke='#2b8fbf' stroke-width='3' opacity='0.6' fill='none'><path d='M-80 880 L800 880'/><path d='M-80 1010 L800 1010'/><path d='M-80 1140 L800 1140'/><path d='M-80 1270 L800 1270'/><path d='M40 820 L40 1360'/><path d='M190 820 L190 1360'/><path d='M340 820 L340 1360'/><path d='M490 820 L490 1360'/><path d='M640 820 L640 1360'/><path d='M790 820 L790 1360'/><\/g><g fill='#22d3ee' opacity='0.42'><rect x='344' y='1014' width='142' height='122'/><rect x='194' y='1144' width='142' height='122'/><rect x='494' y='884' width='142' height='122'/><\/g><path d='M-80 1240 Q60 1170 190 1230 Q330 1160 470 1225 Q610 1160 800 1230 L800 1370 L-80 1370 Z' fill='#083650'/>", "mid": "<g transform='translate(150 905) scale(__PULSE__) translate(-150 -905)'><ellipse cx='150' cy='872' rx='170' ry='120' fill='url(#s5_gv)'/><path d='M130 906 L150 828 L170 906 Z' fill='#0b3f5e'/><path d='M150 828 q-18 -42 6 -76 q24 36 -6 76 z' fill='#fdba74' opacity='0.5'/><\/g><g fill='#12496b'><ellipse cx='205' cy='690' rx='104' ry='30'/><path d='M111 690 L51 654 L67 690 L51 726 Z'/><path d='M255 680 L277 660 L273 686 Z'/><\/g><g fill='#7dd3fc' opacity='0.55'><circle cx='110' cy='610' r='6'/><circle cx='310' cy='550' r='4'/><circle cx='440' cy='490' r='5'/><circle cx='680' cy='590' r='4'/><circle cx='540' cy='700' r='5'/><circle cx='250' cy='760' r='4'/><\/g>", "hero": "<path d='M404 848 L800 848 L800 904 L378 904 Z' fill='#0d4568'/><path d='M404 848 L800 848 L796 864 L400 864 Z' fill='#17608c'/><circle cx='632' cy='634' r='150' fill='url(#s5_gl)'/><circle cx='632' cy='634' r='26' fill='#fef9c3'/><g transform=\"translate(560 848) rotate(0) scale(0.86)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"-46\" y=\"-176\" width=\"26\" height=\"58\" rx=\"9\" fill=\"#f97316\"/><path d=\"M0 -96 L-16 -4 M0 -96 L18 -4\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -185 L0 -96\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 -166 L-34 -136 M0 -166 L84 -246\" stroke=\"#f1f5f9\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"0\" cy=\"-216\" r=\"31\" fill=\"#f8fafc\" stroke=\"#f1f5f9\" stroke-width=\"7\"/><circle cx=\"-10\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"9\" cy=\"-220\" r=\"3.6\" fill=\"#0f172a\"/><\/g>", "fg": "<path d='M-80 1370 L-80 1250 L140 1180 L320 1270 L520 1200 L800 1280 L800 1370 Z' fill='#03101c'/><path d='M-80 1250 L140 1180 L320 1270 L520 1200 L800 1280' stroke='#2b8fbf' stroke-width='5' fill='none' opacity='0.45'/><g fill='#7dd3fc' opacity='0.45'><circle cx='240' cy='1090' r='5'/><circle cx='700' cy='1130' r='4'/><\/g>"}}], "duration": 20.0};
+const DATA = {"pace": -4, "scenes": [{"start": 0.0, "end": 5.0, "label": "OPEN OCEAN", "accent": "#38bdf8", "sfx": "water", "camera": {"zoom": [1.0, 1.14], "pan": [0.0, 0.0, 0.0, -26.0], "rot": [0.0, 0.0], "shake": 0, "ease": "inOut"}, "layers": {"base": "<defs><linearGradient id='s1_sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#03111e'/><stop offset='0.55' stop-color='#0c4a6e'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><radialGradient id='s1_sun' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fde68a'/><stop offset='0.6' stop-color='#facc15'/><stop offset='1' stop-color='#facc15' stop-opacity='0'/><\/radialGradient><linearGradient id='s1_sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0e7490'/><stop offset='1' stop-color='#164e63'/><\/linearGradient><linearGradient id='s1_waves' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#22d3ee'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><linearGradient id='s1_boat' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a16207'/><stop offset='1' stop-color='#7c2d12'/><\/linearGradient><linearGradient id='s1_fg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67e8f9'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><\/defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s1_sky)'/>", "far": "<g><circle cx='360' cy='148' r='60' fill='url(#s1_sun)'/><ellipse cx='360' cy='205' rx='330' ry='26' fill='#38bdf8' opacity='0.18'/><rect x='-80' y='228' width='880' height='520' fill='#0e7490'/><path d='M-80,262 Q120,238 320,262 Q520,286 800,262 L800,420 L-80,420 Z' fill='#155e75'/><\/g>", "mid": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,330 Q120,300 320,330 Q520,360 800,330 L800,620 L-80,620 Z' fill='url(#s1_sea)'/><path d='M-80,392 Q160,364 360,392 Q560,420 800,392' fill='none' stroke='#38bdf8' stroke-width='5' opacity='0.55'/><path d='M-80,470 Q160,444 360,470 Q560,498 800,470' fill='none' stroke='#38bdf8' stroke-width='4' opacity='0.4'/><circle cx='150' cy='300' r='4' fill='#e0f2fe' opacity='0.8'/><circle cx='560' cy='330' r='3' fill='#e0f2fe' opacity='0.7'/><circle cx='400' cy='280' r='3' fill='#e0f2fe' opacity='0.7'/><\/g>", "hero": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,540 Q180,512 360,540 Q560,568 800,540 L800,624 L-80,624 Z' fill='url(#s1_waves)'/><g transform='translate(360 560) scale(__PULSE__)'><path d='M-150,18 Q0,72 150,18 L120,-2 Q0,30 -120,-2 Z' fill='url(#s1_boat)'/><line x1='0' y1='-2' x2='0' y2='-150' stroke='#b45309' stroke-width='6' stroke-linecap='round'/><path d='M2,-148 Q70,-118 2,-84 Z' fill='#f8fafc'/><line x1='0' y1='-150' x2='-46' y2='-166' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='40' y2='-176' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='0' y2='-60' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-60' x2='-30' y2='-10' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-60' x2='30' y2='-10' stroke='#fff' stroke-width='7' stroke-linecap='round'/><rect x='-30' y='-132' width='18' height='26' rx='5' fill='#f97316'/><circle cx='0' cy='-176' r='22' fill='#fff'/><circle cx='-7' cy='-179' r='3.2' fill='#0b1020'/><circle cx='8' cy='-179' r='3.2' fill='#0b1020'/><path d='M-6,-165 Q0,-161 6,-165' fill='none' stroke='#0b1020' stroke-width='2.6' stroke-linecap='round'/><\/g><\/g>", "fg": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,600 Q180,574 360,600 Q560,626 800,600 L800,624 L-80,624 Z' fill='url(#s1_fg)' opacity='0.92'/><g opacity='0.7'><line x1='-40' y1='120' x2='240' y2='120' stroke='#bae6fd' stroke-width='3' stroke-linecap='round'/><line x1='300' y1='180' x2='560' y2='180' stroke='#bae6fd' stroke-width='2.5' stroke-linecap='round'/><line x1='40' y1='240' x2='300' y2='240' stroke='#bae6fd' stroke-width='2' stroke-linecap='round'/><\/g><\/g>"}}, {"start": 5.0, "end": 10.0, "label": "TEST VIDEO", "accent": "#facc15", "sfx": "pop", "camera": {"zoom": [1.22, 1.0], "pan": [12.0, -20.0, -8.0, 10.0], "rot": [0.0, 0.0], "shake": 6, "ease": "out"}, "layers": {"base": "<defs><linearGradient id='s2_sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#03111e'/><stop offset='0.55' stop-color='#0c4a6e'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><radialGradient id='s2_sun' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fde68a'/><stop offset='0.6' stop-color='#facc15'/><stop offset='1' stop-color='#facc15' stop-opacity='0'/><\/radialGradient><linearGradient id='s2_sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0e7490'/><stop offset='1' stop-color='#164e63'/><\/linearGradient><linearGradient id='s2_waves' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67e8f9'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><linearGradient id='s2_boat' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a16207'/><stop offset='1' stop-color='#7c2d12'/><\/linearGradient><linearGradient id='s2_fg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a5f3fc'/><stop offset='1' stop-color='#155e75'/><\/linearGradient><\/defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s2_sky)'/>", "far": "<g><circle cx='360' cy='150' r='58' fill='url(#s2_sun)'/><ellipse cx='360' cy='205' rx='320' ry='24' fill='#facc15' opacity='0.2'/><rect x='-80' y='230' width='880' height='520' fill='#0e7490'/><path d='M-80,262 Q120,236 320,262 Q520,288 800,262 L800,420 L-80,420 Z' fill='#155e75'/><\/g>", "mid": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,332 Q120,300 320,332 Q520,364 800,332 L800,620 L-80,620 Z' fill='url(#s2_sea)'/><path d='M-80,394 Q160,362 360,394 Q560,426 800,394' fill='none' stroke='#facc15' stroke-width='5' opacity='0.5'/><path d='M-80,472 Q160,446 360,472 Q560,502 800,472' fill='none' stroke='#38bdf8' stroke-width='4' opacity='0.45'/><circle cx='180' cy='300' r='4' fill='#fef9c3' opacity='0.85'/><circle cx='540' cy='320' r='3' fill='#fef9c3' opacity='0.75'/><circle cx='420' cy='280' r='3' fill='#fef9c3' opacity='0.7'/><\/g>", "hero": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,540 Q180,510 360,540 Q560,570 800,540 L800,624 L-80,624 Z' fill='url(#s2_waves)'/><g transform='translate(360 548) scale(__PULSE__)'><path d='M-150,18 Q0,72 150,18 L120,-2 Q0,30 -120,-2 Z' fill='url(#s2_boat)'/><line x1='0' y1='-2' x2='0' y2='-150' stroke='#b45309' stroke-width='6' stroke-linecap='round'/><path d='M2,-148 Q74,-116 2,-82 Z' fill='#f8fafc'/><line x1='0' y1='-150' x2='-52' y2='-188' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='40' y2='-166' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='0' y2='-64' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-64' x2='-34' y2='-14' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-64' x2='34' y2='-14' stroke='#fff' stroke-width='7' stroke-linecap='round'/><rect x='-30' y='-136' width='18' height='26' rx='5' fill='#f97316'/><circle cx='0' cy='-180' r='22' fill='#fff'/><circle cx='-7' cy='-183' r='3.4' fill='#0b1020'/><circle cx='8' cy='-183' r='3.4' fill='#0b1020'/><path d='M-8,-168 Q0,-158 8,-168' fill='none' stroke='#0b1020' stroke-width='3' stroke-linecap='round'/><path d='M-26,-200 Q0,-214 26,-200' fill='none' stroke='#facc15' stroke-width='3' stroke-linecap='round' opacity='0.85'/><\/g><g opacity='0.85'><path d='M-190,10 Q0,40 190,10' fill='none' stroke='#e0f2fe' stroke-width='4' stroke-linecap='round'/><circle cx='-120' cy='30' r='4' fill='#e0f2fe'/><circle cx='110' cy='26' r='4' fill='#e0f2fe'/><circle cx='0' cy='44' r='3' fill='#e0f2fe'/><\/g><\/g>", "fg": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,600 Q180,572 360,600 Q560,628 800,600 L800,624 L-80,624 Z' fill='url(#s2_fg)' opacity='0.92'/><g opacity='0.7'><line x1='60' y1='120' x2='340' y2='120' stroke='#fef9c3' stroke-width='3' stroke-linecap='round'/><line x1='320' y1='180' x2='580' y2='180' stroke='#fef9c3' stroke-width='2.5' stroke-linecap='round'/><line x1='-20' y1='240' x2='240' y2='240' stroke='#fef9c3' stroke-width='2' stroke-linecap='round'/><\/g><\/g>"}}], "duration": 10.0};
 const SCENES = DATA.scenes || [];
 const TOTAL = DATA.duration || (SCENES.length ? Math.max.apply(null, SCENES.map(function (s) { return s.end; })) : 45);
 
@@ -36,16 +63,42 @@ let CUES = [];    // [{ t, s, e }] 1-2 word caption cues
 window.setWords = function (words) { WORDS = words || []; };
 window.setCues = function (cues) { CUES = cues || []; };
 
+/* one noise tile for the whole video, generated once */
+(function () {
+  var cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  var g = cv.getContext('2d'), im = g.createImageData(128, 128), d = im.data;
+  for (var i = 0; i < d.length; i += 4) {
+    var v = Math.random() < 0.5 ? 0 : 255;
+    d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.floor(Math.random() * 120);
+  }
+  g.putImageData(im, 0, 0);
+  document.getElementById('grainImg').setAttributeNS('http://www.w3.org/1999/xlink', 'href', cv.toDataURL('image/png'));
+})();
+
 /* ---------- helpers ---------- */
 var EASE = {
   linear: function (x) { return x; },
   inOut: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
   out: function (x) { return 1 - Math.pow(1 - x, 3); },
   in: function (x) { return x * x * x; },
-  outExpo: function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+  outExpo: function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); },
+  spring: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(7.5 * x); },
+  springSoft: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-4.2 * x) * Math.cos(5.2 * x); },
+  snap: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-9.0 * x) * Math.cos(12 * x); }
 };
 var LAYER_ORDER = ['base', 'far', 'mid', 'hero', 'fg'];
 var LAYER_DEPTH = { base: 0.12, far: 0.32, mid: 0.62, hero: 1.0, fg: 1.38 };
+/* v3: named camera moves — shorthand for zoom/pan, all overridable per scene */
+var MOVES = {
+  push:  { zoom: [1.02, 1.16], pan: [0, 0, 0, -16] },
+  pull:  { zoom: [1.18, 1.04], pan: [0, -14, 0, 0] },
+  panL:  { zoom: [1.14, 1.14], pan: [70, 6, -70, -6] },
+  panR:  { zoom: [1.14, 1.14], pan: [-70, -6, 70, 6] },
+  tiltUp:{ zoom: [1.14, 1.14], pan: [0, 46, 0, -46] },
+  settle:{ zoom: [1.22, 1.05], pan: [0, 0, 0, 0] },
+  drift: { zoom: [1.08, 1.12], pan: [18, 8, -18, -8] }
+};
 var DEFAULT_CAMERA = { zoom: [1.05, 1.12], pan: [0, 0, 0, -24], rot: [0, 0], shake: 0, ease: 'inOut' };
 
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -58,6 +111,186 @@ function arr(v, n, d) {
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+/* ---------- v3 actor rig: a jointed puppet evaluated per frame ---------- */
+function rd(v) { return Math.round(v * 10) / 10; }
+
+var RIG = { thigh: 46, shin: 46, torso: 68, neck: 40, head: 30, upper: 32, fore: 30 };
+
+var RPOSES = {
+  idle:   { tA:  6, tB: -7, kA: 7, kB: 5, uA:   7, uB:  -7, eA: 14, eB: 12, lean: 2 },
+  crouch: { tA: 66, tB: 54, kA: 100, kB: 90, uA: -20, uB: 26, eA: 34, eB: 28, lean: 12 },
+  point:  { tA:  6, tB: -7, kA: 7, kB: 5, uA: 112, uB: -12, eA: 10, eB: 14, lean: 3 },
+  shrug:  { tA:  7, tB: -7, kA: 8, kB: 6, uA:  92, uB: -92, eA: 70, eB: 70, lean: 0 },
+  hold:   { tA:  6, tB: -7, kA: 7, kB: 5, uA: 126, uB: -10, eA: 28, eB: 14, lean: 2 },
+  wave:   { tA:  6, tB: -7, kA: 7, kB: 5, uA: 148, uB:  -8, eA: 22, eB: 14, lean: 1 }
+};
+
+function hash01(n) {
+  var a = (n | 0) + 0x9e3779b9;
+  a = Math.imul(a ^ (a >>> 16), 0x85ebca6b);
+  a = Math.imul(a ^ (a >>> 13), 0xc2b2ae35);
+  return ((a ^ (a >>> 16)) >>> 0) / 4294967296;
+}
+function jp(x, y, ang, len) {        /* 0 deg = straight down, +90 = forward */
+  var r = ang * Math.PI / 180;
+  return [x + Math.sin(r) * len, y + Math.cos(r) * len];
+}
+function ln(pts, col, w) {
+  var d = 'M' + rd(pts[0]) + ' ' + rd(pts[1]);
+  for (var i = 2; i < pts.length; i += 2) d += ' L' + rd(pts[i]) + ' ' + rd(pts[i + 1]);
+  return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '"/>';
+}
+
+function mulberry(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+var GRADES = {
+  warm:  { c: '#ff9a3c', o: 0.15 },
+  cool:  { c: '#3aa0ff', o: 0.15 },
+  teal:  { c: '#12b5a6', o: 0.14 },
+  night: { c: '#2b3fd6', o: 0.17 },
+  amber: { c: '#ffb020', o: 0.13 }
+};
+/* dust motes: seeded, drifting upward, wrapping. Drawn above the hero layer, below fg. */
+function dustLayer(s, sec, seedIdx) {
+  var n = s.particles == null ? (s.layers ? 34 : 0) : s.particles;
+  if (!n) return '';
+  var col = s.dust || '#dff3ff', o = [], r = mulberry(seedIdx * 131 + 7);
+  for (var i = 0; i < n; i++) {
+    var x = r() * 840 - 60, y = r() * 1400 - 60, rad = 1 + r() * 3.2,
+        sp = 4 + r() * 26, ph = r() * 6.283, op = 0.18 + r() * 0.5, sw = 6 + r() * 16;
+    var yy = (y - sp * sec) % 1400; if (yy < -60) yy += 1400;
+    var xx = x + Math.sin(sec * 0.6 + ph) * sw;
+    o.push('<ellipse cx="' + rd(xx) + '" cy="' + rd(yy) + '" rx="' + (rad * 1.5).toFixed(1) + '" ry="' +
+           rad.toFixed(1) + '" fill="' + col + '" opacity="' + op.toFixed(2) + '"/>');
+  }
+  return '<g pointer-events="none" opacity="' + (s.dustOpacity == null ? 0.5 : s.dustOpacity) + '">' + o.join('') + '</g>';
+}
+
+function actorSvg(a, sec, seedIdx) {
+  var sd = a.seed != null ? a.seed : (seedIdx + 1);
+  var s = a.scale || 0.9;
+  var f = (a.facing === 'left') ? -1 : 1;
+  var ink = a.ink || '#0f172a';
+  var inkFar = a.inkFar || '#4b5b70';
+  var skin = a.skin || '#f8fafc';
+  var accent = a.accent || '#f97316';
+  var sw = a.weight || 8;
+  var amp = a.bob == null ? 1 : a.bob;
+  var pose = a.pose || 'idle';
+  var gait = (pose === 'walk' || pose === 'run') ? pose : null;
+  var P = RPOSES[pose] || RPOSES.idle;
+  var t = sec;
+
+  var tA, tB, kA, kB, uA, uB, eA, eB;
+  if (gait) {
+    var rate = gait === 'run' ? 2.6 : 1.7;
+    var ph = t * rate * Math.PI * 2 + sd;
+    var la = gait === 'run' ? 34 : 24, ka = gait === 'run' ? 64 : 34, aa = gait === 'run' ? 40 : 22;
+    tA = la * Math.sin(ph); tB = la * Math.sin(ph + Math.PI);
+    kA = ka * Math.max(0, Math.sin(ph + 1.0)); kB = ka * Math.max(0, Math.sin(ph + Math.PI + 1.0));
+    uA = -aa * Math.sin(ph); uB = -aa * Math.sin(ph + Math.PI);
+    eA = gait === 'run' ? 72 : 24; eB = eA;
+  } else {
+    tA = P.tA; tB = P.tB; kA = P.kA; kB = P.kB; uA = P.uA; uB = P.uB; eA = P.eA; eB = P.eB;
+  }
+
+  /* idle acting: breathing through the knees, arm drift, slow lean, head look, blinks */
+  var br = Math.sin(t * 2.15 + sd * 1.7) * 5.6 * amp;
+  kA += br; kB += br; tA -= br * 0.3; tB -= br * 0.3;
+  var drift = Math.sin(t * 1.31 + sd * 2.3) * 12 * amp;
+  var drift2 = Math.sin(t * 1.31 + sd * 2.3 + 1.1) * 9 * amp;
+  if (!gait) { uA += drift; uB -= drift2; }
+  var sway = Math.sin(t * 0.71 + sd * 1.3) * 7 * amp;
+  var lean = (P.lean || 0) + (a.lean || 0) + Math.sin(t * 0.62 + sd) * 3.6 * amp;
+  var look = Math.max(-1, Math.min(1, (a.look || 0) + Math.sin(t * 0.47 + sd * 3.1) * 0.45));
+
+  var lr = lean * Math.PI / 180;
+  var nx = sway + Math.sin(lr) * RIG.torso, ny = -Math.cos(lr) * RIG.torso;
+  var hx = nx + Math.sin(lr) * RIG.neck;
+  var hy = ny - Math.cos(lr) * RIG.neck + Math.sin(t * 1.9 + sd * 0.8) * 4.0 * amp;
+
+  var kn = jp(sway, 0, tA, RIG.thigh), an = jp(kn[0], kn[1], tA - kA, RIG.shin);
+  var kf = jp(sway, 0, tB, RIG.thigh), af = jp(kf[0], kf[1], tB - kB, RIG.shin);
+  var ground = Math.max(an[1], af[1]) + 2;          /* auto-ground: feet always touch actor.y */
+
+  var shx = sway + Math.sin(lr) * RIG.torso * 0.86, shy = -Math.cos(lr) * RIG.torso * 0.86;
+  var en = jp(shx, shy, uA, RIG.upper), hn = jp(en[0], en[1], uA + eA, RIG.fore);
+  var ef = jp(shx, shy, uB, RIG.upper), hf = jp(ef[0], ef[1], uB + eB, RIG.fore);
+
+  var bp = 3.15, bo = sd * 4.7, bn = Math.floor((t + bo) / bp), bt = (t + bo) - bn * bp;
+  var blink = bt < 0.115 && hash01(bn * 7 + sd * 31) > 0.12;
+
+  var o = [];
+  if (a.shadow !== false) {
+    o.push('<ellipse cx="' + rd(sway * 0.5) + '" cy="' + rd(ground) + '" rx="' + (58 * (a.shadow || 1)).toFixed(1) +
+           '" ry="' + (13 * (a.shadow || 1)).toFixed(1) + '" fill="url(#shad)"/>');
+  }
+  if (a.pack !== false) {
+    o.push('<g transform="translate(' + rd(sway) + ' 0) rotate(' + rd(lean) + ')"><rect x="-42" y="-108" width="26" height="58" rx="10" fill="' + accent +
+           '" stroke="' + ink + '" stroke-width="' + (sw * 0.46).toFixed(1) + '"/></g>');
+  }
+  o.push(ln([sway, 0, kf[0], kf[1], af[0], af[1], af[0] + 11, af[1] + 3], inkFar, sw - 1.4));   /* far leg, far arm */
+  o.push(ln([shx, shy, ef[0], ef[1], hf[0], hf[1]], inkFar, sw - 1.4));
+  o.push(ln([sway, 0, kn[0], kn[1], an[0], an[1], an[0] + 12, an[1] + 3], ink, sw));            /* near leg */
+  if (a.shirt) {
+    o.push(ln([sway, 0, nx, ny], ink, 26));
+    o.push(ln([sway, 0, nx, ny], a.shirt, 19));
+  } else {
+    o.push(ln([sway, 0, nx, ny], ink, sw + 1));
+  }
+  if (a.sash) o.push(ln([nx * 0.86 + 5, ny * 0.86 - 4, sway + 5, -8], a.sash, 9));
+  o.push(ln([nx, ny, hx, hy], ink, sw));                                                     /* neck */
+  o.push(ln([shx, shy, en[0], en[1], hn[0], hn[1]], ink, sw));                               /* near arm */
+  o.push('<circle cx="' + rd(hn[0]) + '" cy="' + rd(hn[1]) + '" r="' + (sw * 0.62).toFixed(1) + '" fill="' + ink + '"/>');
+  if (a.prop) {
+    o.push('<g transform="translate(' + rd(hn[0]) + ' ' + rd(hn[1]) + ') rotate(' + (a.propRot || 0) +
+           ') scale(' + (a.propScale || 1) + ')">' + a.prop + '</g>');
+  }
+
+  var hsx = 1 - 0.16 * Math.abs(look);
+  var eyeX = 3 + look * 11, eyey = -5;
+  var browY = -22 - (a.brow != null ? a.brow : (0.5 + 0.5 * Math.sin(t * 0.9 + sd * 2.1))) * 4;
+  var h = [];
+  h.push('<circle r="' + RIG.head + '" fill="' + skin + '" stroke="' + ink + '" stroke-width="' + sw + '"/>');
+  if (a.rim !== false) {
+    var rimC = a.rim || '#ffffff';
+    h.push('<path d="M-22 0 A22 22 0 0 1 0 -22" fill="none" stroke="' + rimC + '" stroke-width="5" opacity="0.55" stroke-linecap="round"/>');
+  }
+  if (blink) {
+    h.push(ln([eyeX - 12, eyey, eyeX - 4, eyey], ink, 3.6));
+    h.push(ln([eyeX + 4, eyey, eyeX + 12, eyey], ink, 3.6));
+  } else {
+    h.push('<ellipse cx="' + rd(eyeX - 8) + '" cy="' + eyey + '" rx="4.2" ry="5.3" fill="' + ink + '"/>');
+    h.push('<ellipse cx="' + rd(eyeX + 8) + '" cy="' + eyey + '" rx="4.2" ry="5.3" fill="' + ink + '"/>');
+  }
+  h.push(ln([eyeX - 13, browY, eyeX - 4, browY - 1.5], ink, 3.4));
+  h.push(ln([eyeX + 4, browY - 1.5, eyeX + 13, browY], ink, 3.4));
+  if (a.moustache) {
+    h.push('<path d="M' + rd(eyeX - 15) + ' 11 Q' + rd(eyeX - 6) + ' 21 ' + rd(eyeX) + ' 13 Q' + rd(eyeX + 6) +
+           ' 21 ' + rd(eyeX + 15) + ' 11" fill="none" stroke="' + ink + '" stroke-width="4.4" stroke-linecap="round"/>');
+  }
+  if (a.hat === 'straw') {
+    h.push('<path d="M-24 -26 C-21 -52 21 -52 24 -26 Z" fill="#fcd34d" stroke="' + ink + '" stroke-width="4.2"/>');
+    h.push('<ellipse cx="0" cy="-26" rx="43" ry="8.5" fill="#fde68a" stroke="' + ink + '" stroke-width="4.2"/>');
+    h.push('<path d="M-23 -31 Q0 -24 23 -31" fill="none" stroke="#b45309" stroke-width="5"/>');
+  } else if (a.hat === 'top') {
+    h.push('<rect x="-21" y="-74" width="42" height="46" rx="4" fill="#111827"/>');
+    h.push('<ellipse cx="0" cy="-29" rx="40" ry="7" fill="#111827"/>');
+    h.push('<path d="M-21 -38 L21 -38" stroke="#b91c1c" stroke-width="6"/>');
+  }
+  o.push('<g transform="translate(' + rd(hx) + ' ' + rd(hy) + ') scale(' + hsx.toFixed(3) + ' 1)">' + h.join('') + '</g>');
+
+  return '<g transform="translate(' + rd(a.x == null ? 360 : a.x) + ' ' + rd(a.y == null ? 1000 : a.y) +
+         ') scale(' + (f * s).toFixed(4) + ' ' + s.toFixed(4) + ') translate(0 ' + rd(-ground) +
+         ')" stroke-linecap="round" stroke-linejoin="round">' + o.join('') + '</g>';
+}
+
 function sceneAt(sec) {
   for (var i = 0; i < SCENES.length; i++) {
     if (sec >= SCENES[i].start && sec < SCENES[i].end) return i;
@@ -70,23 +303,33 @@ function cueAt(sec) {
   }
   return null;
 }
-function captionSvg(cue, sec) {
+function capText(txt, accent) {
+  /* numbers (and percentages) get the scene accent colour */
+  var parts = String(txt).split(/(\d[\d.,]*%?)/);
+  var out = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    out += (i % 2 === 1) ? '<tspan fill="' + accent + '">' + esc(parts[i]) + '</tspan>' : esc(parts[i]);
+  }
+  return out;
+}
+function captionSvg(cue, sec, accent) {
   if (!cue) return '';
-  var age = sec - cue.s;
-  var pop = 1 + 0.06 * Math.max(0, 0.12 - age) / 0.12;       // quick pop on arrival
-  var txt = esc(cue.t);
+  var age = Math.max(0, sec - cue.s);
+  /* 60 ms pop-in with a touch of overshoot */
+  var pop = age >= 0.4 ? 1 : 1 - 0.16 * Math.exp(-age * 22) * Math.cos(age * 18);
   var x = 360, y = 902;
+  var col = accent || '#38bdf8';
   var lines = String(cue.t).split(/\s+/);
-  // shrink the font only when a word is long enough to spill past the safe width
   var maxChars = 0;
   for (var i = 0; i < lines.length; i++) maxChars = Math.max(maxChars, lines[i].length);
   var fs = Math.max(30, Math.min(62, Math.floor(620 / (0.60 * Math.max(1, maxChars)))));
-  var one = txt;
+  var one = capText(cue.t, col);
   if (String(cue.t).length > 15 && lines.length > 1) {
     var l1 = lines[0], l2 = lines.slice(1).join(' ');
-    var fs2 = Math.min(fs, Math.floor(620 / (0.60 * Math.max(l1.length, l2.length))));
-    fs = Math.max(30, fs2);
-    one = '<tspan x="' + x + '" dy="0">' + esc(l1) + '</tspan><tspan x="' + x + '" dy="' + Math.round(fs * 1.08) + '">' + esc(l2) + '</tspan>';
+    fs = Math.max(30, Math.min(fs, Math.floor(620 / (0.60 * Math.max(l1.length, l2.length)))));
+    one = '<tspan x="' + x + '" dy="0">' + capText(l1, col) + '</tspan><tspan x="' + x + '" dy="' +
+          Math.round(fs * 1.08) + '">' + capText(l2, col) + '</tspan>';
   }
   var style = fs < 62 ? ' style="font-size:' + fs + 'px"' : '';
   return '<g transform="translate(' + x + ' ' + y + ') scale(' + pop.toFixed(3) + ') translate(' + (-x) + ' ' + (-y) + ')">' +
@@ -103,12 +346,13 @@ window.seekTo = function (sec) {
   var p = localT / dur;
 
   var c = s.camera || {};
+  var mv = c.move ? (MOVES[c.move] || null) : null;
   var cam = {
     zoom: arr(c.zoom, 2, 1), pan: arr(c.pan, 4, 0), rot: arr(c.rot, 2, 0),
-    shake: c.shake || 0, ease: c.ease || DEFAULT_CAMERA.ease
+    shake: c.shake || 0, ease: c.ease || (mv ? 'spring' : DEFAULT_CAMERA.ease)
   };
-  if (!c.zoom) cam.zoom = DEFAULT_CAMERA.zoom.slice();
-  if (!c.pan) cam.pan = DEFAULT_CAMERA.pan.slice();
+  if (!c.zoom) cam.zoom = (mv ? mv.zoom : DEFAULT_CAMERA.zoom).slice();
+  if (!c.pan) cam.pan = (mv ? mv.pan : DEFAULT_CAMERA.pan).slice();
   var e = (EASE[cam.ease] || EASE.inOut)(p);
 
   /* tokens usable inside scene SVG */
@@ -131,9 +375,33 @@ window.seekTo = function (sec) {
     sx = Math.sin(sec * 53) * k * decay;
     sy = Math.cos(sec * 61) * k * 0.8 * decay;
   }
+  /* handheld: two slow incommensurate sines so no shot is ever frozen */
+  if (c.handheld !== false) {
+    var hk = (c.handheld === true || c.handheld == null) ? 1 : c.handheld;
+    var p1 = idx * 1.71 + 0.4, p2 = idx * 2.93 + 1.1;
+    sx += hk * (Math.sin(sec * 0.61 + p1) * 1.9 + Math.sin(sec * 1.13 + p2) * 0.8);
+    sy += hk * (Math.cos(sec * 0.53 + p2) * 1.6 + Math.sin(sec * 0.97 + p1) * 0.7);
+    rot += hk * (Math.sin(sec * 0.37 + p1) * 0.22 + Math.sin(sec * 0.81 + p2) * 0.1);
+  }
+  /* punch: a fast zoom kick that settles, for cuts and emphasis */
+  var punch = c.punch || 0;
+  if (punch) zoom *= 1 + punch * Math.exp(-localT * 7.5);
+  /* every cut gets a small accent unless the scene opts out with "cut": false or "hold": true */
+  var cutAcc = (s.cut === false || s.cut === 0 || s.hold) ? 0
+             : (typeof s.cut === 'number' ? s.cut : 1);
+  if (cutAcc) zoom *= 1 + 0.03 * cutAcc * Math.exp(-localT * 11);
 
   var body = '';
   var hasLayers = s.layers && LAYER_ORDER.some(function (n) { return !!s.layers[n]; });
+  var dofOn = s.dof !== false && s.dof !== 0;
+  /* v3: the actor rig lives inside one layer so parallax and camera affect it */
+  var actorNode = (s.actor && s.actor.node) || 'hero';
+  if (s.actor && s.layers && !s.layers[actorNode]) actorNode = 'hero';
+  function layerArt(name) {
+    var art = s.layers[name] || '';
+    if (s.actor && name === actorNode) art += actorSvg(s.actor, sec, idx);
+    return art;
+  }
   if (hasLayers) {
     for (var li = 0; li < LAYER_ORDER.length; li++) {
       var name = LAYER_ORDER[li];
@@ -142,24 +410,45 @@ window.seekTo = function (sec) {
       var zl = 1 + (zoom - 1) * d;
       var tx = 360 + (px + sx) * d;
       var ty = 640 + (py + sy) * d;
-      body += '<g transform="translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') rotate(' + (rot * d).toFixed(2) +
-              ') scale(' + zl.toFixed(4) + ') translate(-360 -640)">' + tok(s.layers[name]) + '</g>';
+      var dofF = '';
+      if (dofOn && name === 'far') dofF = ' filter="url(#dofFar)"';
+      else if (dofOn && name === 'fg') dofF = ' filter="url(#dofFg)"';
+      body += '<g' + dofF + ' transform="translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') rotate(' + (rot * d).toFixed(2) +
+              ') scale(' + zl.toFixed(4) + ') translate(-360 -640)">' + tok(layerArt(name)) + '</g>';
+      if (name === 'hero') body += dustLayer(s, sec, idx);
     }
   } else {
     body = '<g transform="translate(' + (360 + px + sx).toFixed(2) + ' ' + (640 + py + sy).toFixed(2) + ') rotate(' + rot.toFixed(2) +
-           ') scale(' + zoom.toFixed(4) + ') translate(-360 -640)">' + tok(s.svg || '') + '</g>';
+           ') scale(' + zoom.toFixed(4) + ') translate(-360 -640)">' + tok((s.svg || '') + (s.actor ? actorSvg(s.actor, sec, idx) : '')) + '</g>';
+    body += dustLayer(s, sec, idx);
   }
 
-  /* soft vignette to seat captions and focus the frame (disable per scene with "vignette": false).
-     ids are prefixed vig0/cap0 so art that reuses "vig" or "cap" cannot collide. */
-  var vignette = s.vignette === false ? '' :
-    '<rect x="0" y="0" width="720" height="1280" fill="url(#vig0)" pointer-events="none"/>' +
-    '<defs><radialGradient id="vig0" cx="50%" cy="46%" r="72%">' +
-    '<stop offset="55%" stop-color="#000" stop-opacity="0"/>' +
-    '<stop offset="100%" stop-color="#000" stop-opacity="0.42"/></radialGradient></defs>';
+  /* 2-frame flash on the cut */
+  if (cutAcc && localT < 0.1) {
+    body += '<rect x="0" y="0" width="720" height="1280" fill="#ffffff" opacity="' +
+            (0.11 * cutAcc * (1 - localT / 0.1)).toFixed(3) + '" pointer-events="none"/>';
+  }
 
-  var cap = captionSvg(cueAt(sec), sec);
-  document.getElementById('canvas').innerHTML = body + vignette + cap;
+  /* per-scene colour grade */
+  var gr = GRADES[s.grade || ''];
+  if (gr) body += '<rect x="0" y="0" width="720" height="1280" fill="' + gr.c + '" opacity="' +
+                  (gr.o * 0.62).toFixed(3) + '" pointer-events="none"/>';
+
+  /* film grain: one pre-baked tile shifted every frame (animated feTurbulence re-filters the frame) */
+  if (s.grain !== false) {
+    var gi = Math.round(sec * 24);
+    var gx = Math.floor(hash01(gi * 17 + 5) * 128), gy = Math.floor(hash01(gi * 31 + 9) * 128);
+    body += '<rect x="-128" y="-128" width="976" height="1536" fill="url(#grainPat)" opacity="' +
+            (s.grain == null ? 0.3 : s.grain) + '" transform="translate(' + gx + ' ' + gy +
+            ')" pointer-events="none"/>';
+  }
+
+  /* soft vignette to seat captions and focus the frame (disable per scene with "vignette": false) */
+  var vignette = s.vignette === false ? '' :
+    '<rect x="0" y="0" width="720" height="1280" fill="url(#vig0)" pointer-events="none"/>';
+
+  var cap = captionSvg(cueAt(sec), sec, s.accent);
+  document.getElementById('stage').innerHTML = body + vignette + cap;
 
   var lab = document.getElementById('label');
   var labelTxt = s.label || s.badge || '';
