@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 HTML_PATH = ROOT / "animation.html"
 SCRIPT_PATH = ROOT / "script.txt"
 
-VOICE = os.environ.get("VOICE", "en-US-AndrewNeural")
+VOICE = os.environ.get("VOICE", "en-US-GuyNeural")
 BASE_RATE = int(os.environ.get("RATE", "0"))        # percent, e.g. 0 -> "+0%"
 MAX_RATE = 60
 FPS = 24
@@ -262,3 +262,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
