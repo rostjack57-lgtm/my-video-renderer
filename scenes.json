@@ -1,70 +1,193 @@
 {
- "pace": -4,
  "scenes": [
   {
    "start": 0.0,
-   "end": 5.0,
-   "label": "OPEN OCEAN",
-   "accent": "#38bdf8",
-   "sfx": "water",
+   "end": 4.5,
+   "bgPlate": "vibrant",
+   "grade": "cool",
    "camera": {
-    "zoom": [
-     1.0,
-     1.14
-    ],
-    "pan": [
-     0.0,
-     0.0,
-     0.0,
-     -26.0
-    ],
-    "rot": [
-     0.0,
-     0.0
-    ],
-    "shake": 0,
-    "ease": "inOut"
+    "move": "drift",
+    "ease": "springSoft",
+    "shake": 0.0
    },
+   "cut": false,
+   "dustOpacity": 0.45,
+   "particles": 34,
    "layers": {
-    "base": "<defs><linearGradient id='s1_sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#03111e'/><stop offset='0.55' stop-color='#0c4a6e'/><stop offset='1' stop-color='#155e75'/></linearGradient><radialGradient id='s1_sun' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fde68a'/><stop offset='0.6' stop-color='#facc15'/><stop offset='1' stop-color='#facc15' stop-opacity='0'/></radialGradient><linearGradient id='s1_sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0e7490'/><stop offset='1' stop-color='#164e63'/></linearGradient><linearGradient id='s1_waves' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#22d3ee'/><stop offset='1' stop-color='#155e75'/></linearGradient><linearGradient id='s1_boat' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a16207'/><stop offset='1' stop-color='#7c2d12'/></linearGradient><linearGradient id='s1_fg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67e8f9'/><stop offset='1' stop-color='#155e75'/></linearGradient></defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s1_sky)'/>",
-    "far": "<g><circle cx='360' cy='148' r='60' fill='url(#s1_sun)'/><ellipse cx='360' cy='205' rx='330' ry='26' fill='#38bdf8' opacity='0.18'/><rect x='-80' y='228' width='880' height='520' fill='#0e7490'/><path d='M-80,262 Q120,238 320,262 Q520,286 800,262 L800,420 L-80,420 Z' fill='#155e75'/></g>",
-    "mid": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,330 Q120,300 320,330 Q520,360 800,330 L800,620 L-80,620 Z' fill='url(#s1_sea)'/><path d='M-80,392 Q160,364 360,392 Q560,420 800,392' fill='none' stroke='#38bdf8' stroke-width='5' opacity='0.55'/><path d='M-80,470 Q160,444 360,470 Q560,498 800,470' fill='none' stroke='#38bdf8' stroke-width='4' opacity='0.4'/><circle cx='150' cy='300' r='4' fill='#e0f2fe' opacity='0.8'/><circle cx='560' cy='330' r='3' fill='#e0f2fe' opacity='0.7'/><circle cx='400' cy='280' r='3' fill='#e0f2fe' opacity='0.7'/></g>",
-    "hero": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,540 Q180,512 360,540 Q560,568 800,540 L800,624 L-80,624 Z' fill='url(#s1_waves)'/><g transform='translate(360 560) scale(__PULSE__)'><path d='M-150,18 Q0,72 150,18 L120,-2 Q0,30 -120,-2 Z' fill='url(#s1_boat)'/><line x1='0' y1='-2' x2='0' y2='-150' stroke='#b45309' stroke-width='6' stroke-linecap='round'/><path d='M2,-148 Q70,-118 2,-84 Z' fill='#f8fafc'/><line x1='0' y1='-150' x2='-46' y2='-166' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='40' y2='-176' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='0' y2='-60' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-60' x2='-30' y2='-10' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-60' x2='30' y2='-10' stroke='#fff' stroke-width='7' stroke-linecap='round'/><rect x='-30' y='-132' width='18' height='26' rx='5' fill='#f97316'/><circle cx='0' cy='-176' r='22' fill='#fff'/><circle cx='-7' cy='-179' r='3.2' fill='#0b1020'/><circle cx='8' cy='-179' r='3.2' fill='#0b1020'/><path d='M-6,-165 Q0,-161 6,-165' fill='none' stroke='#0b1020' stroke-width='2.6' stroke-linecap='round'/></g></g>",
-    "fg": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,600 Q180,574 360,600 Q560,626 800,600 L800,624 L-80,624 Z' fill='url(#s1_fg)' opacity='0.92'/><g opacity='0.7'><line x1='-40' y1='120' x2='240' y2='120' stroke='#bae6fd' stroke-width='3' stroke-linecap='round'/><line x1='300' y1='180' x2='560' y2='180' stroke='#bae6fd' stroke-width='2.5' stroke-linecap='round'/><line x1='40' y1='240' x2='300' y2='240' stroke='#bae6fd' stroke-width='2' stroke-linecap='round'/></g></g>"
-   }
+    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
+    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
+    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
+    "hero": "<text x='360' y='400' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='72' font-weight='bold' fill='white' stroke='black' stroke-width='1'>THE WAR IN UKRAINE</text><text x='360' y='480' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='36' fill='white' stroke='black' stroke-width='1'>A CRITICAL TURNING POINT</text>",
+    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   },
+   "actor": {
+    "x": 360,
+    "y": 1010,
+    "scale": 0.95,
+    "ink": "#0f172a",
+    "skin": "#f8fafc",
+    "shirt": "#e11d48",
+    "accent": "#f97316",
+    "weight": 8,
+    "pose": "idle",
+    "rim": "#ffffff",
+    "shadow": 1.0
+   },
+   "label": "INTRO"
   },
   {
-   "start": 5.0,
-   "end": 10.0,
-   "label": "TEST VIDEO",
-   "accent": "#facc15",
-   "sfx": "pop",
+   "start": 4.5,
+   "end": 9.0,
+   "bgPlate": "vibrant",
+   "grade": "cool",
    "camera": {
-    "zoom": [
-     1.22,
-     1.0
-    ],
+    "move": "push",
     "pan": [
-     12.0,
-     -20.0,
-     -8.0,
-     10.0
+     0.0,
+     0.0,
+     20.0,
+     -30.0
     ],
-    "rot": [
+    "ease": "inOut",
+    "shake": 0.5
+   },
+   "cut": 1,
+   "dustOpacity": 0.45,
+   "particles": 34,
+   "layers": {
+    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
+    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
+    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
+    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RUSSIAN ADVANCE</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>UKRAINIAN MANPOWER SHORTAGE</text></g>",
+    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   },
+   "actor": {
+    "x": 360,
+    "y": 1010,
+    "scale": 0.95,
+    "ink": "#0f172a",
+    "skin": "#f8fafc",
+    "shirt": "#e11d48",
+    "accent": "#f97316",
+    "weight": 8,
+    "pose": "point",
+    "rim": "#ffffff",
+    "shadow": 1.0
+   },
+   "label": "ADVANCE"
+  },
+  {
+   "start": 9.0,
+   "end": 13.5,
+   "bgPlate": "muted",
+   "grade": "warm",
+   "camera": {
+    "move": "pull",
+    "ease": "spring",
+    "shake": 0.3
+   },
+   "cut": 1,
+   "dustOpacity": 0.35,
+   "particles": 26,
+   "layers": {
+    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
+    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
+    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
+    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RESISTANCE HOLDS</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>KEY POSITIONS REMAIN</text></g>",
+    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   },
+   "actor": {
+    "x": 360,
+    "y": 1010,
+    "scale": 0.9,
+    "ink": "#000000",
+    "skin": "#e2e8f0",
+    "shirt": "#334155",
+    "accent": "#94a3b8",
+    "weight": 8,
+    "pose": "wave",
+    "rim": "#ffffff",
+    "shadow": 1.0
+   },
+   "label": "RESIST"
+  },
+  {
+   "start": 13.5,
+   "end": 18.0,
+   "bgPlate": "muted",
+   "grade": "warm",
+   "camera": {
+    "move": "tiltUp",
+    "pan": [
+     -20.0,
+     -40.0,
      0.0,
      0.0
     ],
-    "shake": 6,
-    "ease": "out"
+    "ease": "out",
+    "shake": 0.0
    },
+   "cut": 0,
+   "dustOpacity": 0.35,
+   "particles": 26,
    "layers": {
-    "base": "<defs><linearGradient id='s2_sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#03111e'/><stop offset='0.55' stop-color='#0c4a6e'/><stop offset='1' stop-color='#155e75'/></linearGradient><radialGradient id='s2_sun' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#fde68a'/><stop offset='0.6' stop-color='#facc15'/><stop offset='1' stop-color='#facc15' stop-opacity='0'/></radialGradient><linearGradient id='s2_sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0e7490'/><stop offset='1' stop-color='#164e63'/></linearGradient><linearGradient id='s2_waves' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67e8f9'/><stop offset='1' stop-color='#155e75'/></linearGradient><linearGradient id='s2_boat' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a16207'/><stop offset='1' stop-color='#7c2d12'/></linearGradient><linearGradient id='s2_fg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a5f3fc'/><stop offset='1' stop-color='#155e75'/></linearGradient></defs><rect x='-80' y='-80' width='880' height='1440' fill='url(#s2_sky)'/>",
-    "far": "<g><circle cx='360' cy='150' r='58' fill='url(#s2_sun)'/><ellipse cx='360' cy='205' rx='320' ry='24' fill='#facc15' opacity='0.2'/><rect x='-80' y='230' width='880' height='520' fill='#0e7490'/><path d='M-80,262 Q120,236 320,262 Q520,288 800,262 L800,420 L-80,420 Z' fill='#155e75'/></g>",
-    "mid": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,332 Q120,300 320,332 Q520,364 800,332 L800,620 L-80,620 Z' fill='url(#s2_sea)'/><path d='M-80,394 Q160,362 360,394 Q560,426 800,394' fill='none' stroke='#facc15' stroke-width='5' opacity='0.5'/><path d='M-80,472 Q160,446 360,472 Q560,502 800,472' fill='none' stroke='#38bdf8' stroke-width='4' opacity='0.45'/><circle cx='180' cy='300' r='4' fill='#fef9c3' opacity='0.85'/><circle cx='540' cy='320' r='3' fill='#fef9c3' opacity='0.75'/><circle cx='420' cy='280' r='3' fill='#fef9c3' opacity='0.7'/></g>",
-    "hero": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,540 Q180,510 360,540 Q560,570 800,540 L800,624 L-80,624 Z' fill='url(#s2_waves)'/><g transform='translate(360 548) scale(__PULSE__)'><path d='M-150,18 Q0,72 150,18 L120,-2 Q0,30 -120,-2 Z' fill='url(#s2_boat)'/><line x1='0' y1='-2' x2='0' y2='-150' stroke='#b45309' stroke-width='6' stroke-linecap='round'/><path d='M2,-148 Q74,-116 2,-82 Z' fill='#f8fafc'/><line x1='0' y1='-150' x2='-52' y2='-188' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='40' y2='-166' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-150' x2='0' y2='-64' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-64' x2='-34' y2='-14' stroke='#fff' stroke-width='7' stroke-linecap='round'/><line x1='0' y1='-64' x2='34' y2='-14' stroke='#fff' stroke-width='7' stroke-linecap='round'/><rect x='-30' y='-136' width='18' height='26' rx='5' fill='#f97316'/><circle cx='0' cy='-180' r='22' fill='#fff'/><circle cx='-7' cy='-183' r='3.4' fill='#0b1020'/><circle cx='8' cy='-183' r='3.4' fill='#0b1020'/><path d='M-8,-168 Q0,-158 8,-168' fill='none' stroke='#0b1020' stroke-width='3' stroke-linecap='round'/><path d='M-26,-200 Q0,-214 26,-200' fill='none' stroke='#facc15' stroke-width='3' stroke-linecap='round' opacity='0.85'/></g><g opacity='0.85'><path d='M-190,10 Q0,40 190,10' fill='none' stroke='#e0f2fe' stroke-width='4' stroke-linecap='round'/><circle cx='-120' cy='30' r='4' fill='#e0f2fe'/><circle cx='110' cy='26' r='4' fill='#e0f2fe'/><circle cx='0' cy='44' r='3' fill='#e0f2fe'/></g></g>",
-    "fg": "<g transform='translate(__SHIFT__ 0)'><path d='M-80,600 Q180,572 360,600 Q560,628 800,600 L800,624 L-80,624 Z' fill='url(#s2_fg)' opacity='0.92'/><g opacity='0.7'><line x1='60' y1='120' x2='340' y2='120' stroke='#fef9c3' stroke-width='3' stroke-linecap='round'/><line x1='320' y1='180' x2='580' y2='180' stroke='#fef9c3' stroke-width='2.5' stroke-linecap='round'/><line x1='-20' y1='240' x2='240' y2='240' stroke='#fef9c3' stroke-width='2' stroke-linecap='round'/></g></g>"
-   }
+    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
+    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
+    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
+    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>WESTERN AID DELAYED</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>OUTCOME IN BALANCE</text></g>",
+    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   },
+   "actor": {
+    "x": 360,
+    "y": 1010,
+    "scale": 0.9,
+    "ink": "#000000",
+    "skin": "#e2e8f0",
+    "shirt": "#334155",
+    "accent": "#94a3b8",
+    "weight": 8,
+    "pose": "hold",
+    "rim": "#ffffff",
+    "shadow": 1.0
+   },
+   "label": "HOLD"
+  },
+  {
+   "start": 18.0,
+   "end": 22.0,
+   "bgPlate": "vibrant",
+   "grade": "teal",
+   "camera": {
+    "move": "panR",
+    "ease": "inOut",
+    "shake": 0.8,
+    "punch": 0.15
+   },
+   "cut": 2,
+   "dustOpacity": 0.5,
+   "particles": 38,
+   "layers": {
+    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
+    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
+    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
+    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>THE OUTCOME DEPENDS</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>ON WESTERN SUPPORT</text></g>",
+    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   },
+   "actor": {
+    "x": 360,
+    "y": 1010,
+    "scale": 0.9,
+    "ink": "#0f172a",
+    "skin": "#f8fafc",
+    "shirt": "#e11d48",
+    "accent": "#f97316",
+    "weight": 8,
+    "pose": "shrug",
+    "rim": "#ffffff",
+    "shadow": 1.0
+   },
+   "label": "OUTRO"
   }
  ],
- "duration": 10.0
+ "duration": 22.0
 }
