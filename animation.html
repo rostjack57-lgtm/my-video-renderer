@@ -5,155 +5,765 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 720px; height: 1280px; overflow: hidden; background: #03060d; }
-  body { position: relative; color: #fff; font-family: "Liberation Sans", "Arial Black", "DejaVu Sans", Arial, sans-serif; }
-
-  /* ---------- v4: lit 3D-style background plate (pure CSS, no assets) ---------- */
-  #bgPlate { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; z-index: 0; }
-  /* Vibrant theme (like @dida_sida): saturated blue/cyan, dark navy falloff */
-  #bgPlate.vibrant {
-    background:
-      radial-gradient(ellipse 120% 90% at 50% 30%, #1246c4 0%, #0a2a8a 30%, #061650 55%, #03060d 100%),
-      linear-gradient(180deg, #050a18 0%, #0a2a8a 40%, #03060d 100%);
-  }
-  #bgPlate.muted {
-    background:
-      radial-gradient(ellipse 120% 90% at 50% 35%, #3a4152 0%, #232838 35%, #14171f 60%, #0a0c12 100%),
-      linear-gradient(180deg, #101218 0%, #232838 40%, #0a0c12 100%);
-  }
-  /* light shafts + floor glow, both themes */
-  #bgPlate.vibrant::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 70% 45% at 50% 78%, rgba(56, 189, 248, 0.22) 0%, transparent 70%),
-      conic-gradient(from 200deg at 50% -10%, transparent 0deg, rgba(56, 189, 248, 0.10) 40deg, transparent 80deg, rgba(129, 140, 248, 0.08) 130deg, transparent 170deg);
-  }
-  #bgPlate.muted::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 70% 45% at 50% 80%, rgba(148, 163, 184, 0.14) 0%, transparent 70%),
-      conic-gradient(from 200deg at 50% -10%, transparent 0deg, rgba(148, 163, 184, 0.07) 40deg, transparent 80deg);
-  }
-  /* perspective floor grid to sell "3D place" */
-  #bgPlate.vibrant::after {
-    content: ""; position: absolute; left: -60px; right: -60px; bottom: 0; height: 420px;
-    background:
-      repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.10) 0 2px, transparent 2px 84px),
-      repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.08) 0 2px, transparent 2px 64px);
-    transform: perspective(560px) rotateX(58deg); transform-origin: 50% 100%;
-  }
-  #bgPlate.muted::after {
-    content: ""; position: absolute; left: -60px; right: -60px; bottom: 0; height: 420px;
-    background:
-      repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.07) 0 2px, transparent 2px 84px),
-      repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.06) 0 2px, transparent 2px 64px);
-    transform: perspective(560px) rotateX(58deg); transform-origin: 50% 100%;
-  }
-
+  body { position: relative; color: #fff; font-family: "Instrument Sans", "Liberation Sans", Arial, sans-serif; }
+  #world  { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; z-index: 0; display: block; }
   #canvas { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; z-index: 2; display: block; }
   #label {
     position: absolute; left: 26px; top: 28px; z-index: 6; display: none;
     padding: 6px 18px 5px; border-radius: 99px; font-size: 21px; font-weight: 900;
     letter-spacing: 2.5px; text-transform: uppercase; line-height: 1.3;
-    background: rgba(2, 18, 10, 0.66); border: 2px solid var(--accent, #38bdf8); color: var(--accent, #38bdf8);
+    background: rgba(2, 10, 22, 0.66); border: 2px solid var(--accent, #38bdf8); color: var(--accent, #38bdf8);
   }
   #label.on { display: block; }
   text.cap {
-    font-family: "Liberation Sans", "Arial Black", "DejaVu Sans", Arial, sans-serif;
+    font-family: "Instrument Sans", "Liberation Sans", Arial, sans-serif;
     font-weight: 900; font-size: 62px; letter-spacing: -0.5px;
     fill: #ffffff; stroke: #000000; stroke-width: 15px; stroke-linejoin: round; paint-order: stroke;
   }
 </style>
 </head>
 <body>
-  <div id="bgPlate" class="vibrant"></div>
-  <div id="label"></div>
+  <canvas id="world" width="720" height="1280"></canvas>
   <svg id="canvas" viewBox="0 0 720 1280" width="720" height="1280" preserveAspectRatio="xMidYMid slice">
     <defs id="sdefs">
-      <radialGradient id="vig0" cx="50%" cy="46%" r="72%">
-        <stop offset="55%" stop-color="#000" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#000" stop-opacity="0.42"/>
-      </radialGradient>
       <radialGradient id="shad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#000" stop-opacity="0.45"/>
+        <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
         <stop offset="55%" stop-color="#000" stop-opacity="0.22"/>
         <stop offset="100%" stop-color="#000" stop-opacity="0"/>
       </radialGradient>
-      <filter id="dofFar" x="-15%" y="-15%" width="130%" height="130%">
-        <feGaussianBlur stdDeviation="3.2"/>
-        <feColorMatrix type="saturate" values="0.82"/>
-      </filter>
-      <filter id="dofFg" x="-15%" y="-15%" width="130%" height="130%">
-        <feGaussianBlur stdDeviation="5.5"/>
-      </filter>
-      <pattern id="grainPat" patternUnits="userSpaceOnUse" width="128" height="128">
-        <image id="grainImg" x="0" y="0" width="128" height="128" preserveAspectRatio="none"/>
-      </pattern>
     </defs>
     <g id="stage"></g>
   </svg>
+  <div id="label"></div>
 
 <script>
-const DATA = {"scenes": [{"start": 0.0, "end": 4.5, "bgPlate": "vibrant", "grade": "cool", "camera": {"move": "drift", "ease": "springSoft", "shake": 0.0}, "cut": false, "dustOpacity": 0.45, "particles": 34, "layers": {"base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>", "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>", "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>", "hero": "<text x='360' y='400' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='72' font-weight='bold' fill='white' stroke='black' stroke-width='1'>THE WAR IN UKRAINE<\/text><text x='360' y='480' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='36' fill='white' stroke='black' stroke-width='1'>A CRITICAL TURNING POINT<\/text>", "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/><\/g>"}, "actor": {"x": 360, "y": 1010, "scale": 0.95, "ink": "#0f172a", "skin": "#f8fafc", "shirt": "#e11d48", "accent": "#f97316", "weight": 8, "pose": "idle", "rim": "#ffffff", "shadow": 1.0}, "label": "INTRO"}, {"start": 4.5, "end": 9.0, "bgPlate": "vibrant", "grade": "cool", "camera": {"move": "push", "pan": [0.0, 0.0, 20.0, -30.0], "ease": "inOut", "shake": 0.5}, "cut": 1, "dustOpacity": 0.45, "particles": 34, "layers": {"base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>", "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>", "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>", "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RUSSIAN ADVANCE<\/text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>UKRAINIAN MANPOWER SHORTAGE<\/text><\/g>", "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/><\/g>"}, "actor": {"x": 360, "y": 1010, "scale": 0.95, "ink": "#0f172a", "skin": "#f8fafc", "shirt": "#e11d48", "accent": "#f97316", "weight": 8, "pose": "point", "rim": "#ffffff", "shadow": 1.0}, "label": "ADVANCE"}, {"start": 9.0, "end": 13.5, "bgPlate": "muted", "grade": "warm", "camera": {"move": "pull", "ease": "spring", "shake": 0.3}, "cut": 1, "dustOpacity": 0.35, "particles": 26, "layers": {"base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>", "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>", "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>", "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RESISTANCE HOLDS<\/text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>KEY POSITIONS REMAIN<\/text><\/g>", "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/><\/g>"}, "actor": {"x": 360, "y": 1010, "scale": 0.9, "ink": "#000000", "skin": "#e2e8f0", "shirt": "#334155", "accent": "#94a3b8", "weight": 8, "pose": "wave", "rim": "#ffffff", "shadow": 1.0}, "label": "RESIST"}, {"start": 13.5, "end": 18.0, "bgPlate": "muted", "grade": "warm", "camera": {"move": "tiltUp", "pan": [-20.0, -40.0, 0.0, 0.0], "ease": "out", "shake": 0.0}, "cut": 0, "dustOpacity": 0.35, "particles": 26, "layers": {"base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>", "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>", "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>", "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>WESTERN AID DELAYED<\/text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>OUTCOME IN BALANCE<\/text><\/g>", "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/><\/g>"}, "actor": {"x": 360, "y": 1010, "scale": 0.9, "ink": "#000000", "skin": "#e2e8f0", "shirt": "#334155", "accent": "#94a3b8", "weight": 8, "pose": "hold", "rim": "#ffffff", "shadow": 1.0}, "label": "HOLD"}, {"start": 18.0, "end": 22.0, "bgPlate": "vibrant", "grade": "teal", "camera": {"move": "panR", "ease": "inOut", "shake": 0.8, "punch": 0.15}, "cut": 2, "dustOpacity": 0.5, "particles": 38, "layers": {"base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>", "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>", "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>", "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>THE OUTCOME DEPENDS<\/text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>ON WESTERN SUPPORT<\/text><\/g>", "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/><\/g>"}, "actor": {"x": 360, "y": 1010, "scale": 0.9, "ink": "#0f172a", "skin": "#f8fafc", "shirt": "#e11d48", "accent": "#f97316", "weight": 8, "pose": "shrug", "rim": "#ffffff", "shadow": 1.0}, "label": "OUTRO"}], "duration": 22.0};
+/* ============================================================================
+   template_v5 — real perspective world + billboard actor + camera
+   The world is drawn on a canvas through an actual 3D projection (yaw/pitch/
+   focal/dolly). The actor is a vector rig billboarded onto the ground plane,
+   so it inherits the camera's depth, scale and parallax.
+   ========================================================================== */
+const DATA   = {"duration": 44.0, "pace": -6, "scenes": [{"start": 0.0, "end": 4.08, "cut": 0, "accent": "#38bdf8", "grade": "cool", "label": "FOURTH WINTER", "world": {"type": "landscape", "palette": "night", "sunX": 0.5, "sunY": 0.22, "shoreY": 0.79}, "camera": {"framing": {"z": 8, "feetY": 985, "height": 295}, "from": {"x": -1.5, "y": 2.0, "z": -0.6, "yaw": 0.02, "focal": 1400}, "to": {"x": 1.0, "y": 2.2, "z": 0.55, "yaw": -0.02, "focal": 1400}, "ease": "inOut"}, "actors": [{"z": 7.0, "scale": 1.02, "pose": "idle", "ink": "#0a1020", "skin": "#f1f5f9", "shirt": "#1e40af", "accent": "#38bdf8", "weight": 8, "rim": "#bfe3ff", "glow": "#38bdf8", "sx": 0.4, "look": 0.3}, {"z": 7.6, "scale": 0.97, "pose": "point", "ink": "#0a1020", "skin": "#f1f5f9", "shirt": "#0f766e", "accent": "#2dd4bf", "weight": 8, "rim": "#bfe3ff", "glow": "#2dd4bf", "sx": 0.64, "facing": "left", "look": -0.5}], "particles": 30, "dust": "#bfe3ff", "dustOpacity": 0.46, "theme": "vibrant"}, {"start": 4.08, "end": 10.43, "cut": 1, "accent": "#94a3b8", "grade": "cool", "label": "POKROVSK", "world": {"type": "studio", "palette": "steel", "wallZ": 27, "lightY": 9, "grid": {"xHalf": 20, "zNear": 0.8, "zFar": 48, "step": 2.4, "opacity": 0.34}, "pillars": [{"x": -4.0, "z": 10, "w": 0.8, "h": 12}, {"x": 4.0, "z": 10, "w": 0.8, "h": 12}, {"x": -7.0, "z": 17, "w": 1.05, "h": 15}, {"x": 7.0, "z": 17, "w": 1.05, "h": 15}, {"x": -10.5, "z": 24, "w": 1.3, "h": 18}, {"x": 10.5, "z": 24, "w": 1.3, "h": 18}]}, "camera": {"framing": {"z": 7, "feetY": 1000, "height": 360}, "from": {"x": 1.1, "y": 2.0, "z": -0.8, "yaw": -0.03, "focal": 1400}, "to": {"x": -1.0, "y": 2.2, "z": 1.3, "yaw": 0.03, "focal": 1400}, "ease": "inOut", "shake": 0.4}, "actors": [{"z": 7.0, "scale": 1.04, "pose": "point", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#334155", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.46, "look": 0.55}, {"z": 7.9, "scale": 0.94, "pose": "idle", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#475569", "accent": "#cbd5e1", "weight": 8, "rim": "#cfe0f5", "glow": "#cbd5e1", "sx": 0.72, "facing": "left", "look": -0.4}], "particles": 34, "dust": "#dbe7f5", "dustOpacity": 0.44, "theme": "muted"}, {"start": 10.43, "end": 16.78, "cut": 1, "accent": "#f43f5e", "grade": "night", "label": "ATTRITION", "world": {"type": "studio", "palette": "crimson", "wallZ": 26, "lightY": 8.5, "grid": {"xHalf": 18, "zNear": 0.8, "zFar": 46, "step": 2.2, "opacity": 0.5}, "pillars": [{"x": -3.6, "z": 9, "w": 0.7, "h": 11}, {"x": 3.6, "z": 9, "w": 0.7, "h": 11}, {"x": -6.2, "z": 15, "w": 0.95, "h": 14}, {"x": 6.2, "z": 15, "w": 0.95, "h": 14}, {"x": -9.5, "z": 21, "w": 1.2, "h": 17}, {"x": 9.5, "z": 21, "w": 1.2, "h": 17}]}, "camera": {"framing": {"z": 7, "feetY": 1000, "height": 350}, "from": {"x": -1.2, "y": 2.1, "z": -0.7, "yaw": 0.02, "focal": 1400}, "to": {"x": 1.1, "y": 2.3, "z": 1.2, "yaw": -0.02, "focal": 1400}, "ease": "inOut", "shake": 0.5}, "actors": [{"z": 7.0, "scale": 1.02, "pose": "shrug", "ink": "#0b0a12", "skin": "#e8eaf0", "shirt": "#7f1d1d", "accent": "#f43f5e", "weight": 8, "rim": "#ff9aab", "glow": "#f43f5e", "sx": 0.39}, {"z": 7.6, "scale": 0.97, "pose": "hold", "ink": "#0b0a12", "skin": "#e8eaf0", "shirt": "#9f1239", "accent": "#fb7185", "weight": 8, "rim": "#ff9aab", "glow": "#fb7185", "sx": 0.65, "facing": "left"}], "particles": 40, "dust": "#ffb3c0", "dustOpacity": 0.5, "theme": "vibrant"}, {"start": 16.78, "end": 19.05, "cut": 1, "accent": "#94a3b8", "grade": "cool", "label": "MANPOWER", "world": {"type": "studio", "palette": "steel", "wallZ": 28, "lightY": 9.5, "grid": {"xHalf": 18, "zNear": 0.8, "zFar": 46, "step": 2.4, "opacity": 0.3}, "pillars": [{"x": -4.2, "z": 10, "w": 0.9, "h": 13}, {"x": 4.2, "z": 10, "w": 0.9, "h": 13}, {"x": -7.4, "z": 17, "w": 1.15, "h": 16}, {"x": 7.4, "z": 17, "w": 1.15, "h": 16}]}, "camera": {"framing": {"z": 7.4, "feetY": 1010, "height": 330}, "from": {"x": 0.9, "y": 2.0, "z": 0.8, "yaw": -0.02, "focal": 1400}, "to": {"x": -0.8, "y": 2.2, "z": -0.6, "yaw": 0.02, "focal": 1400}, "ease": "out"}, "actors": [{"z": 7.0, "scale": 1.02, "pose": "crouch", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#3f4a5e", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.5}], "particles": 26, "dust": "#dbe7f5", "dustOpacity": 0.4, "theme": "muted"}, {"start": 19.05, "end": 23.13, "cut": 1, "accent": "#f59e0b", "grade": "amber", "label": "DELAYED AID", "world": {"type": "void", "palette": "night", "rings": [{"r": 1.7, "tilt": 0.5}, {"r": 2.5, "tilt": -0.36}, {"r": 3.3, "tilt": 0.2}]}, "camera": {"framing": {"z": 7, "feetY": 1000, "height": 340}, "from": {"x": -1.1, "y": 2.0, "z": -0.8, "yaw": 0.02, "focal": 1400}, "to": {"x": 1.0, "y": 2.3, "z": 1.3, "yaw": -0.02, "focal": 1400}, "ease": "inOut"}, "actors": [{"z": 7.0, "scale": 1.03, "pose": "hold", "ink": "#060a16", "skin": "#eef4ff", "shirt": "#1e3a8a", "accent": "#f59e0b", "weight": 8, "rim": "#ffe0a8", "glow": "#f59e0b", "sx": 0.5, "look": 0.3}], "particles": 44, "dust": "#ffe0a8", "dustOpacity": 0.52, "theme": "vibrant"}, {"start": 23.13, "end": 26.31, "cut": 1, "accent": "#f97316", "grade": "warm", "label": "DRONES", "world": {"type": "studio", "palette": "steel", "wallZ": 25, "lightY": 9, "grid": {"xHalf": 18, "zNear": 0.8, "zFar": 46, "step": 2.2, "opacity": 0.48}, "pillars": [{"x": -3.8, "z": 9, "w": 0.7, "h": 11}, {"x": 3.8, "z": 9, "w": 0.7, "h": 11}, {"x": -6.5, "z": 15, "w": 0.95, "h": 14}, {"x": 6.5, "z": 15, "w": 0.95, "h": 14}]}, "camera": {"framing": {"z": 7, "feetY": 1010, "height": 345}, "from": {"x": 1.2, "y": 2.1, "z": -0.7, "yaw": -0.02, "focal": 1400}, "to": {"x": -1.0, "y": 2.4, "z": 1.2, "yaw": 0.02, "focal": 1400}, "ease": "inOut", "shake": 0.6}, "actors": [{"z": 7.0, "scale": 1.04, "pose": "point", "ink": "#0b0a12", "skin": "#f1f5f9", "shirt": "#7c2d12", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.5, "look": 0.7}], "particles": 38, "dust": "#cfe0f5", "dustOpacity": 0.5, "theme": "muted"}, {"start": 26.31, "end": 29.48, "cut": 1, "accent": "#94a3b8", "grade": "cool", "label": "DEEP STRIKE", "world": {"type": "void", "palette": "teal", "rings": [{"r": 1.5, "tilt": 0.42}, {"r": 2.3, "tilt": -0.3}, {"r": 3.1, "tilt": 0.18}]}, "camera": {"framing": {"z": 7.2, "feetY": 1000, "height": 335}, "from": {"x": 1.0, "y": 2.0, "z": 1.0, "yaw": 0.02, "focal": 1400}, "to": {"x": -1.0, "y": 2.3, "z": -0.7, "yaw": -0.02, "focal": 1400}, "ease": "out"}, "actors": [{"z": 7.0, "scale": 1.02, "pose": "idle", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#0d9488", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.47, "look": -0.2}, {"z": 7.7, "scale": 0.95, "pose": "shrug", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#0f766e", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.66, "facing": "left"}], "particles": 40, "dust": "#cfe0f5", "dustOpacity": 0.46, "theme": "vibrant"}, {"start": 29.48, "end": 35.38, "cut": 1, "accent": "#38bdf8", "grade": "cool", "label": "HOLDING", "world": {"type": "studio", "palette": "steel", "wallZ": 26, "lightY": 9.5, "grid": {"xHalf": 18, "zNear": 0.8, "zFar": 46, "step": 2.2, "opacity": 0.5}, "pillars": [{"x": -3.8, "z": 9, "w": 0.7, "h": 11}, {"x": 3.8, "z": 9, "w": 0.7, "h": 11}, {"x": -6.5, "z": 15, "w": 0.95, "h": 14}, {"x": 6.5, "z": 15, "w": 0.95, "h": 14}, {"x": -10, "z": 21, "w": 1.2, "h": 17}, {"x": 10, "z": 21, "w": 1.2, "h": 17}]}, "camera": {"framing": {"z": 7, "feetY": 1000, "height": 355}, "from": {"x": -1.2, "y": 2.1, "z": -0.7, "yaw": 0.02, "focal": 1400}, "to": {"x": 1.1, "y": 2.3, "z": 1.2, "yaw": -0.02, "focal": 1400}, "ease": "inOut"}, "actors": [{"z": 7.0, "scale": 1.03, "pose": "point", "ink": "#0a1020", "skin": "#e2e8f0", "shirt": "#1d4ed8", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.375, "look": 0.5}, {"z": 7.6, "scale": 0.98, "pose": "idle", "ink": "#0a1020", "skin": "#e2e8f0", "shirt": "#0f766e", "accent": "#cbd5e1", "weight": 8, "rim": "#cfe0f5", "glow": "#cbd5e1", "sx": 0.655, "facing": "left"}], "particles": 32, "dust": "#dbe7f5", "dustOpacity": 0.45, "theme": "muted"}, {"start": 35.38, "end": 38.56, "cut": 1, "accent": "#38bdf8", "grade": "cool", "label": "THE OUTCOME", "world": {"type": "landscape", "palette": "dusk", "sunX": 0.53, "sunY": 0.26, "shoreY": 0.78}, "camera": {"framing": {"z": 8, "feetY": 1010, "height": 305}, "from": {"x": -1.2, "y": 2.1, "z": 1.2, "yaw": 0.02, "focal": 1400}, "to": {"x": 1.0, "y": 2.5, "z": -0.8, "yaw": -0.02, "focal": 1400}, "ease": "out"}, "actors": [{"z": 7.0, "scale": 1.04, "pose": "point", "ink": "#060a16", "skin": "#eef4ff", "shirt": "#1e40af", "accent": "#38bdf8", "weight": 8, "rim": "#bfe3ff", "glow": "#38bdf8", "sx": 0.5, "look": 0.35}], "particles": 36, "dust": "#bfe3ff", "dustOpacity": 0.48, "theme": "vibrant"}, {"start": 38.56, "end": 44.0, "cut": 1, "accent": "#2dd4bf", "grade": "cool", "label": "THE BALANCE", "world": {"type": "void", "palette": "steel", "rings": [{"r": 1.7, "tilt": 0.5}, {"r": 2.5, "tilt": -0.36}, {"r": 3.3, "tilt": 0.2}]}, "camera": {"framing": {"z": 7, "feetY": 1000, "height": 335}, "from": {"x": 1.15, "y": 2.0, "z": -0.8, "yaw": 0.02, "focal": 1400}, "to": {"x": -1.05, "y": 2.3, "z": 1.3, "yaw": -0.02, "focal": 1400}, "ease": "inOut"}, "actors": [{"z": 7.0, "scale": 1.02, "pose": "wave", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#0d9488", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.385}, {"z": 7.5, "scale": 0.99, "pose": "shrug", "ink": "#0b0f18", "skin": "#e2e8f0", "shirt": "#0f766e", "accent": "#94a3b8", "weight": 8, "rim": "#cfe0f5", "glow": "#94a3b8", "sx": 0.645, "facing": "left"}], "particles": 42, "dust": "#cfe0f5", "dustOpacity": 0.5, "theme": "muted"}]};
 const SCENES = DATA.scenes || [];
-const TOTAL = DATA.duration || (SCENES.length ? Math.max.apply(null, SCENES.map(function (s) { return s.end; })) : 45);
+const TOTAL  = DATA.duration || (SCENES.length ? Math.max.apply(null, SCENES.map(function (s) { return s.end; })) : 45);
+const W = 720, H = 1280, TAU = Math.PI * 2;
 
-/* ---------- data handed over by render.py ---------- */
-let WORDS = [];   // [{ w, s, e }] raw edge-tts word boundaries (kept for reference)
-let CUES = [];    // [{ t, s, e }] 1-2 word caption cues
-window.setWords = function (words) { WORDS = words || []; };
-window.setCues = function (cues) { CUES = cues || []; };
+let CUES = [];
+let WORDS = [];   // raw edge-tts word boundaries (kept for reference)
+window.setCues = function (c) { CUES = c || []; };
+window.setWords = function (w) { WORDS = w || []; };
 
-/* one noise tile for the whole video, generated once */
-(function () {
-  var cv = document.createElement('canvas');
-  cv.width = cv.height = 128;
-  var g = cv.getContext('2d'), im = g.createImageData(128, 128), d = im.data;
-  for (var i = 0; i < d.length; i += 4) {
-    var v = Math.random() < 0.5 ? 0 : 255;
-    d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.floor(Math.random() * 120);
-  }
-  g.putImageData(im, 0, 0);
-  document.getElementById('grainImg').setAttributeNS('http://www.w3.org/1999/xlink', 'href', cv.toDataURL('image/png'));
-})();
-
-/* ---------- helpers ---------- */
+/* ------------------------------------------------------------------ math */
+function clamp(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a || 1e-9)); return t * t * (3 - 2 * t); }
 var EASE = {
   linear: function (x) { return x; },
-  inOut: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
-  out: function (x) { return 1 - Math.pow(1 - x, 3); },
-  in: function (x) { return x * x * x; },
-  outExpo: function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); },
+  inOut:  function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+  out:    function (x) { return 1 - Math.pow(1 - x, 3); },
+  in:     function (x) { return x * x * x; },
+  outExpo:function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); },
   spring: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(7.5 * x); },
   springSoft: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-4.2 * x) * Math.cos(5.2 * x); },
-  snap: function (x) { return x >= 1 ? 1 : 1 - Math.exp(-9.0 * x) * Math.cos(12 * x); }
+  snap:   function (x) { return x >= 1 ? 1 : 1 - Math.exp(-9.0 * x) * Math.cos(12 * x); }
 };
-var LAYER_ORDER = ['base', 'far', 'mid', 'hero', 'fg'];
-var LAYER_DEPTH = { base: 0.12, far: 0.32, mid: 0.62, hero: 1.0, fg: 1.38 };
-var MOVES = {
-  push:  { zoom: [1.02, 1.16], pan: [0, 0, 0, -16] },
-  pull:  { zoom: [1.18, 1.04], pan: [0, -14, 0, 0] },
-  panL:  { zoom: [1.14, 1.14], pan: [70, 6, -70, -6] },
-  panR:  { zoom: [1.14, 1.14], pan: [-70, -6, 70, 6] },
-  tiltUp:{ zoom: [1.14, 1.14], pan: [0, 46, 0, -46] },
-  settle:{ zoom: [1.22, 1.05], pan: [0, 0, 0, 0] },
-  drift: { zoom: [1.08, 1.12], pan: [18, 8, -18, -8] }
-};
-var DEFAULT_CAMERA = { zoom: [1.05, 1.12], pan: [0, 0, 0, -24], rot: [0, 0], shake: 0, ease: 'inOut' };
+function hash01(n) {
+  var a = (n | 0) + 0x9e3779b9;
+  a = Math.imul(a ^ (a >>> 16), 0x85ebca6b);
+  a = Math.imul(a ^ (a >>> 13), 0xc2b2ae35);
+  return ((a ^ (a >>> 16)) >>> 0) / 4294967296;
+}
+function mulberry(seed) {
+  var a = seed >>> 0 || 1;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function noise2D(x, y, seed) {
+  var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, s = seed | 0;
+  function h(ix, iy) {
+    var n = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + s) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 2147483648 - 1;
+  }
+  var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v);
+}
 
-function lerp(a, b, t) { return a + (b - a) * t; }
-function arr(v, n, d) {
-  if (typeof v === 'number') { var o = []; for (var i = 0; i < n; i++) o.push(v); return o; }
-  if (!v || !v.length) { var q = []; for (var j = 0; j < n; j++) q.push(d || 0); return q; }
-  return v;
+/* ---------------------------------------------------------------- camera */
+/* World axes: x right, y up, z forward (into the screen). Ground plane y = 0.
+   pitch > 0 tilts the camera down (horizon rises on screen).               */
+
+/* Solve pitch + focal so a 1.8-unit-tall figure at depth z lands with its
+   feet at `feetY` and occupies `heightPx` pixels. This is what keeps every
+   scene composed identically no matter how the camera moves.               */
+var ACNE = 1.8; /* nominal human height in world units */
+function solveFraming(feetY, heightPx, z, camY) {
+  var best = null;
+  for (var i = -260; i <= 260; i++) {
+    var pitch = i * 0.002;
+    var cam = { x: 0, y: camY, z: 0, yaw: 0, pitch: pitch, focal: 1000 };
+    var g = project(cam, { x: 0, y: 0, z: z }), t = project(cam, { x: 0, y: ACNE, z: z });
+    if (!g || !t) continue;
+    var h1 = g.y - t.y;
+    if (h1 <= 1) continue;
+    var focal = 1000 * heightPx / h1;
+    var gy = project({ x: 0, y: camY, z: 0, yaw: 0, pitch: pitch, focal: focal }, { x: 0, y: 0, z: z });
+    if (!gy) continue;
+    var err = Math.abs(gy.y - feetY);
+    if (!best || err < best.err) best = { err: err, pitch: pitch, focal: focal };
+  }
+  return best || { pitch: 0, focal: 1400 };
 }
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function makeCamera(spec, p, t, idx) {
+  var a = (spec && spec.from) || {}, b = (spec && spec.to) || a;
+  var e = (EASE[(spec && spec.ease) || 'inOut'] || EASE.inOut)(clamp(p));
+  var cam = {
+    x: lerp(a.x || 0, b.x || 0, e),
+    y: lerp(a.y == null ? 2.2 : a.y, b.y == null ? 2.2 : b.y, e),
+    z: lerp(a.z || 0, b.z || 0, e),
+    yaw: lerp(a.yaw || 0, b.yaw || 0, e),
+    pitch: lerp(a.pitch || 0, b.pitch || 0, e),
+    focal: lerp(a.focal || 1400, b.focal || 1400, e),
+    roll: lerp(a.roll || 0, b.roll || 0, e)
+  };
+  /* declarative framing: solve pitch/focal ONCE for the scene (at p=0.5) so the
+     subject reads the same size throughout, then let the authored camera move
+     modulate around that solution. Re-solving per frame would make the cast
+     swim vertically as the dolly changes depth.                              */
+  if (spec && spec.framing) {
+    var f = spec.framing;
+    var az = f.z == null ? 6 : f.z;
+    var midY = ((a.y == null ? 2.2 : a.y) + (b.y == null ? 2.2 : b.y)) * 0.5;
+    var sol = solveFraming(f.feetY == null ? 1000 : f.feetY,
+                           f.height == null ? 380 : f.height, az, midY);
+    cam.pitch = sol.pitch + cam.pitch;
+    cam.focal = sol.focal * (cam.focal / 1400);
+
+    /* Self-limit the dolly: pushing the camera toward the subject grows it and
+       drops its feet down the frame. Attenuate any forward dolly until the feet
+       stay inside the safe band, so no scene can push the cast into the
+       captions. Keeps authored moves expressive without breaking composition. */
+    var bandTop = f.bandTop == null ? 880 : f.bandTop;
+    var bandBottom = f.bandBottom == null ? 1110 : f.bandBottom;
+    var test = { x: cam.x, y: cam.y, z: cam.z, yaw: cam.yaw, pitch: cam.pitch, focal: cam.focal, roll: 0 };
+    var probe = project(test, { x: 0, y: 0, z: az });
+    if (probe && (probe.y < bandTop || probe.y > bandBottom)) {
+      /* binary-search the dolly that lands the feet at the nearer band edge */
+      var target = probe.y > bandBottom ? bandBottom : bandTop;
+      var lo = 0, hi = 1, best = 0;
+      for (var it = 0; it < 12; it++) {
+        var mid = (lo + hi) * 0.5;
+        test.z = lerp(cam.z, 0, mid);
+        var pr = project(test, { x: 0, y: 0, z: az });
+        if (!pr) { hi = mid; continue; }
+        var ok = (target === bandBottom) ? (pr.y <= target) : (pr.y >= target);
+        if (ok) { best = mid; lo = mid; } else { hi = mid; }
+      }
+      cam.z = lerp(cam.z, 0, best);
+    }
+  }
+  /* handheld drift: two incommensurate sines so no shot is ever frozen */
+  var hk = (spec && spec.handheld === false) ? 0 : ((spec && spec.handheld) || 1) * 0.006;
+  cam.yaw   += hk * (Math.sin(t * 0.41 + idx * 1.7) * 0.55 + Math.sin(t * 0.83 + idx * 2.9) * 0.22);
+  cam.pitch += hk * (Math.cos(t * 0.37 + idx * 2.3) * 0.42 + Math.sin(t * 0.71 + idx * 1.1) * 0.18);
+  cam.y     += hk * 12 * Math.sin(t * 0.53 + idx);
+  /* impact shake */
+  var sh = (spec && spec.shake) || 0;
+  if (sh) {
+    cam.x += Math.sin(t * 53) * sh * 0.06;
+    cam.y += Math.cos(t * 61) * sh * 0.05;
+    cam.roll += Math.sin(t * 47) * sh * 0.0016;
+  }
+  return cam;
 }
-/* ---------- v3 actor rig: a jointed puppet evaluated per frame ---------- */
+function project(cam, p) {
+  var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  var dx = p.x - cam.x, dy = p.y - cam.y, dz = p.z - cam.z;
+  var x1 = dx * cy - dz * sy;
+  var z1 = dx * sy + dz * cy;
+  var y1 = dy * cp - z1 * sp;
+  var z2 = dy * sp + z1 * cp;
+  if (z2 < 0.15) return null;
+  var s = cam.focal / z2;
+  return { x: W * 0.5 + x1 * s, y: H * 0.5 - y1 * s, s: s, z: z2 };
+}
+function horizonY(cam) { return H * 0.5 + cam.focal * Math.tan(cam.pitch); }
+
+/* ------------------------------------------------------------------ palettes */
+var PAL = {
+  night:   { top:'#04060f', mid:'#081226', hor:'#0d2350', grid:'#2f7fe0', glow:'#5cc8ff', accent:'#38bdf8', fog:'#050a16' },
+  dusk:    { top:'#150f33', mid:'#4a2d76', hor:'#c45a8c', grid:'#ff9669', glow:'#ffc46b', accent:'#ff7a59', fog:'#1b1338' },
+  teal:    { top:'#03101a', mid:'#082b33', hor:'#0d5457', grid:'#2fd4c0', glow:'#8bffe6', accent:'#2dd4bf', fog:'#03101a' },
+  crimson: { top:'#0f050a', mid:'#2b0b18', hor:'#611a2c', grid:'#e05070', glow:'#ff9aab', accent:'#f43f5e', fog:'#0f050a' },
+  steel:   { top:'#080a10', mid:'#161c2c', hor:'#2c3a55', grid:'#8fa6c8', glow:'#cfe0f5', accent:'#94a3b8', fog:'#080a10' }
+};
+function pal(name) { return PAL[name] || PAL.night; }
+
+/* ---------------------------------------------------------------- world: grid floor */
+function groundGrid(ctx, cam, P, opts) {
+  opts = opts || {};
+  var xHalf = opts.xHalf == null ? 26 : opts.xHalf;
+  var zNear = opts.zNear == null ? 0.6 : opts.zNear;
+  var zFar  = opts.zFar  == null ? 70 : opts.zFar;
+  var step  = opts.step  == null ? 3 : opts.step;
+  var glow  = opts.glow || P.grid;
+  var alpha = opts.alpha == null ? 1 : opts.alpha;
+  var SAMPLES = 26;
+  ctx.save();
+  ctx.lineCap = 'round';
+  /* A straight line in 3D projects to a straight line in 2D (perspective is a
+     linear map in homogeneous coordinates), so two endpoints are enough — but
+     we still want depth fade along the line, so split into a few chunks. */
+  var CHUNKS = 4;
+  function strokeLine(ax, az, bx, bz, weight) {
+    var prev = null;
+    for (var i = 0; i <= CHUNKS; i++) {
+      var u = i / CHUNKS;
+      var wx = lerp(ax, bx, u), wz = lerp(az, bz, u);
+      var pr = project(cam, { x: wx, y: 0, z: wz });
+      if (!pr) { prev = null; continue; }
+      if (prev) {
+        var d = (prev.z + pr.z) * 0.5;
+        var fade = Math.pow(clamp(1 - (d - zNear) / (zFar - zNear)), 1.5);
+        if (fade > 0.01) {
+          ctx.strokeStyle = glow;
+          ctx.globalAlpha = alpha * fade * (opts.opacity == null ? 0.5 : opts.opacity);
+          ctx.lineWidth = weight * clamp(pr.s / 90, 0.25, 2.2);
+          ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(pr.x, pr.y); ctx.stroke();
+        }
+      }
+      prev = pr;
+    }
+  }
+  /* lines running away from the camera (constant x) */
+  for (var x = -xHalf; x <= xHalf + 0.001; x += step) {
+    var major = Math.abs(x) < 0.001 || Math.abs(Math.abs(x) - xHalf) < 0.001;
+    strokeLine(x, zNear, x, zFar, major ? 2.4 : 1.2);
+  }
+  /* lines across (constant z) — spaced geometrically so they bunch at the horizon */
+  for (var z = zNear, k = 0; z < zFar && k < 40; k++) {
+    strokeLine(-xHalf, z, xHalf, z, k % 4 === 0 ? 2.2 : 1.1);
+    z += Math.max(1.1, z * 0.26);
+  }
+  ctx.restore();
+}
+
+/* ---------------------------------------------------------------- world: 3D box */
+function box3d(ctx, cam, o) {
+  var x = o.x || 0, y = o.y || 0, z = o.z || 0;
+  var w = o.w || 1, h = o.h || 1, d = o.d || 1;
+  var hw = w / 2, hd = d / 2;
+  var c = [
+    project(cam, { x: x - hw, y: y,     z: z - hd }),
+    project(cam, { x: x - hw, y: y,     z: z + hd }),
+    project(cam, { x: x - hw, y: y + h, z: z - hd }),
+    project(cam, { x: x - hw, y: y + h, z: z + hd }),
+    project(cam, { x: x + hw, y: y,     z: z - hd }),
+    project(cam, { x: x + hw, y: y,     z: z + hd }),
+    project(cam, { x: x + hw, y: y + h, z: z - hd }),
+    project(cam, { x: x + hw, y: y + h, z: z + hd })
+  ];
+  for (var i = 0; i < 8; i++) if (!c[i]) return;
+  var faces = [
+    { i: [1, 3, 7, 5], col: o.back  || o.side  || '#0a1122' },
+    { i: [0, 2, 3, 1], col: o.left  || o.side  || '#0a1122' },
+    { i: [4, 6, 7, 5], col: o.right || o.side  || '#0a1122' },
+    { i: [0, 2, 6, 4], col: o.front || o.face  || '#132244' },
+    { i: [2, 3, 7, 6], col: o.top   || o.face  || '#1b2f57' }
+  ];
+  faces.forEach(function (f) { f.d = f.i.reduce(function (s, k) { return s + c[k].z; }, 0) / 4; });
+  faces.sort(function (a, b) { return b.d - a.d; });
+  ctx.save();
+  faces.forEach(function (f) {
+    ctx.beginPath();
+    ctx.moveTo(c[f.i[0]].x, c[f.i[0]].y);
+    for (var k = 1; k < 4; k++) ctx.lineTo(c[f.i[k]].x, c[f.i[k]].y);
+    ctx.closePath();
+    ctx.fillStyle = f.col;
+    ctx.fill();
+    if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw || 1.6; ctx.stroke(); }
+  });
+  ctx.restore();
+}
+
+/* ---------------------------------------------------------------- world: studio */
+function worldStudio(ctx, cam, spec, t, p) {
+  var P = pal(spec.palette);
+  var hz = horizonY(cam);
+  var wallZ = spec.wallZ == null ? 34 : spec.wallZ;
+
+  /* backdrop */
+  var g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, P.top);
+  g.addColorStop(clamp(hz / H), P.mid);
+  g.addColorStop(clamp((hz + 120) / H), P.hor);
+  g.addColorStop(1, P.fog);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  /* horizon bloom */
+  var bloom = ctx.createRadialGradient(W / 2, hz, 0, W / 2, hz, W * 0.95);
+  bloom.addColorStop(0, hexA(P.glow, 0.30));
+  bloom.addColorStop(0.45, hexA(P.glow, 0.09));
+  bloom.addColorStop(1, hexA(P.glow, 0));
+  ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
+
+  /* back wall */
+  var wallTop = project(cam, { x: 0, y: 26, z: wallZ });
+  if (wallTop) {
+    var wallBot = hz;
+    var wg = ctx.createLinearGradient(0, wallTop.y, 0, wallBot);
+    wg.addColorStop(0, hexA(P.mid, 0.95));
+    wg.addColorStop(1, hexA(P.hor, 0.55));
+    ctx.fillStyle = wg;
+    ctx.fillRect(0, wallTop.y, W, wallBot - wallTop.y);
+    /* wall panel seams */
+    ctx.save();
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = P.grid; ctx.lineWidth = 1.2;
+    for (var i = -6; i <= 6; i++) {
+      var a = project(cam, { x: i * 4, y: 0, z: wallZ });
+      var b = project(cam, { x: i * 4, y: 26, z: wallZ });
+      if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (var j = 1; j <= 5; j++) {
+      var l = project(cam, { x: -24, y: j * 4.4, z: wallZ });
+      var r = project(cam, { x: 24, y: j * 4.4, z: wallZ });
+      if (l && r) { ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(r.x, r.y); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+
+  /* glowing wall light-box */
+  var boxY = spec.lightY == null ? 9 : spec.lightY;
+  var lb = project(cam, { x: 0, y: boxY, z: wallZ - 0.4 });
+  if (lb) {
+    var bw = 300 * (lb.s / 60), bh = 150 * (lb.s / 60);
+    var lg = ctx.createRadialGradient(lb.x, lb.y, 0, lb.x, lb.y, bw * 0.95);
+    lg.addColorStop(0, hexA(P.glow, 0.55));
+    lg.addColorStop(0.5, hexA(P.glow, 0.16));
+    lg.addColorStop(1, hexA(P.glow, 0));
+    ctx.fillStyle = lg;
+    ctx.fillRect(lb.x - bw, lb.y - bh, bw * 2, bh * 2);
+    /* soft light strip — no hard outline, reads as a fixture glow */
+    ctx.save();
+    var sw = bw * 1.05, sh = bh * 0.16;
+    var sg = ctx.createLinearGradient(lb.x - sw, 0, lb.x + sw, 0);
+    sg.addColorStop(0, hexA(P.glow, 0));
+    sg.addColorStop(0.5, hexA(P.glow, 0.34));
+    sg.addColorStop(1, hexA(P.glow, 0));
+    ctx.fillStyle = sg;
+    ctx.fillRect(lb.x - sw, lb.y - sh, sw * 2, sh * 2);
+    ctx.restore();
+  }
+
+  /* floor */
+  var fg = ctx.createLinearGradient(0, hz, 0, H);
+  fg.addColorStop(0, hexA(P.fog, 0.0));
+  fg.addColorStop(0.25, hexA(P.fog, 0.75));
+  fg.addColorStop(1, hexA(P.top, 0.98));
+  ctx.fillStyle = fg; ctx.fillRect(0, hz, W, H - hz);
+  groundGrid(ctx, cam, P, spec.grid || {});
+
+  /* pillars */
+  var pillars = spec.pillars || [
+    { x: -7.5, z: 12 }, { x: 7.5, z: 12 },
+    { x: -11,  z: 21 }, { x: 11,  z: 21 },
+    { x: -16,  z: 29 }, { x: 16,  z: 29 }
+  ];
+  pillars.forEach(function (pl, i) {
+    var dist = Math.abs(pl.z - cam.z);
+    var fog = clamp(1 - (dist - 8) / 34);
+    box3d(ctx, cam, {
+      x: pl.x, y: 0, z: pl.z,
+      w: pl.w || 1.5, h: pl.h || 13, d: pl.d || 1.5,
+      front: hexA(mixHex(P.mid, P.fog, 1 - fog), 0.98),
+      side:  hexA(mixHex(P.top, P.fog, 1 - fog), 0.98),
+      top:   hexA(mixHex(P.hor, P.fog, 1 - fog), 0.98),
+      stroke: hexA(P.grid, 0.20 * fog), lw: 1.4
+    });
+    /* rim light on the inner edge */
+    var rim = project(cam, { x: pl.x + (pl.x < 0 ? 0.78 : -0.78), y: 0, z: pl.z });
+    var rimT = project(cam, { x: pl.x + (pl.x < 0 ? 0.78 : -0.78), y: pl.h || 13, z: pl.z });
+    if (rim && rimT) {
+      ctx.save();
+      ctx.globalAlpha = 0.5 * fog;
+      ctx.strokeStyle = P.glow; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(rim.x, rim.y); ctx.lineTo(rimT.x, rimT.y); ctx.stroke();
+      ctx.restore();
+    }
+  });
+
+  /* floating glass cards */
+  (spec.cards || []).forEach(function (c, i) {
+    var bob = Math.sin(t * 0.7 + i * 1.9) * 0.35;
+    var cp = project(cam, { x: c.x, y: (c.y || 6) + bob, z: c.z });
+    if (!cp) return;
+    var cw = (c.w || 4) * cp.s, chh = (c.h || 2.6) * cp.s;
+    var fog = clamp(1 - (Math.abs(c.z - cam.z) - 6) / 40);
+    ctx.save();
+    ctx.globalAlpha = (c.alpha == null ? 0.85 : c.alpha) * fog;
+    roundRect(ctx, cp.x - cw / 2, cp.y - chh / 2, cw, chh, 10 * (cp.s / 60));
+    var cg = ctx.createLinearGradient(cp.x - cw / 2, cp.y - chh / 2, cp.x + cw / 2, cp.y + chh / 2);
+    cg.addColorStop(0, hexA(c.tint || P.accent, 0.30));
+    cg.addColorStop(1, hexA(P.glow, 0.10));
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = hexA(c.tint || P.accent, 0.62); ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.globalAlpha *= 0.5;
+    ctx.fillStyle = hexA('#ffffff', 0.10);
+    ctx.fillRect(cp.x - cw / 2 + 8, cp.y - chh / 2 + 8, cw - 16, 3);
+    ctx.restore();
+  });
+
+  /* haze at the horizon */
+  var haze = ctx.createLinearGradient(0, hz - 150, 0, hz + 190);
+  haze.addColorStop(0, hexA(P.hor, 0));
+  haze.addColorStop(0.5, hexA(P.hor, 0.5));
+  haze.addColorStop(1, hexA(P.hor, 0));
+  ctx.fillStyle = haze; ctx.fillRect(0, hz - 150, W, 340);
+}
+
+/* ---------------------------------------------------------------- world: landscape */
+var ridgeCache = {};
+function ridgeLayer(seed, w, h, colorA, colorB, jag) {
+  var key = seed + ':' + w + ':' + h;
+  if (ridgeCache[key]) return ridgeCache[key];
+  var cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  var g = cv.getContext('2d');
+  var rng = mulberry(seed);
+  var pts = [], n = 90;
+  for (var i = 0; i <= n; i++) {
+    var u = i / n;
+    var y = h * (0.30 + jag * (0.42 * Math.sin(u * 9.1 + seed) + 0.24 * Math.sin(u * 23.7 + seed * 2.1) + 0.14 * Math.sin(u * 51 + seed)) + 0.16 * rng());
+    pts.push([u * w, y]);
+  }
+  g.beginPath(); g.moveTo(0, h);
+  pts.forEach(function (pt) { g.lineTo(pt[0], pt[1]); });
+  g.lineTo(w, h); g.closePath();
+  var grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, colorA); grad.addColorStop(1, colorB);
+  g.fillStyle = grad; g.fill();
+  /* lit facets facing the sun */
+  g.globalCompositeOperation = 'source-atop';
+  for (var i = 1; i < pts.length; i += 3) {
+    var a = pts[i - 1], b = pts[i];
+    if (b[0] < a[0]) continue;
+    g.beginPath();
+    g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+    g.lineTo((a[0] + b[0]) / 2, h); g.closePath();
+    g.fillStyle = 'rgba(255,170,120,0.055)';
+    g.fill();
+  }
+  ridgeCache[key] = cv;
+  return cv;
+}
+function worldLandscape(ctx, cam, spec, t, p) {
+  var P = pal(spec.palette || 'dusk');
+  var hz = horizonY(cam);
+  var sunX = W * (spec.sunX == null ? 0.5 : spec.sunX);
+  var sunY = hz - H * (spec.sunY == null ? 0.20 : spec.sunY);
+
+  /* sky bands */
+  var g = ctx.createLinearGradient(0, 0, 0, Math.max(hz, 40));
+  g.addColorStop(0, P.top);
+  g.addColorStop(0.42, P.mid);
+  g.addColorStop(0.76, P.hor);
+  g.addColorStop(1, '#ffd7a8');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, Math.max(hz, 1));
+
+  /* stars */
+  var rng = mulberry(7);
+  ctx.save();
+  for (var i = 0; i < 150; i++) {
+    var sx = rng() * W, sy = rng() * hz * 0.72, r = rng() * 1.7;
+    var tw = 0.35 + 0.65 * Math.pow(Math.sin(t * 1.6 + i * 2.1), 2);
+    ctx.globalAlpha = (1 - sy / (hz * 0.9)) * 0.8 * tw;
+    ctx.fillStyle = '#fff8e7';
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+
+  /* sun halo + disc */
+  var halo = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.78);
+  halo.addColorStop(0, 'rgba(255,246,196,0.95)');
+  halo.addColorStop(0.12, 'rgba(255,168,92,0.55)');
+  halo.addColorStop(0.42, 'rgba(255,110,90,0.16)');
+  halo.addColorStop(1, 'rgba(255,80,80,0)');
+  ctx.fillStyle = halo; ctx.fillRect(0, 0, W, Math.max(hz, 1));
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = '#fff6c8';
+  ctx.beginPath(); ctx.arc(sunX, sunY, Math.min(W, H) * 0.058, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  /* cloud streaks */
+  ctx.save();
+  for (var i = 0; i < 34; i++) {
+    var r2 = mulberry(300 + i);
+    var cx = r2() * W, cy = hz * (0.18 + r2() * 0.55);
+    var cw2 = W * (0.05 + r2() * 0.28), chh = 2 + r2() * 5;
+    ctx.globalAlpha = 0.10 + r2() * 0.18;
+    ctx.fillStyle = i % 4 ? '#ffc18b' : '#ffe9ab';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, cw2, chh, 0, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  /* parallax: how far the camera has turned / slid */
+  var px = -(cam.yaw) * 900 - cam.x * 26;
+
+  /* ridges, far to near */
+  var layers = [
+    { seed: 11, depth: 0.16, jag: 0.55, a: 'rgba(120,86,124,0.92)', b: 'rgba(88,62,102,0.92)', h: 0.30 },
+    { seed: 23, depth: 0.34, jag: 0.80, a: 'rgba(92,64,110,0.95)', b: 'rgba(62,44,86,0.95)', h: 0.24 },
+    { seed: 37, depth: 0.62, jag: 1.05, a: 'rgba(46,40,74,0.98)', b: 'rgba(30,26,54,0.98)', h: 0.18 }
+  ];
+  layers.forEach(function (L) {
+    var lw = Math.ceil(W * 1.6), lh = Math.ceil(H * L.h);
+    var cv = ridgeLayer(L.seed, lw, lh, L.a, L.b, L.jag);
+    var off = (px * L.depth) % lw;
+    ctx.save();
+    ctx.globalAlpha = 0.98;
+    ctx.drawImage(cv, -lw / 2 + off, hz - lh + 6, lw, lh);
+    ctx.drawImage(cv, -lw / 2 + off + lw, hz - lh + 6, lw, lh);
+    ctx.drawImage(cv, -lw / 2 + off - lw, hz - lh + 6, lw, lh);
+    ctx.restore();
+  });
+
+  /* water / ground */
+  var wg = ctx.createLinearGradient(0, hz, 0, H);
+  wg.addColorStop(0, 'rgba(255,150,120,0.55)');
+  wg.addColorStop(0.10, 'rgba(90,50,90,0.92)');
+  wg.addColorStop(0.5, 'rgba(34,30,66,0.98)');
+  wg.addColorStop(1, P.top);
+  ctx.fillStyle = wg; ctx.fillRect(0, hz, W, H - hz);
+
+  /* sun reflection streaks */
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < 220; i++) {
+    var r3 = mulberry(900 + i);
+    var z = r3();
+    var yy = hz + z * (H - hz) * 0.85;
+    var spread = W * (0.03 + z * 0.30);
+    var xx = sunX + (r3() - 0.5) * spread * 2 + px * 0.06 * (1 - z);
+    var ww = (0.008 + r3() * 0.055) * W * (0.4 + z);
+    ctx.globalAlpha = (0.10 + r3() * 0.22) * (1 - z * 0.55);
+    ctx.fillStyle = Math.abs(xx - sunX) < W * (0.03 + z * 0.09) ? '#ffd98a' : '#ffb98a';
+    ctx.fillRect(xx, yy, ww, 1 + r3() * 2.4);
+  }
+  ctx.restore();
+
+  /* pine silhouettes at the edges */
+  function pine(x, baseY, scale, shade) {
+    ctx.fillStyle = shade;
+    var trunkW = 4 * scale;
+    ctx.fillRect(x - trunkW / 2, baseY - 60 * scale, trunkW, 60 * scale);
+    for (var k = 0; k < 4; k++) {
+      var w2 = (46 - k * 8) * scale, h2 = (46 - k * 6) * scale;
+      var y2 = baseY - (26 + k * 30) * scale;
+      ctx.beginPath();
+      ctx.moveTo(x - w2, y2); ctx.lineTo(x, y2 - h2); ctx.lineTo(x + w2, y2);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  for (var i = 0; i < 9; i++) {
+    var side = i < 5 ? -1 : 1;
+    var u = i < 5 ? i / 5 : (i - 5) / 4;
+    var xx = side < 0 ? u * W * 0.22 : W - u * W * 0.22;
+    var sc = (0.9 + (i % 3) * 0.35) * (1 + u * 1.1);
+    pine(xx + px * 0.06, H * (0.80 + u * 0.16), sc, '#0b0a1e');
+  }
+
+  /* near shore: a dark band the actor can stand on */
+  if (spec.shore !== false) {
+    var sy = H * (spec.shoreY == null ? 0.66 : spec.shoreY);
+    var sg = ctx.createLinearGradient(0, sy, 0, H);
+    sg.addColorStop(0, 'rgba(8,7,22,0.0)');
+    sg.addColorStop(0.18, 'rgba(8,7,22,0.92)');
+    sg.addColorStop(1, '#05040f');
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.moveTo(0, sy + 26);
+    for (var i = 0; i <= 24; i++) {
+      var u = i / 24;
+      ctx.lineTo(u * W, sy + 26 + Math.sin(u * 7.3 + 1.2) * 13 + Math.sin(u * 19 + 3) * 6);
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H);
+    ctx.closePath(); ctx.fill();
+  }
+}
+
+/* ---------------------------------------------------------------- world: void */
+function worldVoid(ctx, cam, spec, t, p) {
+  var P = pal(spec.palette || 'night');
+  var hz = horizonY(cam);
+  var g = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, W * 1.1);
+  g.addColorStop(0, P.mid);
+  g.addColorStop(0.55, P.top);
+  g.addColorStop(1, '#02030a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  /* nebula clouds: soft coloured volumes give the sky depth instead of a flat wash */
+  var nr = mulberry(88);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < 9; i++) {
+    var nx = nr() * W, ny = nr() * H * 0.72;
+    var nrad = 160 + nr() * 340;
+    var ox = -cam.yaw * 210 - cam.x * 22;
+    var oy = (cam.y - 2.2) * 30;
+    var cx2 = ((nx + ox) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * 0.2;
+    var ng = ctx.createRadialGradient(cx2, ny + oy, 0, cx2, ny + oy, nrad);
+    var tint = i % 3 === 0 ? P.accent : (i % 3 === 1 ? P.glow : P.grid);
+    ng.addColorStop(0, hexA(tint, 0.16));
+    ng.addColorStop(0.45, hexA(tint, 0.06));
+    ng.addColorStop(1, hexA(tint, 0));
+    ctx.fillStyle = ng;
+    ctx.fillRect(cx2 - nrad, ny + oy - nrad, nrad * 2, nrad * 2);
+  }
+  ctx.restore();
+
+  /* starfield with parallax — three depth shells so the sky has volume */
+  for (var shell = 0; shell < 3; shell++) {
+    var rng = mulberry(41 + shell * 17);
+    var count = [150, 90, 45][shell];
+    var depth = [0.25, 0.55, 1.0][shell];
+    var rad = [0.7, 1.1, 1.7][shell];
+    ctx.save();
+    for (var i = 0; i < count; i++) {
+      var sx = rng() * W, sy = rng() * H, r = rng() * rad + 0.3;
+      var ox = -cam.yaw * 260 * depth - cam.x * 8 * depth;
+      var oy = (cam.y - 2.2) * 40 * depth;
+      var xx = ((sx + ox) % W + W) % W, yy = ((sy + oy) % H + H) % H;
+      ctx.globalAlpha = (0.22 + 0.62 * Math.pow(Math.sin(t * 1.1 + i * 1.7), 2)) * depth;
+      ctx.fillStyle = shell === 2 ? '#ffffff' : '#eaf4ff';
+      ctx.beginPath(); ctx.arc(xx, yy, r, 0, TAU); ctx.fill();
+      if (shell === 2 && i % 9 === 0) {
+        ctx.globalAlpha *= 0.5;
+        ctx.fillRect(xx - r * 4, yy - 0.5, r * 8, 1);
+        ctx.fillRect(xx - 0.5, yy - r * 4, 1, r * 8);
+      }
+    }
+    ctx.restore();
+  }
+
+  /* horizon glow band */
+  var bloom = ctx.createRadialGradient(W / 2, hz, 0, W / 2, hz, W * 0.9);
+  bloom.addColorStop(0, hexA(P.glow, 0.22));
+  bloom.addColorStop(0.5, hexA(P.glow, 0.06));
+  bloom.addColorStop(1, hexA(P.glow, 0));
+  ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
+
+  /* platform disc */
+  var plat = project(cam, { x: 0, y: 0, z: 8 });
+  if (plat) {
+    var rx = 6.5 * plat.s, ry = 1.5 * plat.s;
+    var pg = ctx.createRadialGradient(plat.x, plat.y, 0, plat.x, plat.y, rx);
+    pg.addColorStop(0, hexA(P.glow, 0.30));
+    pg.addColorStop(1, hexA(P.glow, 0));
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.ellipse(plat.x, plat.y, rx, ry, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = hexA(P.grid, 0.55); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(plat.x, plat.y, rx, ry, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = hexA(P.grid, 0.22); ctx.lineWidth = 1.2;
+    for (var k = 1; k <= 3; k++) {
+      ctx.beginPath(); ctx.ellipse(plat.x, plat.y, rx * (1 - k * 0.22), ry * (1 - k * 0.22), 0, 0, TAU); ctx.stroke();
+    }
+  }
+
+  /* orbiting rings */
+  (spec.rings || [{ r: 5.5, tilt: 0.4 }, { r: 8, tilt: -0.3 }]).forEach(function (rg, i) {
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.strokeStyle = P.accent; ctx.lineWidth = 1.6;
+    var cx = W / 2, cy = H * 0.52 + Math.sin(t * 0.4 + i) * 20;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rg.r * 60, rg.r * 60 * Math.abs(Math.sin(rg.tilt + 0.35)), 0, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  /* floating shards in real 3D, so the space has depth and parallax */
+  var shards = spec.shards || [
+    { x: -2.6, y: 3.2, z: 9,  s: 0.55 }, { x: 3.0, y: 4.6, z: 11, s: 0.42 },
+    { x: -4.2, y: 6.0, z: 15, s: 0.70 }, { x: 4.6, y: 2.4, z: 13, s: 0.34 },
+    { x: -1.4, y: 7.4, z: 18, s: 0.50 }, { x: 2.0, y: 8.6, z: 22, s: 0.60 }
+  ];
+  shards.forEach(function (sh, i) {
+    var bob = Math.sin(t * 0.55 + i * 1.7) * 0.22;
+    var cp = project(cam, { x: sh.x, y: sh.y + bob, z: sh.z });
+    if (!cp) return;
+    var sz = sh.s * cp.s * 0.9;
+    var fog = clamp(1 - (Math.abs(sh.z - cam.z) - 6) / 26);
+    ctx.save();
+    ctx.globalAlpha = 0.55 * fog;
+    ctx.translate(cp.x, cp.y);
+    ctx.rotate(t * 0.22 + i * 1.1);
+    ctx.beginPath();
+    ctx.moveTo(0, -sz); ctx.lineTo(sz * 0.72, -sz * 0.28);
+    ctx.lineTo(sz * 0.44, sz * 0.86); ctx.lineTo(-sz * 0.44, sz * 0.86);
+    ctx.lineTo(-sz * 0.72, -sz * 0.28); ctx.closePath();
+    var fg2 = ctx.createLinearGradient(-sz, -sz, sz, sz);
+    fg2.addColorStop(0, hexA(P.glow, 0.42));
+    fg2.addColorStop(0.5, hexA(P.accent, 0.18));
+    fg2.addColorStop(1, hexA(P.top, 0.55));
+    ctx.fillStyle = fg2; ctx.fill();
+    ctx.strokeStyle = hexA(P.glow, 0.65); ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -sz); ctx.lineTo(-sz * 0.72, -sz * 0.28); ctx.lineTo(0, sz * 0.2); ctx.closePath();
+    ctx.fillStyle = hexA('#ffffff', 0.10); ctx.fill();
+    ctx.restore();
+  });
+
+  /* haze */
+  var haze = ctx.createLinearGradient(0, hz - 200, 0, hz + 220);
+  haze.addColorStop(0, hexA(P.hor, 0));
+  haze.addColorStop(0.5, hexA(P.hor, 0.32));
+  haze.addColorStop(1, hexA(P.hor, 0));
+  ctx.fillStyle = haze; ctx.fillRect(0, hz - 200, W, 420);
+}
+
+/* ------------------------------------------------------------------ utils */
+function hexA(hex, a) {
+  if (!hex) return 'rgba(0,0,0,' + a + ')';
+  if (hex[0] !== '#') return hex;
+  var c = hex.slice(1);
+  if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+  var n = parseInt(c.slice(0, 6), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function mixHex(a, b, u) {
+  function parse(h) {
+    var c = h.replace('#', '');
+    if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    var n = parseInt(c.slice(0, 6), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  var A = parse(a), B = parse(b);
+  return 'rgb(' + Math.round(lerp(A[0], B[0], u)) + ',' + Math.round(lerp(A[1], B[1], u)) + ',' + Math.round(lerp(A[2], B[2], u)) + ')';
+}
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* ---------------------------------------------------------------- actor rig */
 function rd(v) { return Math.round(v * 10) / 10; }
-
 var RIG = { thigh: 46, shin: 46, torso: 68, neck: 40, head: 30, upper: 32, fore: 30 };
-
+var RIG_HEIGHT = RIG.thigh + RIG.shin + RIG.torso + RIG.neck + RIG.head; /* ≈ 230 px at scale 1 */
 var RPOSES = {
   idle:   { tA:  6, tB: -7, kA: 7, kB: 5, uA:   7, uB:  -7, eA: 14, eB: 12, lean: 2 },
   crouch: { tA: 66, tB: 54, kA: 100, kB: 90, uA: -20, uB: 26, eA: 34, eB: 28, lean: 12 },
@@ -162,13 +772,6 @@ var RPOSES = {
   hold:   { tA:  6, tB: -7, kA: 7, kB: 5, uA: 126, uB: -10, eA: 28, eB: 14, lean: 2 },
   wave:   { tA:  6, tB: -7, kA: 7, kB: 5, uA: 148, uB:  -8, eA: 22, eB: 14, lean: 1 }
 };
-
-function hash01(n) {
-  var a = (n | 0) + 0x9e3779b9;
-  a = Math.imul(a ^ (a >>> 16), 0x85ebca6b);
-  a = Math.imul(a ^ (a >>> 13), 0xc2b2ae35);
-  return ((a ^ (a >>> 16)) >>> 0) / 4294967296;
-}
 function jp(x, y, ang, len) {
   var r = ang * Math.PI / 180;
   return [x + Math.sin(r) * len, y + Math.cos(r) * len];
@@ -178,41 +781,8 @@ function ln(pts, col, w) {
   for (var i = 2; i < pts.length; i += 2) d += ' L' + rd(pts[i]) + ' ' + rd(pts[i + 1]);
   return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '"/>';
 }
-
-function mulberry(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    var t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-var GRADES = {
-  warm:  { c: '#ff9a3c', o: 0.15 },
-  cool:  { c: '#3aa0ff', o: 0.15 },
-  teal:  { c: '#12b5a6', o: 0.14 },
-  night: { c: '#2b3fd6', o: 0.17 },
-  amber: { c: '#ffb020', o: 0.13 }
-};
-/* dust motes: seeded, drifting upward, wrapping */
-function dustLayer(s, sec, seedIdx) {
-  var n = s.particles == null ? (s.layers ? 34 : 0) : s.particles;
-  if (!n) return '';
-  var col = s.dust || '#dff3ff', o = [], r = mulberry(seedIdx * 131 + 7);
-  for (var i = 0; i < n; i++) {
-    var x = r() * 840 - 60, y = r() * 1400 - 60, rad = 1 + r() * 3.2,
-        sp = 4 + r() * 26, ph = r() * 6.283, op = 0.18 + r() * 0.5, sw = 6 + r() * 16;
-    var yy = (y - sp * sec) % 1400; if (yy < -60) yy += 1400;
-    var xx = x + Math.sin(sec * 0.6 + ph) * sw;
-    o.push('<ellipse cx="' + rd(xx) + '" cy="' + rd(yy) + '" rx="' + (rad * 1.5).toFixed(1) + '" ry="' +
-           rad.toFixed(1) + '" fill="' + col + '" opacity="' + op.toFixed(2) + '"/>');
-  }
-  return '<g pointer-events="none" opacity="' + (s.dustOpacity == null ? 0.5 : s.dustOpacity) + '">' + o.join('') + '</g>';
-}
-
 function actorSvg(a, sec, seedIdx) {
   var sd = a.seed != null ? a.seed : (seedIdx + 1);
-  var s = a.scale || 0.9;
   var f = (a.facing === 'left') ? -1 : 1;
   var ink = a.ink || '#0f172a';
   var inkFar = a.inkFar || '#4b5b70';
@@ -228,7 +798,7 @@ function actorSvg(a, sec, seedIdx) {
   var tA, tB, kA, kB, uA, uB, eA, eB;
   if (gait) {
     var rate = gait === 'run' ? 2.6 : 1.7;
-    var ph = t * rate * Math.PI * 2 + sd;
+    var ph = t * rate * TAU + sd;
     var la = gait === 'run' ? 34 : 24, ka = gait === 'run' ? 64 : 34, aa = gait === 'run' ? 40 : 22;
     tA = la * Math.sin(ph); tB = la * Math.sin(ph + Math.PI);
     kA = ka * Math.max(0, Math.sin(ph + 1.0)); kB = ka * Math.max(0, Math.sin(ph + Math.PI + 1.0));
@@ -238,7 +808,6 @@ function actorSvg(a, sec, seedIdx) {
     tA = P.tA; tB = P.tB; kA = P.kA; kB = P.kB; uA = P.uA; uB = P.uB; eA = P.eA; eB = P.eB;
   }
 
-  /* idle acting: breathing through the knees, arm drift, slow lean, head look, blinks */
   var br = Math.sin(t * 2.15 + sd * 1.7) * 5.6 * amp;
   kA += br; kB += br; tA -= br * 0.3; tB -= br * 0.3;
   var drift = Math.sin(t * 1.31 + sd * 2.3) * 12 * amp;
@@ -297,8 +866,8 @@ function actorSvg(a, sec, seedIdx) {
   var h = [];
   h.push('<circle r="' + RIG.head + '" fill="' + skin + '" stroke="' + ink + '" stroke-width="' + sw + '"/>');
   if (a.rim !== false) {
-    var rimC = a.rim || '#ffffff';
-    h.push('<path d="M-22 0 A22 22 0 0 1 0 -22" fill="none" stroke="' + rimC + '" stroke-width="5" opacity="0.55" stroke-linecap="round"/>');
+    h.push('<path d="M-22 0 A22 22 0 0 1 0 -22" fill="none" stroke="' + (a.rim || '#ffffff') +
+           '" stroke-width="5" opacity="0.55" stroke-linecap="round"/>');
   }
   if (blink) {
     h.push(ln([eyeX - 12, eyey, eyeX - 4, eyey], ink, 3.6));
@@ -324,26 +893,20 @@ function actorSvg(a, sec, seedIdx) {
   }
   o.push('<g transform="translate(' + rd(hx) + ' ' + rd(hy) + ') scale(' + hsx.toFixed(3) + ' 1)">' + h.join('') + '</g>');
 
-  return '<g transform="translate(' + rd(a.x == null ? 360 : a.x) + ' ' + rd(a.y == null ? 1000 : a.y) +
-         ') scale(' + (f * s).toFixed(4) + ' ' + s.toFixed(4) + ') translate(0 ' + rd(-ground) +
+  return '<g transform="translate(0 0) scale(' + f + ' 1) translate(0 ' + rd(-ground) +
          ')" stroke-linecap="round" stroke-linejoin="round">' + o.join('') + '</g>';
 }
 
-function sceneAt(sec) {
-  for (var i = 0; i < SCENES.length; i++) {
-    if (sec >= SCENES[i].start && sec < SCENES[i].end) return i;
-  }
-  return sec < SCENES[0].start ? 0 : SCENES.length - 1;
+/* ---------------------------------------------------------------- captions */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function cueAt(sec) {
-  for (var i = 0; i < CUES.length; i++) {
-    if (sec >= CUES[i].s && sec < CUES[i].e) return CUES[i];
-  }
+  for (var i = 0; i < CUES.length; i++) if (sec >= CUES[i].s && sec < CUES[i].e) return CUES[i];
   return null;
 }
 function capText(txt, accent) {
-  var parts = String(txt).split(/(\d[\d.,]*%?)/);
-  var out = '';
+  var parts = String(txt).split(/(\d[\d.,]*%?)/), out = '';
   for (var i = 0; i < parts.length; i++) {
     if (!parts[i]) continue;
     out += (i % 2 === 1) ? '<tspan fill="' + accent + '">' + esc(parts[i]) + '</tspan>' : esc(parts[i]);
@@ -354,8 +917,7 @@ function captionSvg(cue, sec, accent) {
   if (!cue) return '';
   var age = Math.max(0, sec - cue.s);
   var pop = age >= 0.4 ? 1 : 1 - 0.16 * Math.exp(-age * 22) * Math.cos(age * 18);
-  var x = 360, y = 902;
-  var col = accent || '#38bdf8';
+  var x = 360, y = 1152, col = accent || '#38bdf8';
   var lines = String(cue.t).split(/\s+/);
   var maxChars = 0;
   for (var i = 0; i < lines.length; i++) maxChars = Math.max(maxChars, lines[i].length);
@@ -372,7 +934,67 @@ function captionSvg(cue, sec, accent) {
          '<text class="cap" x="' + x + '" y="' + y + '" text-anchor="middle"' + style + '>' + one + '</text></g>';
 }
 
-/* ---------- main frame function ---------- */
+/* ---------------------------------------------------------------- grain tile */
+var grainTile = (function () {
+  var cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  var g = cv.getContext('2d'), im = g.createImageData(128, 128), d = im.data;
+  for (var i = 0; i < d.length; i += 4) {
+    var v = Math.random() < 0.5 ? 0 : 255;
+    d[i] = d[i + 1] = d[i + 2] = v;
+    d[i + 3] = Math.floor(Math.random() * 110);
+  }
+  g.putImageData(im, 0, 0);
+  return cv;
+})();
+var grainPat = null;
+
+/* ---------------------------------------------------------------- main */
+var worldCtx = document.getElementById('world').getContext('2d');
+var stageEl = document.getElementById('stage');
+var labelEl = document.getElementById('label');
+var lastTheme = null;
+
+function sceneAt(sec) {
+  for (var i = 0; i < SCENES.length; i++) if (sec >= SCENES[i].start && sec < SCENES[i].end) return i;
+  return sec < SCENES[0].start ? 0 : SCENES.length - 1;
+}
+
+/* project the actor's ground point, return screen position + svg scale.
+   An actor may give its position in world units (x/z) or, more usefully for
+   direction, as a fraction of the frame width (sx) — in which case we solve
+   the world x that lands there for the current camera. That keeps the
+   composition stable no matter how the camera pans or yaws.              */
+function worldXForScreen(cam, sxFrac, Y, Z) {
+  var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  var dz = Z - cam.z, dy = Y - cam.y;
+  var A = dy * sp + dz * cy * cp;   /* z2's constant part */
+  var B = sy * cp;                  /* z2's coefficient of u */
+  var C = cy;                       /* x1's coefficient of u */
+  var D = dz * sy;                  /* x1's constant part */
+  var k = (sxFrac * W - W * 0.5) / cam.focal;
+  var den = C - k * B;
+  if (Math.abs(den) < 1e-9) return null;
+  return cam.x + (k * A + D) / den;
+}
+function placeActor(cam, a) {
+  var gz = a.z == null ? 8 : a.z, gy = a.y || 0;
+  var gx = a.x;
+  if (a.sx != null) {
+    var solved = worldXForScreen(cam, a.sx, gy, gz);
+    if (solved == null) return null;
+    gx = solved;
+  }
+  if (gx == null) gx = 0;
+  var gp = project(cam, { x: gx, y: gy, z: gz });
+  if (!gp) return null;
+  var topP = project(cam, { x: gx, y: gy + ACNE, z: gz });
+  var pxHeight = topP ? Math.abs(gp.y - topP.y) : (ACNE * cam.focal / gp.z);
+  var svgScale = (pxHeight / RIG_HEIGHT) * (a.scale == null ? 1 : a.scale);
+  return { x: gp.x, y: gp.y, scale: svgScale, depth: gp.z, worldX: gx };
+}
+
 window.seekTo = function (sec) {
   if (!SCENES.length) return;
   var idx = sceneAt(sec);
@@ -381,124 +1003,166 @@ window.seekTo = function (sec) {
   var localT = Math.min(dur, Math.max(0, sec - s.start));
   var p = localT / dur;
 
-  /* v4: background plate theme (per scene or per video) */
-  var theme = s.bgPlate || (DATA.bgPlate && DATA.bgPlate[idx != null ? 0 : 0]) || 'vibrant';
-  if (typeof theme !== 'string') theme = 'vibrant';
-  document.getElementById('bgPlate').className = (theme === 'muted') ? 'muted' : 'vibrant';
+  var cam = makeCamera(s.camera, p, sec, idx);
+  var wspec = s.world || { type: 'studio', palette: (s.bgPlate === 'muted' ? 'steel' : 'night') };
 
-  var c = s.camera || {};
-  var mv = c.move ? (MOVES[c.move] || null) : null;
-  var cam = {
-    zoom: arr(c.zoom, 2, 1), pan: arr(c.pan, 4, 0), rot: arr(c.rot, 2, 0),
-    shake: c.shake || 0, ease: c.ease || (mv ? 'spring' : DEFAULT_CAMERA.ease)
+  /* ---- draw the world ---- */
+  var ctx = worldCtx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  if (cam.roll) {
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(cam.roll);
+    ctx.translate(-W / 2, -H / 2);
+  }
+  var type = wspec.type || 'studio';
+  if (type === 'landscape') worldLandscape(ctx, cam, wspec, sec, p);
+  else if (type === 'void') worldVoid(ctx, cam, wspec, sec, p);
+  else worldStudio(ctx, cam, wspec, sec, p);
+
+  /* ---- ground contact glow under each actor ---- */
+  var cast = s.actors || (s.actor ? [s.actor] : []);
+  var placedList = [];
+  cast.forEach(function (a) {
+    var pl = placeActor(cam, a);
+    placedList.push(pl);
+    if (!pl) return;
+    var pool = ctx.createRadialGradient(pl.x, pl.y, 0, pl.x, pl.y, 150 * pl.scale);
+    pool.addColorStop(0, hexA(a.glow || s.accent || '#38bdf8', 0.22));
+    pool.addColorStop(1, hexA(a.glow || s.accent || '#38bdf8', 0));
+    ctx.fillStyle = pool;
+    ctx.beginPath();
+    ctx.ellipse(pl.x, pl.y, 150 * pl.scale, 34 * pl.scale, 0, 0, TAU);
+    ctx.fill();
+  });
+  ctx.restore();
+
+  /* ---- colour grade ---- */
+  var GRADES = {
+    warm:  { c: '#ff9a3c', o: 0.15 }, cool: { c: '#3aa0ff', o: 0.15 },
+    teal:  { c: '#12b5a6', o: 0.14 }, night:{ c: '#2b3fd6', o: 0.17 },
+    amber: { c: '#ffb020', o: 0.13 }
   };
-  if (!c.zoom) cam.zoom = (mv ? mv.zoom : DEFAULT_CAMERA.zoom).slice();
-  if (!c.pan) cam.pan = (mv ? mv.pan : DEFAULT_CAMERA.pan).slice();
-  var e = (EASE[cam.ease] || EASE.inOut)(p);
-
-  /* tokens usable inside scene SVG */
-  var pulse = (1 + Math.sin(sec * 8) * 0.08).toFixed(3);
-  var shift = (Math.sin(sec * 6) * 14).toFixed(1);
-  var prog = p.toFixed(3);
-  function tok(str) {
-    return String(str).replace(/__PULSE__/g, pulse).replace(/__SHIFT__/g, shift).replace(/__PROG__/g, prog);
-  }
-
-  /* camera transform */
-  var zoom = lerp(cam.zoom[0], cam.zoom[1], e);
-  var px = lerp(cam.pan[0], cam.pan[2], e);
-  var py = lerp(cam.pan[1], cam.pan[3], e);
-  var rot = lerp(cam.rot[0], cam.rot[1], e);
-  var sx = 0, sy = 0;
-  if (cam.shake) {
-    var k = cam.shake;
-    var decay = 0.45 + 0.55 * Math.pow(1 - p, 0.7);
-    sx = Math.sin(sec * 53) * k * decay;
-    sy = Math.cos(sec * 61) * k * 0.8 * decay;
-  }
-  /* handheld: two slow incommensurate sines so no shot is ever frozen */
-  if (c.handheld !== false) {
-    var hk = (c.handheld === true || c.handheld == null) ? 1 : c.handheld;
-    var p1 = idx * 1.71 + 0.4, p2 = idx * 2.93 + 1.1;
-    sx += hk * (Math.sin(sec * 0.61 + p1) * 1.9 + Math.sin(sec * 1.13 + p2) * 0.8);
-    sy += hk * (Math.cos(sec * 0.53 + p2) * 1.6 + Math.sin(sec * 0.97 + p1) * 0.7);
-    rot += hk * (Math.sin(sec * 0.37 + p1) * 0.22 + Math.sin(sec * 0.81 + p2) * 0.1);
-  }
-  /* punch: a fast zoom kick that settles, for cuts and emphasis */
-  var punch = c.punch || 0;
-  if (punch) zoom *= 1 + punch * Math.exp(-localT * 7.5);
-  /* every cut gets a small accent unless the scene opts out with "cut": false or "hold": true */
-  var cutAcc = (s.cut === false || s.cut === 0 || s.hold) ? 0
-             : (typeof s.cut === 'number' ? s.cut : 1);
-  if (cutAcc) zoom *= 1 + 0.03 * cutAcc * Math.exp(-localT * 11);
-
-  var body = '';
-  var hasLayers = s.layers && LAYER_ORDER.some(function (n) { return !!s.layers[n]; });
-  var dofOn = s.dof !== false && s.dof !== 0;
-  var actorNode = (s.actor && s.actor.node) || 'hero';
-  if (s.actor && s.layers && !s.layers[actorNode]) actorNode = 'hero';
-  function layerArt(name) {
-    var art = s.layers[name] || '';
-    if (s.actor && name === actorNode) art += actorSvg(s.actor, sec, idx);
-    return art;
-  }
-  if (hasLayers) {
-    for (var li = 0; li < LAYER_ORDER.length; li++) {
-      var name = LAYER_ORDER[li];
-      if (!s.layers[name]) continue;
-      var d = (s.depths && s.depths[name] != null) ? s.depths[name] : LAYER_DEPTH[name];
-      var zl = 1 + (zoom - 1) * d;
-      var tx = 360 + (px + sx) * d;
-      var ty = 640 + (py + sy) * d;
-      var dofF = '';
-      if (dofOn && name === 'far') dofF = ' filter="url(#dofFar)"';
-      else if (dofOn && name === 'fg') dofF = ' filter="url(#dofFg)"';
-      body += '<g' + dofF + ' transform="translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') rotate(' + (rot * d).toFixed(2) +
-              ') scale(' + zl.toFixed(4) + ') translate(-360 -640)">' + tok(layerArt(name)) + '</g>';
-      if (name === 'hero') body += dustLayer(s, sec, idx);
-    }
-  } else {
-    body = '<g transform="translate(' + (360 + px + sx).toFixed(2) + ' ' + (640 + py + sy).toFixed(2) + ') rotate(' + rot.toFixed(2) +
-           ') scale(' + zoom.toFixed(4) + ') translate(-360 -640)">' + tok((s.svg || '') + (s.actor ? actorSvg(s.actor, sec, idx) : '')) + '</g>';
-    body += dustLayer(s, sec, idx);
-  }
-
-  /* 2-frame flash on the cut */
-  if (cutAcc && localT < 0.1) {
-    body += '<rect x="0" y="0" width="720" height="1280" fill="#ffffff" opacity="' +
-            (0.11 * cutAcc * (1 - localT / 0.1)).toFixed(3) + '" pointer-events="none"/>';
-  }
-
-  /* per-scene colour grade */
   var gr = GRADES[s.grade || ''];
-  if (gr) body += '<rect x="0" y="0" width="720" height="1280" fill="' + gr.c + '" opacity="' +
-                  (gr.o * 0.62).toFixed(3) + '" pointer-events="none"/>';
+  if (gr) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.globalAlpha = gr.o * 0.62;
+    ctx.fillStyle = gr.c;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
 
-  /* film grain: one pre-baked tile shifted every frame */
+  /* ---- vignette ---- */
+  if (s.vignette !== false) {
+    var vg = ctx.createRadialGradient(W / 2, H * 0.46, W * 0.28, W / 2, H * 0.46, W * 0.92);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.46)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ---- film grain ---- */
   if (s.grain !== false) {
+    if (!grainPat) grainPat = ctx.createPattern(grainTile, 'repeat');
     var gi = Math.round(sec * 24);
     var gx = Math.floor(hash01(gi * 17 + 5) * 128), gy = Math.floor(hash01(gi * 31 + 9) * 128);
-    body += '<rect x="-128" y="-128" width="976" height="1536" fill="url(#grainPat)" opacity="' +
-            (s.grain == null ? 0.3 : s.grain) + '" transform="translate(' + gx + ' ' + gy +
-            ')" pointer-events="none"/>';
+    ctx.save();
+    ctx.globalAlpha = (s.grain == null ? 0.16 : s.grain);
+    ctx.translate(gx, gy);
+    ctx.fillStyle = grainPat;
+    ctx.fillRect(-128, -128, W + 256, H + 256);
+    ctx.restore();
   }
 
-  /* soft vignette */
-  var vignette = s.vignette === false ? '' :
-    '<rect x="0" y="0" width="720" height="1280" fill="url(#vig0)" pointer-events="none"/>';
+  /* ---- cut flash ---- */
+  var cutAcc = (s.cut === false || s.cut === 0 || s.hold) ? 0 : (typeof s.cut === 'number' ? s.cut : 1);
+  if (cutAcc && localT < 0.1) {
+    ctx.save();
+    ctx.globalAlpha = 0.10 * cutAcc * (1 - localT / 0.1);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
 
-  var cap = captionSvg(cueAt(sec), sec, s.accent);
-  document.getElementById('stage').innerHTML = body + vignette + cap;
+  /* ---- actors (SVG, billboarded into the world, painted far to near) ---- */
+  var body = '';
+  var drawOrder = cast.map(function (a, i) { return { a: a, pl: placedList[i], i: i }; })
+    .filter(function (e) { return e.pl; })
+    .sort(function (x, y) { return y.pl.depth - x.pl.depth; });
+  drawOrder.forEach(function (e) {
+    body += '<g transform="translate(' + e.pl.x.toFixed(2) + ' ' + e.pl.y.toFixed(2) + ') scale(' +
+            e.pl.scale.toFixed(4) + ')">' + actorSvg(e.a, sec, idx + e.i * 7) + '</g>';
+  });
 
-  var lab = document.getElementById('label');
+  /* ---- dust motes in screen space ---- */
+  if (s.particles) {
+    var n = s.particles, r = mulberry(idx * 131 + 7), dust = [];
+    for (var i = 0; i < n; i++) {
+      var x = r() * 840 - 60, y = r() * 1400 - 60, rad = 1 + r() * 3.2,
+          sp = 4 + r() * 26, ph = r() * 6.283, op = 0.18 + r() * 0.5, sw = 6 + r() * 16;
+      var yy = (y - sp * sec) % 1400; if (yy < -60) yy += 1400;
+      var xx = x + Math.sin(sec * 0.6 + ph) * sw;
+      dust.push('<ellipse cx="' + rd(xx) + '" cy="' + rd(yy) + '" rx="' + (rad * 1.5).toFixed(1) + '" ry="' +
+                rad.toFixed(1) + '" fill="' + (s.dust || '#dff3ff') + '" opacity="' + op.toFixed(2) + '"/>');
+    }
+    body += '<g pointer-events="none" opacity="' + (s.dustOpacity == null ? 0.5 : s.dustOpacity) + '">' + dust.join('') + '</g>';
+  }
+
+  body += captionSvg(cueAt(sec), sec, s.accent);
+
+  /* ---- theme post-pass: vibrant saturates, muted desaturates ---- */
+  var theme = s.theme || 'vibrant';
+  var sat = theme === 'muted' ? 0.55 : 1.25;
+  worldCtx.filter = 'saturate(' + sat + ')';
+  /* apply same saturation to the SVG overlay via a full-frame mix-blend rect */
+  var mixCol = theme === 'muted' ? '#7f7f7f' : '#123cb4';
+  var mixAlpha = theme === 'muted' ? 0.62 : 0.14;
+  body += '<rect x="0" y="0" width="720" height="1280" fill="' + mixCol +
+          '" opacity="' + mixAlpha + '" style="mix-blend-mode: saturation;" pointer-events="none"/>';
+  stageEl.innerHTML = body;
+  worldCtx.filter = 'none'; // reset for next frame
   var labelTxt = s.label || s.badge || '';
   if (labelTxt) {
-    lab.className = 'on';
-    lab.textContent = labelTxt;
-    lab.style.setProperty('--accent', s.accent || '#38bdf8');
+    labelEl.className = 'on';
+    labelEl.textContent = labelTxt;
+    labelEl.style.setProperty('--accent', s.accent || '#38bdf8');
   } else {
-    lab.className = '';
+    labelEl.className = '';
   }
+};
+
+window.__READY__ = true;
+window.__SCENES__ = SCENES;
+window.__makeCamera = makeCamera;
+window.__project = project;
+window.__horizonY = horizonY;
+window.__placeActor = placeActor;
+window.__worldXForScreen = worldXForScreen;
+window.__solveFraming = solveFraming;
+
+/* ---------- fast in-page frame capture ----------
+   Playwright's page.screenshot() costs ~1s per frame because it round-trips
+   through the compositor. Instead we flatten the world canvas + the SVG
+   overlay into one canvas and hand back a JPEG data URL — ~10x faster. */
+window.__capture = function (sec, quality) {
+  window.seekTo(sec);
+  var out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  var g = out.getContext('2d');
+  g.drawImage(document.getElementById('world'), 0, 0);
+  /* rasterise the SVG overlay (actor + captions) onto the same canvas */
+  var svg = document.getElementById('canvas');
+  var xml = new XMLSerializer().serializeToString(svg);
+  var img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  return new Promise(function (res) {
+    img.onload = function () {
+      g.drawImage(img, 0, 0, W, H);
+      res(out.toDataURL('image/jpeg', quality || 0.94));
+    };
+    img.onerror = function () { res(out.toDataURL('image/jpeg', quality || 0.94)); };
+  });
 };
 </script>
 </body>
