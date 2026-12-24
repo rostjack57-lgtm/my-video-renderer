@@ -1,193 +1,891 @@
 {
+ "duration": 44.0,
+ "pace": -6,
  "scenes": [
   {
    "start": 0.0,
-   "end": 4.5,
-   "bgPlate": "vibrant",
+   "end": 4.08,
+   "cut": 0,
+   "accent": "#38bdf8",
    "grade": "cool",
+   "label": "FOURTH WINTER",
+   "world": {
+    "type": "landscape",
+    "palette": "night",
+    "sunX": 0.5,
+    "sunY": 0.22,
+    "shoreY": 0.79
+   },
    "camera": {
-    "move": "drift",
-    "ease": "springSoft",
-    "shake": 0.0
+    "framing": {
+     "z": 8,
+     "feetY": 985,
+     "height": 295
+    },
+    "from": {
+     "x": -1.5,
+     "y": 2.0,
+     "z": -0.6,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": 1.0,
+     "y": 2.2,
+     "z": 0.55,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "inOut"
    },
-   "cut": false,
-   "dustOpacity": 0.45,
-   "particles": 34,
-   "layers": {
-    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
-    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
-    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
-    "hero": "<text x='360' y='400' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='72' font-weight='bold' fill='white' stroke='black' stroke-width='1'>THE WAR IN UKRAINE</text><text x='360' y='480' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='36' fill='white' stroke='black' stroke-width='1'>A CRITICAL TURNING POINT</text>",
-    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
-   },
-   "actor": {
-    "x": 360,
-    "y": 1010,
-    "scale": 0.95,
-    "ink": "#0f172a",
-    "skin": "#f8fafc",
-    "shirt": "#e11d48",
-    "accent": "#f97316",
-    "weight": 8,
-    "pose": "idle",
-    "rim": "#ffffff",
-    "shadow": 1.0
-   },
-   "label": "INTRO"
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.02,
+     "pose": "idle",
+     "ink": "#0a1020",
+     "skin": "#f1f5f9",
+     "shirt": "#1e40af",
+     "accent": "#38bdf8",
+     "weight": 8,
+     "rim": "#bfe3ff",
+     "glow": "#38bdf8",
+     "sx": 0.4,
+     "look": 0.3
+    },
+    {
+     "z": 7.6,
+     "scale": 0.97,
+     "pose": "point",
+     "ink": "#0a1020",
+     "skin": "#f1f5f9",
+     "shirt": "#0f766e",
+     "accent": "#2dd4bf",
+     "weight": 8,
+     "rim": "#bfe3ff",
+     "glow": "#2dd4bf",
+     "sx": 0.64,
+     "facing": "left",
+     "look": -0.5
+    }
+   ],
+   "particles": 30,
+   "dust": "#bfe3ff",
+   "dustOpacity": 0.46,
+   "theme": "vibrant"
   },
   {
-   "start": 4.5,
-   "end": 9.0,
-   "bgPlate": "vibrant",
+   "start": 4.08,
+   "end": 10.43,
+   "cut": 1,
+   "accent": "#94a3b8",
    "grade": "cool",
+   "label": "POKROVSK",
+   "world": {
+    "type": "studio",
+    "palette": "steel",
+    "wallZ": 27,
+    "lightY": 9,
+    "grid": {
+     "xHalf": 20,
+     "zNear": 0.8,
+     "zFar": 48,
+     "step": 2.4,
+     "opacity": 0.34
+    },
+    "pillars": [
+     {
+      "x": -4.0,
+      "z": 10,
+      "w": 0.8,
+      "h": 12
+     },
+     {
+      "x": 4.0,
+      "z": 10,
+      "w": 0.8,
+      "h": 12
+     },
+     {
+      "x": -7.0,
+      "z": 17,
+      "w": 1.05,
+      "h": 15
+     },
+     {
+      "x": 7.0,
+      "z": 17,
+      "w": 1.05,
+      "h": 15
+     },
+     {
+      "x": -10.5,
+      "z": 24,
+      "w": 1.3,
+      "h": 18
+     },
+     {
+      "x": 10.5,
+      "z": 24,
+      "w": 1.3,
+      "h": 18
+     }
+    ]
+   },
    "camera": {
-    "move": "push",
-    "pan": [
-     0.0,
-     0.0,
-     20.0,
-     -30.0
-    ],
+    "framing": {
+     "z": 7,
+     "feetY": 1000,
+     "height": 360
+    },
+    "from": {
+     "x": 1.1,
+     "y": 2.0,
+     "z": -0.8,
+     "yaw": -0.03,
+     "focal": 1400
+    },
+    "to": {
+     "x": -1.0,
+     "y": 2.2,
+     "z": 1.3,
+     "yaw": 0.03,
+     "focal": 1400
+    },
+    "ease": "inOut",
+    "shake": 0.4
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.04,
+     "pose": "point",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#334155",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.46,
+     "look": 0.55
+    },
+    {
+     "z": 7.9,
+     "scale": 0.94,
+     "pose": "idle",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#475569",
+     "accent": "#cbd5e1",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#cbd5e1",
+     "sx": 0.72,
+     "facing": "left",
+     "look": -0.4
+    }
+   ],
+   "particles": 34,
+   "dust": "#dbe7f5",
+   "dustOpacity": 0.44,
+   "theme": "muted"
+  },
+  {
+   "start": 10.43,
+   "end": 16.78,
+   "cut": 1,
+   "accent": "#f43f5e",
+   "grade": "night",
+   "label": "ATTRITION",
+   "world": {
+    "type": "studio",
+    "palette": "crimson",
+    "wallZ": 26,
+    "lightY": 8.5,
+    "grid": {
+     "xHalf": 18,
+     "zNear": 0.8,
+     "zFar": 46,
+     "step": 2.2,
+     "opacity": 0.5
+    },
+    "pillars": [
+     {
+      "x": -3.6,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": 3.6,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": -6.2,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     },
+     {
+      "x": 6.2,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     },
+     {
+      "x": -9.5,
+      "z": 21,
+      "w": 1.2,
+      "h": 17
+     },
+     {
+      "x": 9.5,
+      "z": 21,
+      "w": 1.2,
+      "h": 17
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7,
+     "feetY": 1000,
+     "height": 350
+    },
+    "from": {
+     "x": -1.2,
+     "y": 2.1,
+     "z": -0.7,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": 1.1,
+     "y": 2.3,
+     "z": 1.2,
+     "yaw": -0.02,
+     "focal": 1400
+    },
     "ease": "inOut",
     "shake": 0.5
    },
-   "cut": 1,
-   "dustOpacity": 0.45,
-   "particles": 34,
-   "layers": {
-    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
-    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
-    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
-    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RUSSIAN ADVANCE</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>UKRAINIAN MANPOWER SHORTAGE</text></g>",
-    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
-   },
-   "actor": {
-    "x": 360,
-    "y": 1010,
-    "scale": 0.95,
-    "ink": "#0f172a",
-    "skin": "#f8fafc",
-    "shirt": "#e11d48",
-    "accent": "#f97316",
-    "weight": 8,
-    "pose": "point",
-    "rim": "#ffffff",
-    "shadow": 1.0
-   },
-   "label": "ADVANCE"
-  },
-  {
-   "start": 9.0,
-   "end": 13.5,
-   "bgPlate": "muted",
-   "grade": "warm",
-   "camera": {
-    "move": "pull",
-    "ease": "spring",
-    "shake": 0.3
-   },
-   "cut": 1,
-   "dustOpacity": 0.35,
-   "particles": 26,
-   "layers": {
-    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
-    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
-    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
-    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>RESISTANCE HOLDS</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>KEY POSITIONS REMAIN</text></g>",
-    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
-   },
-   "actor": {
-    "x": 360,
-    "y": 1010,
-    "scale": 0.9,
-    "ink": "#000000",
-    "skin": "#e2e8f0",
-    "shirt": "#334155",
-    "accent": "#94a3b8",
-    "weight": 8,
-    "pose": "wave",
-    "rim": "#ffffff",
-    "shadow": 1.0
-   },
-   "label": "RESIST"
-  },
-  {
-   "start": 13.5,
-   "end": 18.0,
-   "bgPlate": "muted",
-   "grade": "warm",
-   "camera": {
-    "move": "tiltUp",
-    "pan": [
-     -20.0,
-     -40.0,
-     0.0,
-     0.0
-    ],
-    "ease": "out",
-    "shake": 0.0
-   },
-   "cut": 0,
-   "dustOpacity": 0.35,
-   "particles": 26,
-   "layers": {
-    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
-    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
-    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
-    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(51,65,85,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>WESTERN AID DELAYED</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>OUTCOME IN BALANCE</text></g>",
-    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
-   },
-   "actor": {
-    "x": 360,
-    "y": 1010,
-    "scale": 0.9,
-    "ink": "#000000",
-    "skin": "#e2e8f0",
-    "shirt": "#334155",
-    "accent": "#94a3b8",
-    "weight": 8,
-    "pose": "hold",
-    "rim": "#ffffff",
-    "shadow": 1.0
-   },
-   "label": "HOLD"
-  },
-  {
-   "start": 18.0,
-   "end": 22.0,
-   "bgPlate": "vibrant",
-   "grade": "teal",
-   "camera": {
-    "move": "panR",
-    "ease": "inOut",
-    "shake": 0.8,
-    "punch": 0.15
-   },
-   "cut": 2,
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.02,
+     "pose": "shrug",
+     "ink": "#0b0a12",
+     "skin": "#e8eaf0",
+     "shirt": "#7f1d1d",
+     "accent": "#f43f5e",
+     "weight": 8,
+     "rim": "#ff9aab",
+     "glow": "#f43f5e",
+     "sx": 0.39
+    },
+    {
+     "z": 7.6,
+     "scale": 0.97,
+     "pose": "hold",
+     "ink": "#0b0a12",
+     "skin": "#e8eaf0",
+     "shirt": "#9f1239",
+     "accent": "#fb7185",
+     "weight": 8,
+     "rim": "#ff9aab",
+     "glow": "#fb7185",
+     "sx": 0.65,
+     "facing": "left"
+    }
+   ],
+   "particles": 40,
+   "dust": "#ffb3c0",
    "dustOpacity": 0.5,
+   "theme": "vibrant"
+  },
+  {
+   "start": 16.78,
+   "end": 19.05,
+   "cut": 1,
+   "accent": "#94a3b8",
+   "grade": "cool",
+   "label": "MANPOWER",
+   "world": {
+    "type": "studio",
+    "palette": "steel",
+    "wallZ": 28,
+    "lightY": 9.5,
+    "grid": {
+     "xHalf": 18,
+     "zNear": 0.8,
+     "zFar": 46,
+     "step": 2.4,
+     "opacity": 0.3
+    },
+    "pillars": [
+     {
+      "x": -4.2,
+      "z": 10,
+      "w": 0.9,
+      "h": 13
+     },
+     {
+      "x": 4.2,
+      "z": 10,
+      "w": 0.9,
+      "h": 13
+     },
+     {
+      "x": -7.4,
+      "z": 17,
+      "w": 1.15,
+      "h": 16
+     },
+     {
+      "x": 7.4,
+      "z": 17,
+      "w": 1.15,
+      "h": 16
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7.4,
+     "feetY": 1010,
+     "height": 330
+    },
+    "from": {
+     "x": 0.9,
+     "y": 2.0,
+     "z": 0.8,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": -0.8,
+     "y": 2.2,
+     "z": -0.6,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.02,
+     "pose": "crouch",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#3f4a5e",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.5
+    }
+   ],
+   "particles": 26,
+   "dust": "#dbe7f5",
+   "dustOpacity": 0.4,
+   "theme": "muted"
+  },
+  {
+   "start": 19.05,
+   "end": 23.13,
+   "cut": 1,
+   "accent": "#f59e0b",
+   "grade": "amber",
+   "label": "DELAYED AID",
+   "world": {
+    "type": "void",
+    "palette": "night",
+    "rings": [
+     {
+      "r": 1.7,
+      "tilt": 0.5
+     },
+     {
+      "r": 2.5,
+      "tilt": -0.36
+     },
+     {
+      "r": 3.3,
+      "tilt": 0.2
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7,
+     "feetY": 1000,
+     "height": 340
+    },
+    "from": {
+     "x": -1.1,
+     "y": 2.0,
+     "z": -0.8,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": 1.0,
+     "y": 2.3,
+     "z": 1.3,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "inOut"
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.03,
+     "pose": "hold",
+     "ink": "#060a16",
+     "skin": "#eef4ff",
+     "shirt": "#1e3a8a",
+     "accent": "#f59e0b",
+     "weight": 8,
+     "rim": "#ffe0a8",
+     "glow": "#f59e0b",
+     "sx": 0.5,
+     "look": 0.3
+    }
+   ],
+   "particles": 44,
+   "dust": "#ffe0a8",
+   "dustOpacity": 0.52,
+   "theme": "vibrant"
+  },
+  {
+   "start": 23.13,
+   "end": 26.31,
+   "cut": 1,
+   "accent": "#f97316",
+   "grade": "warm",
+   "label": "DRONES",
+   "world": {
+    "type": "studio",
+    "palette": "steel",
+    "wallZ": 25,
+    "lightY": 9,
+    "grid": {
+     "xHalf": 18,
+     "zNear": 0.8,
+     "zFar": 46,
+     "step": 2.2,
+     "opacity": 0.48
+    },
+    "pillars": [
+     {
+      "x": -3.8,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": 3.8,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": -6.5,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     },
+     {
+      "x": 6.5,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7,
+     "feetY": 1010,
+     "height": 345
+    },
+    "from": {
+     "x": 1.2,
+     "y": 2.1,
+     "z": -0.7,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": -1.0,
+     "y": 2.4,
+     "z": 1.2,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "ease": "inOut",
+    "shake": 0.6
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.04,
+     "pose": "point",
+     "ink": "#0b0a12",
+     "skin": "#f1f5f9",
+     "shirt": "#7c2d12",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.5,
+     "look": 0.7
+    }
+   ],
    "particles": 38,
-   "layers": {
-    "base": "<rect x='0' y='0' width='720' height='1280' fill='none'/>",
-    "far": "<circle cx='360' cy='640' r='300' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,10'/><circle cx='360' cy='640' r='250' fill='none' stroke='white' stroke-width='1' stroke-dasharray='5,5'/><path d='M100 100 Q200 200 300 100 T500 100' fill='none' stroke='white' stroke-width='2'/><path d='M200 300 Q300 400 400 300' fill='none' stroke='white' stroke-width='1.5'/>",
-    "mid": "<circle cx='360' cy='640' r='200' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8,8'/><circle cx='360' cy='640' r='150' fill='none' stroke='white' stroke-width='1' stroke-dasharray='4,4'/><path d='M150 150 Q250 250 350 150 T450 150' fill='none' stroke='white' stroke-width='2'/><path d='M250 350 Q350 450 450 350' fill='none' stroke='white' stroke-width='1.5'/>",
-    "hero": "<g transform='translate(360,640)'><rect x='-300' y='-150' width='600' height='300' rx='20' fill='rgba(225,29,72,0.9)' stroke='white' stroke-width='2'/><text x='0' y='-50' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='48' fill='white'>THE OUTCOME DEPENDS</text><text x='0' y='20' text-anchor='middle' font-family='Instrument Sans, sans-serif' font-size='28' fill='white'>ON WESTERN SUPPORT</text></g>",
-    "fg": "<g id='ground-line'><path d='M0 1100 L720 1100' stroke='white' stroke-width='2'/><circle cx='360' cy='1100' r='15' fill='white'/></g>"
+   "dust": "#cfe0f5",
+   "dustOpacity": 0.5,
+   "theme": "muted"
+  },
+  {
+   "start": 26.31,
+   "end": 29.48,
+   "cut": 1,
+   "accent": "#94a3b8",
+   "grade": "cool",
+   "label": "DEEP STRIKE",
+   "world": {
+    "type": "void",
+    "palette": "teal",
+    "rings": [
+     {
+      "r": 1.5,
+      "tilt": 0.42
+     },
+     {
+      "r": 2.3,
+      "tilt": -0.3
+     },
+     {
+      "r": 3.1,
+      "tilt": 0.18
+     }
+    ]
    },
-   "actor": {
-    "x": 360,
-    "y": 1010,
-    "scale": 0.9,
-    "ink": "#0f172a",
-    "skin": "#f8fafc",
-    "shirt": "#e11d48",
-    "accent": "#f97316",
-    "weight": 8,
-    "pose": "shrug",
-    "rim": "#ffffff",
-    "shadow": 1.0
+   "camera": {
+    "framing": {
+     "z": 7.2,
+     "feetY": 1000,
+     "height": 335
+    },
+    "from": {
+     "x": 1.0,
+     "y": 2.0,
+     "z": 1.0,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": -1.0,
+     "y": 2.3,
+     "z": -0.7,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "out"
    },
-   "label": "OUTRO"
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.02,
+     "pose": "idle",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#0d9488",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.47,
+     "look": -0.2
+    },
+    {
+     "z": 7.7,
+     "scale": 0.95,
+     "pose": "shrug",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#0f766e",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.66,
+     "facing": "left"
+    }
+   ],
+   "particles": 40,
+   "dust": "#cfe0f5",
+   "dustOpacity": 0.46,
+   "theme": "vibrant"
+  },
+  {
+   "start": 29.48,
+   "end": 35.38,
+   "cut": 1,
+   "accent": "#38bdf8",
+   "grade": "cool",
+   "label": "HOLDING",
+   "world": {
+    "type": "studio",
+    "palette": "steel",
+    "wallZ": 26,
+    "lightY": 9.5,
+    "grid": {
+     "xHalf": 18,
+     "zNear": 0.8,
+     "zFar": 46,
+     "step": 2.2,
+     "opacity": 0.5
+    },
+    "pillars": [
+     {
+      "x": -3.8,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": 3.8,
+      "z": 9,
+      "w": 0.7,
+      "h": 11
+     },
+     {
+      "x": -6.5,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     },
+     {
+      "x": 6.5,
+      "z": 15,
+      "w": 0.95,
+      "h": 14
+     },
+     {
+      "x": -10,
+      "z": 21,
+      "w": 1.2,
+      "h": 17
+     },
+     {
+      "x": 10,
+      "z": 21,
+      "w": 1.2,
+      "h": 17
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7,
+     "feetY": 1000,
+     "height": 355
+    },
+    "from": {
+     "x": -1.2,
+     "y": 2.1,
+     "z": -0.7,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": 1.1,
+     "y": 2.3,
+     "z": 1.2,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "inOut"
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.03,
+     "pose": "point",
+     "ink": "#0a1020",
+     "skin": "#e2e8f0",
+     "shirt": "#1d4ed8",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.375,
+     "look": 0.5
+    },
+    {
+     "z": 7.6,
+     "scale": 0.98,
+     "pose": "idle",
+     "ink": "#0a1020",
+     "skin": "#e2e8f0",
+     "shirt": "#0f766e",
+     "accent": "#cbd5e1",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#cbd5e1",
+     "sx": 0.655,
+     "facing": "left"
+    }
+   ],
+   "particles": 32,
+   "dust": "#dbe7f5",
+   "dustOpacity": 0.45,
+   "theme": "muted"
+  },
+  {
+   "start": 35.38,
+   "end": 38.56,
+   "cut": 1,
+   "accent": "#38bdf8",
+   "grade": "cool",
+   "label": "THE OUTCOME",
+   "world": {
+    "type": "landscape",
+    "palette": "dusk",
+    "sunX": 0.53,
+    "sunY": 0.26,
+    "shoreY": 0.78
+   },
+   "camera": {
+    "framing": {
+     "z": 8,
+     "feetY": 1010,
+     "height": 305
+    },
+    "from": {
+     "x": -1.2,
+     "y": 2.1,
+     "z": 1.2,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": 1.0,
+     "y": 2.5,
+     "z": -0.8,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.04,
+     "pose": "point",
+     "ink": "#060a16",
+     "skin": "#eef4ff",
+     "shirt": "#1e40af",
+     "accent": "#38bdf8",
+     "weight": 8,
+     "rim": "#bfe3ff",
+     "glow": "#38bdf8",
+     "sx": 0.5,
+     "look": 0.35
+    }
+   ],
+   "particles": 36,
+   "dust": "#bfe3ff",
+   "dustOpacity": 0.48,
+   "theme": "vibrant"
+  },
+  {
+   "start": 38.56,
+   "end": 44.0,
+   "cut": 1,
+   "accent": "#2dd4bf",
+   "grade": "cool",
+   "label": "THE BALANCE",
+   "world": {
+    "type": "void",
+    "palette": "steel",
+    "rings": [
+     {
+      "r": 1.7,
+      "tilt": 0.5
+     },
+     {
+      "r": 2.5,
+      "tilt": -0.36
+     },
+     {
+      "r": 3.3,
+      "tilt": 0.2
+     }
+    ]
+   },
+   "camera": {
+    "framing": {
+     "z": 7,
+     "feetY": 1000,
+     "height": 335
+    },
+    "from": {
+     "x": 1.15,
+     "y": 2.0,
+     "z": -0.8,
+     "yaw": 0.02,
+     "focal": 1400
+    },
+    "to": {
+     "x": -1.05,
+     "y": 2.3,
+     "z": 1.3,
+     "yaw": -0.02,
+     "focal": 1400
+    },
+    "ease": "inOut"
+   },
+   "actors": [
+    {
+     "z": 7.0,
+     "scale": 1.02,
+     "pose": "wave",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#0d9488",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.385
+    },
+    {
+     "z": 7.5,
+     "scale": 0.99,
+     "pose": "shrug",
+     "ink": "#0b0f18",
+     "skin": "#e2e8f0",
+     "shirt": "#0f766e",
+     "accent": "#94a3b8",
+     "weight": 8,
+     "rim": "#cfe0f5",
+     "glow": "#94a3b8",
+     "sx": 0.645,
+     "facing": "left"
+    }
+   ],
+   "particles": 42,
+   "dust": "#cfe0f5",
+   "dustOpacity": 0.5,
+   "theme": "muted"
   }
- ],
- "duration": 22.0
+ ]
 }
