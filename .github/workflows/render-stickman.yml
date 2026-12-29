@@ -9,6 +9,8 @@ on:
       - 'story.js'
       - 'sets/**'
       - 'index.html'
+      - 'compositions/**'
+      - 'tools/shard.sh'
 
 concurrency:
   group: render-stickman
@@ -18,9 +20,13 @@ permissions:
   contents: write
 
 jobs:
-  render:
+  shard:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
 
@@ -29,10 +35,9 @@ jobs:
           node-version: 22
 
       - name: Install ffmpeg and fonts
-        run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-liberation fontconfig
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-liberation fontconfig
 
-      - name: Render with HyperFrames
+      - name: Render shard ${{ matrix.shard }} of 8
         env:
           HYPERFRAMES_NO_TELEMETRY: '1'
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
@@ -41,17 +46,54 @@ jobs:
         run: |
           mkdir -p out
           echo "cpus: $(nproc)  mem: $(free -m | awk 'NR==2{print $2}') MB"
-          npx --yes hyperframes@0.8.189 render --quality looks --fps 30 \
-            --output out/amazon-raw.mp4 \
-            --workers 4 --player-ready-timeout=300000 \
-            > render.log 2>&1 &
+          sh tools/shard.sh ${{ matrix.shard }} 8 "$PWD/out/shard-${{ matrix.shard }}.mp4" > render-${{ matrix.shard }}.log 2>&1 &
           RP=$!
-          while kill -0 $RP 2>/dev/null; do sleep 20; tail -c 600 render.log; echo; done
+          while kill -0 $RP 2>/dev/null; do sleep 30; tail -c 400 render-${{ matrix.shard }}.log; echo; done
           wait $RP; RC=$?
-          echo "render exit $RC"; tail -30 render.log; exit $RC
+          echo "render exit $RC"; tail -40 render-${{ matrix.shard }}.log; exit $RC
 
-      - name: Finish sound (loudness)
-        run: SOUND_ONLY=1 sh render.sh amazon.mp4
+      - name: Upload shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            out/shard-${{ matrix.shard }}.mp4
+            render-${{ matrix.shard }}.log
+          if-no-files-found: warn
+
+  finish:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Download the shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: artifacts
+          merge-multiple: true
+
+      - name: Join the shards and finish the sound
+        run: |
+          set -e
+          mkdir -p out
+          ls -la artifacts
+          : > list.txt
+          for i in 0 1 2 3 4 5 6 7; do
+            f="artifacts/shard-$i.mp4"
+            [ -s "$f" ] || { echo "missing $f"; exit 1; }
+            echo "file '$PWD/$f'" >> list.txt
+          done
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i list.txt -an -c copy out/joined.mp4
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of default=nw=1 out/joined.mp4
+          ffmpeg -y -hide_banner -loglevel error -i out/joined.mp4 -i voice/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 63.17 out/amazon-raw.mp4
+          SOUND_ONLY=1 sh render.sh amazon.mp4
 
       - name: QA the film
         run: |
@@ -66,7 +108,6 @@ jobs:
           path: |
             out/amazon.mp4
             out/qa.json
-            render.log
           if-no-files-found: warn
 
       - name: Publish to release
