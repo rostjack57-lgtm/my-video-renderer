@@ -1,0 +1,1358 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "Amazon",
+    "start": 0.16,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "River",
+    "start": 0.8,
+    "end": 1.12
+  },
+  {
+    "id": "w3",
+    "text": "carries",
+    "start": 1.12,
+    "end": 1.52
+  },
+  {
+    "id": "w4",
+    "text": "more",
+    "start": 1.52,
+    "end": 1.68
+  },
+  {
+    "id": "w5",
+    "text": "water",
+    "start": 1.68,
+    "end": 2
+  },
+  {
+    "id": "w6",
+    "text": "than",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "the",
+    "start": 2.24,
+    "end": 2.32
+  },
+  {
+    "id": "w8",
+    "text": "next",
+    "start": 2.32,
+    "end": 2.64
+  },
+  {
+    "id": "w9",
+    "text": "seven",
+    "start": 2.64,
+    "end": 2.96
+  },
+  {
+    "id": "w10",
+    "text": "biggest",
+    "start": 2.96,
+    "end": 3.44
+  },
+  {
+    "id": "w11",
+    "text": "rivers",
+    "start": 3.44,
+    "end": 3.76
+  },
+  {
+    "id": "w12",
+    "text": "on",
+    "start": 3.76,
+    "end": 3.92
+  },
+  {
+    "id": "w13",
+    "text": "Earth",
+    "start": 3.92,
+    "end": 4.4
+  },
+  {
+    "id": "w14",
+    "text": "combined.",
+    "start": 4.4,
+    "end": 5.36
+  },
+  {
+    "id": "w15",
+    "text": "You",
+    "start": 5.36,
+    "end": 5.6
+  },
+  {
+    "id": "w16",
+    "text": "see,",
+    "start": 5.6,
+    "end": 6.16
+  },
+  {
+    "id": "w17",
+    "text": "one",
+    "start": 6.16,
+    "end": 6.48
+  },
+  {
+    "id": "w18",
+    "text": "in",
+    "start": 6.48,
+    "end": 6.64
+  },
+  {
+    "id": "w19",
+    "text": "every",
+    "start": 6.64,
+    "end": 6.96
+  },
+  {
+    "id": "w20",
+    "text": "five",
+    "start": 6.96,
+    "end": 7.28
+  },
+  {
+    "id": "w21",
+    "text": "mouthfuls",
+    "start": 7.28,
+    "end": 8
+  },
+  {
+    "id": "w22",
+    "text": "of",
+    "start": 8,
+    "end": 8.08
+  },
+  {
+    "id": "w23",
+    "text": "river",
+    "start": 8.08,
+    "end": 8.4
+  },
+  {
+    "id": "w24",
+    "text": "water",
+    "start": 8.4,
+    "end": 8.72
+  },
+  {
+    "id": "w25",
+    "text": "that",
+    "start": 8.72,
+    "end": 8.88
+  },
+  {
+    "id": "w26",
+    "text": "reaches",
+    "start": 8.88,
+    "end": 9.28
+  },
+  {
+    "id": "w27",
+    "text": "the",
+    "start": 9.28,
+    "end": 9.44
+  },
+  {
+    "id": "w28",
+    "text": "ocean",
+    "start": 9.44,
+    "end": 9.92
+  },
+  {
+    "id": "w29",
+    "text": "comes",
+    "start": 9.92,
+    "end": 10.16
+  },
+  {
+    "id": "w30",
+    "text": "from",
+    "start": 10.16,
+    "end": 10.32
+  },
+  {
+    "id": "w31",
+    "text": "this",
+    "start": 10.32,
+    "end": 10.56
+  },
+  {
+    "id": "w32",
+    "text": "one",
+    "start": 10.56,
+    "end": 10.8
+  },
+  {
+    "id": "w33",
+    "text": "river.",
+    "start": 10.8,
+    "end": 11.52
+  },
+  {
+    "id": "w34",
+    "text": "No",
+    "start": 11.52,
+    "end": 11.76
+  },
+  {
+    "id": "w35",
+    "text": "bridge",
+    "start": 11.76,
+    "end": 12.24
+  },
+  {
+    "id": "w36",
+    "text": "crosses",
+    "start": 12.24,
+    "end": 12.8
+  },
+  {
+    "id": "w37",
+    "text": "it.",
+    "start": 12.8,
+    "end": 13.28
+  },
+  {
+    "id": "w38",
+    "text": "Not",
+    "start": 13.28,
+    "end": 13.6
+  },
+  {
+    "id": "w39",
+    "text": "one,",
+    "start": 13.6,
+    "end": 14.08
+  },
+  {
+    "id": "w40",
+    "text": "in",
+    "start": 14.08,
+    "end": 14.32
+  },
+  {
+    "id": "w41",
+    "text": "four",
+    "start": 14.32,
+    "end": 14.64
+  },
+  {
+    "id": "w42",
+    "text": "thousand",
+    "start": 14.64,
+    "end": 14.96
+  },
+  {
+    "id": "w43",
+    "text": "three",
+    "start": 15.12,
+    "end": 15.36
+  },
+  {
+    "id": "w44",
+    "text": "hundred",
+    "start": 15.36,
+    "end": 15.76
+  },
+  {
+    "id": "w45",
+    "text": "miles.",
+    "start": 15.76,
+    "end": 16.64
+  },
+  {
+    "id": "w46",
+    "text": "Thirty",
+    "start": 16.64,
+    "end": 17.12
+  },
+  {
+    "id": "w47",
+    "text": "million",
+    "start": 17.12,
+    "end": 17.52
+  },
+  {
+    "id": "w48",
+    "text": "people",
+    "start": 17.52,
+    "end": 17.84
+  },
+  {
+    "id": "w49",
+    "text": "live",
+    "start": 17.84,
+    "end": 18.24
+  },
+  {
+    "id": "w50",
+    "text": "along",
+    "start": 18.24,
+    "end": 18.56
+  },
+  {
+    "id": "w51",
+    "text": "it,",
+    "start": 18.56,
+    "end": 18.88
+  },
+  {
+    "id": "w52",
+    "text": "and",
+    "start": 18.88,
+    "end": 19.12
+  },
+  {
+    "id": "w53",
+    "text": "the",
+    "start": 19.12,
+    "end": 19.2
+  },
+  {
+    "id": "w54",
+    "text": "road",
+    "start": 19.2,
+    "end": 19.6
+  },
+  {
+    "id": "w55",
+    "text": "is",
+    "start": 19.6,
+    "end": 19.84
+  },
+  {
+    "id": "w56",
+    "text": "the",
+    "start": 19.84,
+    "end": 20.08
+  },
+  {
+    "id": "w57",
+    "text": "river.",
+    "start": 20.08,
+    "end": 20.72
+  },
+  {
+    "id": "w58",
+    "text": "About",
+    "start": 20.72,
+    "end": 21.12
+  },
+  {
+    "id": "w59",
+    "text": "sixteen",
+    "start": 21.12,
+    "end": 21.68
+  },
+  {
+    "id": "w60",
+    "text": "thousand",
+    "start": 21.68,
+    "end": 22.16
+  },
+  {
+    "id": "w61",
+    "text": "species",
+    "start": 22.16,
+    "end": 22.64
+  },
+  {
+    "id": "w62",
+    "text": "of",
+    "start": 22.64,
+    "end": 22.8
+  },
+  {
+    "id": "w63",
+    "text": "tree",
+    "start": 22.8,
+    "end": 23.2
+  },
+  {
+    "id": "w64",
+    "text": "grow",
+    "start": 23.2,
+    "end": 23.52
+  },
+  {
+    "id": "w65",
+    "text": "here,",
+    "start": 23.52,
+    "end": 23.92
+  },
+  {
+    "id": "w66",
+    "text": "and",
+    "start": 23.92,
+    "end": 24.16
+  },
+  {
+    "id": "w67",
+    "text": "roughly",
+    "start": 24.16,
+    "end": 24.56
+  },
+  {
+    "id": "w68",
+    "text": "one",
+    "start": 24.56,
+    "end": 24.8
+  },
+  {
+    "id": "w69",
+    "text": "in",
+    "start": 24.8,
+    "end": 24.96
+  },
+  {
+    "id": "w70",
+    "text": "ten",
+    "start": 24.96,
+    "end": 25.12
+  },
+  {
+    "id": "w71",
+    "text": "known",
+    "start": 25.28,
+    "end": 25.68
+  },
+  {
+    "id": "w72",
+    "text": "species",
+    "start": 25.68,
+    "end": 26.16
+  },
+  {
+    "id": "w73",
+    "text": "on",
+    "start": 26.16,
+    "end": 26.32
+  },
+  {
+    "id": "w74",
+    "text": "earth",
+    "start": 26.32,
+    "end": 26.72
+  },
+  {
+    "id": "w75",
+    "text": "lives",
+    "start": 26.72,
+    "end": 27.2
+  },
+  {
+    "id": "w76",
+    "text": "in",
+    "start": 27.2,
+    "end": 27.28
+  },
+  {
+    "id": "w77",
+    "text": "this",
+    "start": 27.28,
+    "end": 27.52
+  },
+  {
+    "id": "w78",
+    "text": "forest.",
+    "start": 27.52,
+    "end": 28.24
+  },
+  {
+    "id": "w79",
+    "text": "But",
+    "start": 28.24,
+    "end": 28.4
+  },
+  {
+    "id": "w80",
+    "text": "the",
+    "start": 28.4,
+    "end": 28.56
+  },
+  {
+    "id": "w81",
+    "text": "river",
+    "start": 28.56,
+    "end": 28.88
+  },
+  {
+    "id": "w82",
+    "text": "is",
+    "start": 28.88,
+    "end": 29.04
+  },
+  {
+    "id": "w83",
+    "text": "the",
+    "start": 29.04,
+    "end": 29.2
+  },
+  {
+    "id": "w84",
+    "text": "smaller",
+    "start": 29.2,
+    "end": 29.68
+  },
+  {
+    "id": "w85",
+    "text": "half",
+    "start": 29.68,
+    "end": 30
+  },
+  {
+    "id": "w86",
+    "text": "of",
+    "start": 30,
+    "end": 30.08
+  },
+  {
+    "id": "w87",
+    "text": "the",
+    "start": 30.08,
+    "end": 30.32
+  },
+  {
+    "id": "w88",
+    "text": "story.",
+    "start": 30.32,
+    "end": 30.96
+  },
+  {
+    "id": "w89",
+    "text": "Look",
+    "start": 30.96,
+    "end": 31.36
+  },
+  {
+    "id": "w90",
+    "text": "up.",
+    "start": 31.36,
+    "end": 31.84
+  },
+  {
+    "id": "w91",
+    "text": "Above",
+    "start": 31.84,
+    "end": 32.24
+  },
+  {
+    "id": "w92",
+    "text": "this",
+    "start": 32.24,
+    "end": 32.48
+  },
+  {
+    "id": "w93",
+    "text": "forest",
+    "start": 32.48,
+    "end": 32.88
+  },
+  {
+    "id": "w94",
+    "text": "floats",
+    "start": 32.88,
+    "end": 33.36
+  },
+  {
+    "id": "w95",
+    "text": "another",
+    "start": 33.36,
+    "end": 33.68
+  },
+  {
+    "id": "w96",
+    "text": "river,",
+    "start": 33.68,
+    "end": 34.16
+  },
+  {
+    "id": "w97",
+    "text": "and",
+    "start": 34.16,
+    "end": 34.32
+  },
+  {
+    "id": "w98",
+    "text": "the",
+    "start": 34.32,
+    "end": 34.48
+  },
+  {
+    "id": "w99",
+    "text": "Amazon",
+    "start": 34.48,
+    "end": 35.12
+  },
+  {
+    "id": "w100",
+    "text": "is",
+    "start": 35.12,
+    "end": 35.28
+  },
+  {
+    "id": "w101",
+    "text": "the",
+    "start": 35.28,
+    "end": 35.44
+  },
+  {
+    "id": "w102",
+    "text": "smaller",
+    "start": 35.44,
+    "end": 35.92
+  },
+  {
+    "id": "w103",
+    "text": "of",
+    "start": 35.92,
+    "end": 36.08
+  },
+  {
+    "id": "w104",
+    "text": "the",
+    "start": 36.08,
+    "end": 36.24
+  },
+  {
+    "id": "w105",
+    "text": "two.",
+    "start": 36.24,
+    "end": 36.88
+  },
+  {
+    "id": "w106",
+    "text": "You",
+    "start": 36.88,
+    "end": 37.12
+  },
+  {
+    "id": "w107",
+    "text": "see,",
+    "start": 37.12,
+    "end": 37.6
+  },
+  {
+    "id": "w108",
+    "text": "every",
+    "start": 37.6,
+    "end": 37.92
+  },
+  {
+    "id": "w109",
+    "text": "tree",
+    "start": 37.92,
+    "end": 38.24
+  },
+  {
+    "id": "w110",
+    "text": "here",
+    "start": 38.24,
+    "end": 38.56
+  },
+  {
+    "id": "w111",
+    "text": "breathes",
+    "start": 38.56,
+    "end": 39.12
+  },
+  {
+    "id": "w112",
+    "text": "water.",
+    "start": 39.12,
+    "end": 39.76
+  },
+  {
+    "id": "w113",
+    "text": "One",
+    "start": 39.76,
+    "end": 40.08
+  },
+  {
+    "id": "w114",
+    "text": "big",
+    "start": 40.08,
+    "end": 40.4
+  },
+  {
+    "id": "w115",
+    "text": "tree",
+    "start": 40.4,
+    "end": 40.72
+  },
+  {
+    "id": "w116",
+    "text": "lifts",
+    "start": 40.72,
+    "end": 41.12
+  },
+  {
+    "id": "w117",
+    "text": "a",
+    "start": 41.12,
+    "end": 41.28
+  },
+  {
+    "id": "w118",
+    "text": "thousand",
+    "start": 41.28,
+    "end": 41.52
+  },
+  {
+    "id": "w119",
+    "text": "liters",
+    "start": 41.68,
+    "end": 42.16
+  },
+  {
+    "id": "w120",
+    "text": "into",
+    "start": 42.16,
+    "end": 42.32
+  },
+  {
+    "id": "w121",
+    "text": "the",
+    "start": 42.32,
+    "end": 42.4
+  },
+  {
+    "id": "w122",
+    "text": "air",
+    "start": 42.4,
+    "end": 42.72
+  },
+  {
+    "id": "w123",
+    "text": "in",
+    "start": 42.72,
+    "end": 42.88
+  },
+  {
+    "id": "w124",
+    "text": "a",
+    "start": 42.88,
+    "end": 42.96
+  },
+  {
+    "id": "w125",
+    "text": "single",
+    "start": 42.96,
+    "end": 43.44
+  },
+  {
+    "id": "w126",
+    "text": "day.",
+    "start": 43.44,
+    "end": 44
+  },
+  {
+    "id": "w127",
+    "text": "Hundreds",
+    "start": 44,
+    "end": 44.56
+  },
+  {
+    "id": "w128",
+    "text": "of",
+    "start": 44.56,
+    "end": 44.72
+  },
+  {
+    "id": "w129",
+    "text": "billions",
+    "start": 44.72,
+    "end": 45.12
+  },
+  {
+    "id": "w130",
+    "text": "of",
+    "start": 45.12,
+    "end": 45.28
+  },
+  {
+    "id": "w131",
+    "text": "trees",
+    "start": 45.28,
+    "end": 45.68
+  },
+  {
+    "id": "w132",
+    "text": "doing",
+    "start": 45.76,
+    "end": 46.08
+  },
+  {
+    "id": "w133",
+    "text": "that",
+    "start": 46.08,
+    "end": 46.32
+  },
+  {
+    "id": "w134",
+    "text": "together",
+    "start": 46.32,
+    "end": 46.8
+  },
+  {
+    "id": "w135",
+    "text": "push",
+    "start": 46.8,
+    "end": 47.2
+  },
+  {
+    "id": "w136",
+    "text": "about",
+    "start": 47.2,
+    "end": 47.44
+  },
+  {
+    "id": "w137",
+    "text": "twenty",
+    "start": 47.44,
+    "end": 47.92
+  },
+  {
+    "id": "w138",
+    "text": "billion",
+    "start": 47.92,
+    "end": 48.32
+  },
+  {
+    "id": "w139",
+    "text": "tons",
+    "start": 48.32,
+    "end": 48.72
+  },
+  {
+    "id": "w140",
+    "text": "of",
+    "start": 48.72,
+    "end": 48.88
+  },
+  {
+    "id": "w141",
+    "text": "water",
+    "start": 48.88,
+    "end": 49.2
+  },
+  {
+    "id": "w142",
+    "text": "into",
+    "start": 49.2,
+    "end": 49.44
+  },
+  {
+    "id": "w143",
+    "text": "the",
+    "start": 49.44,
+    "end": 49.68
+  },
+  {
+    "id": "w144",
+    "text": "sky",
+    "start": 49.68,
+    "end": 50.08
+  },
+  {
+    "id": "w145",
+    "text": "every",
+    "start": 50.24,
+    "end": 50.64
+  },
+  {
+    "id": "w146",
+    "text": "single",
+    "start": 50.64,
+    "end": 51.2
+  },
+  {
+    "id": "w147",
+    "text": "day.",
+    "start": 51.2,
+    "end": 51.84
+  },
+  {
+    "id": "w148",
+    "text": "The",
+    "start": 51.84,
+    "end": 52
+  },
+  {
+    "id": "w149",
+    "text": "wind",
+    "start": 52,
+    "end": 52.4
+  },
+  {
+    "id": "w150",
+    "text": "carries",
+    "start": 52.4,
+    "end": 52.96
+  },
+  {
+    "id": "w151",
+    "text": "it",
+    "start": 52.96,
+    "end": 53.12
+  },
+  {
+    "id": "w152",
+    "text": "west",
+    "start": 53.12,
+    "end": 53.6
+  },
+  {
+    "id": "w153",
+    "text": "over",
+    "start": 53.6,
+    "end": 53.84
+  },
+  {
+    "id": "w154",
+    "text": "the",
+    "start": 53.84,
+    "end": 53.92
+  },
+  {
+    "id": "w155",
+    "text": "land",
+    "start": 53.92,
+    "end": 54.16
+  },
+  {
+    "id": "w156",
+    "text": "and",
+    "start": 54.24,
+    "end": 54.4
+  },
+  {
+    "id": "w157",
+    "text": "drops",
+    "start": 54.4,
+    "end": 54.88
+  },
+  {
+    "id": "w158",
+    "text": "it",
+    "start": 54.88,
+    "end": 55.04
+  },
+  {
+    "id": "w159",
+    "text": "as",
+    "start": 55.04,
+    "end": 55.28
+  },
+  {
+    "id": "w160",
+    "text": "rain.",
+    "start": 55.28,
+    "end": 55.76
+  },
+  {
+    "id": "w161",
+    "text": "Then",
+    "start": 55.93,
+    "end": 56.17
+  },
+  {
+    "id": "w162",
+    "text": "the",
+    "start": 56.17,
+    "end": 56.33
+  },
+  {
+    "id": "w163",
+    "text": "forest",
+    "start": 56.33,
+    "end": 56.81
+  },
+  {
+    "id": "w164",
+    "text": "catches",
+    "start": 56.81,
+    "end": 57.29
+  },
+  {
+    "id": "w165",
+    "text": "that",
+    "start": 57.29,
+    "end": 57.45
+  },
+  {
+    "id": "w166",
+    "text": "rain",
+    "start": 57.45,
+    "end": 57.85
+  },
+  {
+    "id": "w167",
+    "text": "and",
+    "start": 57.85,
+    "end": 58.01
+  },
+  {
+    "id": "w168",
+    "text": "lifts",
+    "start": 58.01,
+    "end": 58.41
+  },
+  {
+    "id": "w169",
+    "text": "it",
+    "start": 58.41,
+    "end": 58.57
+  },
+  {
+    "id": "w170",
+    "text": "again.",
+    "start": 58.57,
+    "end": 59.29
+  },
+  {
+    "id": "w171",
+    "text": "The",
+    "start": 59.29,
+    "end": 59.53
+  },
+  {
+    "id": "w172",
+    "text": "same",
+    "start": 59.53,
+    "end": 59.85
+  },
+  {
+    "id": "w173",
+    "text": "water",
+    "start": 59.85,
+    "end": 60.33
+  },
+  {
+    "id": "w174",
+    "text": "falls",
+    "start": 60.33,
+    "end": 60.81
+  },
+  {
+    "id": "w175",
+    "text": "several",
+    "start": 60.81,
+    "end": 61.29
+  },
+  {
+    "id": "w176",
+    "text": "times",
+    "start": 61.29,
+    "end": 61.69
+  },
+  {
+    "id": "w177",
+    "text": "before",
+    "start": 61.69,
+    "end": 62.09
+  },
+  {
+    "id": "w178",
+    "text": "any",
+    "start": 62.09,
+    "end": 62.33
+  },
+  {
+    "id": "w179",
+    "text": "of",
+    "start": 62.33,
+    "end": 62.49
+  },
+  {
+    "id": "w180",
+    "text": "it",
+    "start": 62.49,
+    "end": 62.65
+  },
+  {
+    "id": "w181",
+    "text": "reaches",
+    "start": 62.65,
+    "end": 63.13
+  },
+  {
+    "id": "w182",
+    "text": "the",
+    "start": 63.13,
+    "end": 63.29
+  },
+  {
+    "id": "w183",
+    "text": "sea.",
+    "start": 63.29,
+    "end": 63.93
+  },
+  {
+    "id": "w184",
+    "text": "So",
+    "start": 63.93,
+    "end": 64.17
+  },
+  {
+    "id": "w185",
+    "text": "the",
+    "start": 64.17,
+    "end": 64.33
+  },
+  {
+    "id": "w186",
+    "text": "trees",
+    "start": 64.33,
+    "end": 64.81
+  },
+  {
+    "id": "w187",
+    "text": "do",
+    "start": 64.81,
+    "end": 64.97
+  },
+  {
+    "id": "w188",
+    "text": "not",
+    "start": 64.97,
+    "end": 65.21
+  },
+  {
+    "id": "w189",
+    "text": "only",
+    "start": 65.21,
+    "end": 65.45
+  },
+  {
+    "id": "w190",
+    "text": "grow",
+    "start": 65.45,
+    "end": 65.77
+  },
+  {
+    "id": "w191",
+    "text": "in",
+    "start": 65.77,
+    "end": 65.93
+  },
+  {
+    "id": "w192",
+    "text": "the",
+    "start": 65.93,
+    "end": 66.17
+  },
+  {
+    "id": "w193",
+    "text": "rain,",
+    "start": 66.17,
+    "end": 66.81
+  },
+  {
+    "id": "w194",
+    "text": "they",
+    "start": 66.81,
+    "end": 66.97
+  },
+  {
+    "id": "w195",
+    "text": "make",
+    "start": 67.13,
+    "end": 67.37
+  },
+  {
+    "id": "w196",
+    "text": "it,",
+    "start": 67.37,
+    "end": 67.85
+  },
+  {
+    "id": "w197",
+    "text": "cut",
+    "start": 67.85,
+    "end": 68.25
+  },
+  {
+    "id": "w198",
+    "text": "them",
+    "start": 68.25,
+    "end": 68.49
+  },
+  {
+    "id": "w199",
+    "text": "down,",
+    "start": 68.49,
+    "end": 68.97
+  },
+  {
+    "id": "w200",
+    "text": "and",
+    "start": 68.97,
+    "end": 69.21
+  },
+  {
+    "id": "w201",
+    "text": "the",
+    "start": 69.21,
+    "end": 69.37
+  },
+  {
+    "id": "w202",
+    "text": "river",
+    "start": 69.37,
+    "end": 69.69
+  },
+  {
+    "id": "w203",
+    "text": "in",
+    "start": 69.69,
+    "end": 69.85
+  },
+  {
+    "id": "w204",
+    "text": "the",
+    "start": 69.85,
+    "end": 69.93
+  },
+  {
+    "id": "w205",
+    "text": "sky",
+    "start": 69.93,
+    "end": 70.33
+  },
+  {
+    "id": "w206",
+    "text": "thins",
+    "start": 70.33,
+    "end": 70.97
+  },
+  {
+    "id": "w207",
+    "text": "with",
+    "start": 70.97,
+    "end": 71.21
+  },
+  {
+    "id": "w208",
+    "text": "them.",
+    "start": 71.21,
+    "end": 71.69
+  },
+  {
+    "id": "w209",
+    "text": "The",
+    "start": 71.69,
+    "end": 71.93
+  },
+  {
+    "id": "w210",
+    "text": "rain",
+    "start": 71.93,
+    "end": 72.33
+  },
+  {
+    "id": "w211",
+    "text": "that",
+    "start": 72.33,
+    "end": 72.49
+  },
+  {
+    "id": "w212",
+    "text": "fed",
+    "start": 72.49,
+    "end": 72.89
+  },
+  {
+    "id": "w213",
+    "text": "this",
+    "start": 72.89,
+    "end": 73.13
+  },
+  {
+    "id": "w214",
+    "text": "forest",
+    "start": 73.13,
+    "end": 73.61
+  },
+  {
+    "id": "w215",
+    "text": "stops",
+    "start": 73.61,
+    "end": 74.09
+  },
+  {
+    "id": "w216",
+    "text": "arriving,",
+    "start": 74.09,
+    "end": 74.81
+  },
+  {
+    "id": "w217",
+    "text": "and",
+    "start": 74.81,
+    "end": 75.05
+  },
+  {
+    "id": "w218",
+    "text": "the",
+    "start": 75.05,
+    "end": 75.21
+  },
+  {
+    "id": "w219",
+    "text": "forest",
+    "start": 75.21,
+    "end": 75.61
+  },
+  {
+    "id": "w220",
+    "text": "that",
+    "start": 75.61,
+    "end": 75.85
+  },
+  {
+    "id": "w221",
+    "text": "made",
+    "start": 75.85,
+    "end": 76.09
+  },
+  {
+    "id": "w222",
+    "text": "it",
+    "start": 76.09,
+    "end": 76.25
+  },
+  {
+    "id": "w223",
+    "text": "is",
+    "start": 76.25,
+    "end": 76.49
+  },
+  {
+    "id": "w224",
+    "text": "already",
+    "start": 76.49,
+    "end": 76.81
+  },
+  {
+    "id": "w225",
+    "text": "gone.",
+    "start": 76.81,
+    "end": 77.37
+  }
+]
