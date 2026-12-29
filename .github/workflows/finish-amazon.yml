@@ -1,0 +1,81 @@
+name: Finish Amazon Short (join shards + sound)
+
+# Joins the shard-*.mp4 artifacts of a render run, muxes the voice, finishes the loudness and publishes the film.
+# Use this when the shards are already rendered (e.g. the "finish" job of the render workflow failed after the shards were made).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'the render run whose shard-* artifacts to join'
+        required: true
+        default: '52518272659'
+
+concurrency:
+  group: finish-amazon
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Download the shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: artifacts
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Join the shards and finish the sound
+        run: |
+          set -e
+          mkdir -p out
+          find artifacts -type f | sort | head -40
+          : > list.txt
+          for i in 0 1 2 3 4 5 6 7; do
+            f=$(find artifacts -type f -name "shard-$i.mp4" | head -1)
+            [ -n "$f" ] && [ -s "$f" ] || { echo "missing shard-$i.mp4"; exit 1; }
+            echo "file '$PWD/$f'" >> list.txt
+          done
+          cat list.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i list.txt -an -c copy out/joined.mp4
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of default=nw=1 out/joined.mp4
+          ffmpeg -y -hide_banner -loglevel error -i out/joined.mp4 -i voice/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 63.17 out/amazon-raw.mp4
+          SOUND_ONLY=1 sh render.sh amazon.mp4
+
+      - name: QA the film
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 check/qa.py out/amazon.mp4 --expect 63.17 --json out/qa.json
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amazon-short-film
+          path: |
+            out/amazon.mp4
+            out/qa.json
+          if-no-files-found: warn
+
+      - name: Publish to release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: amazon-short
+          name: Amazon facts short (stickman)
+          files: out/amazon.mp4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
