@@ -13,7 +13,7 @@
     (() => {
       const D = RT.DURATION, $ = (s) => document.querySelector(s);
       // far 200 m: enough for a landscape seen from high up (ink and depth blur work in real distances)
-      const stage = SF.stage($("#short-stage"), { width: 1080, height: 1920, scale: 2, fov: 44, near: 0.1, far: 200 });
+      const stage = SF.stage($("#short-stage"), { width: 1080, height: 1920, scale: 1, fov: 44, near: 0.1, far: 200 });
       // RT.SETS (index.html) names the sets this short uses; each one is built once and added to the stage
       const sets = {};
       for (const name of RT.SETS) { sets[name] = RT.sets[name](stage); stage.addSet(sets[name]); }
