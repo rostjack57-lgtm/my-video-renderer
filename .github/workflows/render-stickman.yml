@@ -86,8 +86,8 @@ jobs:
           ls -la artifacts
           : > list.txt
           for i in 0 1 2 3 4 5 6 7; do
-            f="artifacts/shard-$i.mp4"
-            [ -s "$f" ] || { echo "missing $f"; exit 1; }
+            f=$(find artifacts -type f -name "shard-$i.mp4" | head -1)
+            [ -n "$f" ] && [ -s "$f" ] || { echo "missing shard-$i.mp4 (artifacts/ may nest the path)"; exit 1; }
             echo "file '$PWD/$f'" >> list.txt
           done
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i list.txt -an -c copy out/joined.mp4
