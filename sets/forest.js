@@ -122,7 +122,7 @@ RT.sets.forest = function (stage) {
   const river = new THREE.Mesh(wg, lam(wtex, { vertexColors: true }));
   river.rotation.x = -Math.PI / 2; river.position.set(0, -0.30, (RZ0 + RZ1) / 2); river.userData.ink = 0.2; river.castShadow = false; add(river, { cast: false });
   // the water drifts: a pure function of t (no state kept between frames)
-  if (stage && stage.onFrame) stage.onFrame.push((t) => { wtex.offset.set(0.012 * Math.sin(t * 0.33), -0.010 * t); });
+  if (stage && stage.onFrame) stage.onFrame.push((t) => { wtex.offset.set(0.018 * Math.sin(t * 0.50), -0.028 * t); });
 
   // ------------------------------------------------------------------ the far bank and the jungle wall behind the river
   const farG = new THREE.PlaneGeometry(180, 60, 30, 10);
@@ -210,7 +210,7 @@ RT.sets.forest = function (stage) {
   // hero trees round the bank (kept clear of the action ground and of the camera side, z > 18 behind)
   const TREES = [[-8.2, 6.2, 13.5, 901], [14.2, 9.6, 12.0, 902], [-16.8, 12.6, 11.6, 903], [18.6, 15.2, 12.6, 904],
     [-11.5, 21.0, 12.2, 905], [8.2, 21.6, 13.0, 906], [-22.0, 6.4, 10.6, 907]];
-  TREES.forEach(([x, z, h, s]) => heroTree(x, z, h, s));
+  const treeGroups = TREES.map(([x, z, h, s]) => heroTree(x, z, h, s));
 
   // the macaw's tree: a branch reaching out over the water, with one small twig
   const BR = { a: [-7.9, 3.2, 5.8], b: [-4.5, 3.12, 3.0] };
@@ -226,9 +226,10 @@ RT.sets.forest = function (stage) {
     for (let i = 1; i < HOLES.length; i++) if (Math.hypot(x - HOLES[i][0], z - HOLES[i][1]) < HOLES[i][2]) return true;
     return false;
   };
+  // the canopy stands over the bank only: a crown over the open river read as leaves floating with nothing under them
   const canopyParts = [];
   for (let i = 0; i < 78; i++) {
-    const x = -27 + R() * 54, z = -16 + R() * 33;
+    const x = -27 + R() * 54, z = 4.6 + R() * 15.5;
     if (gap(x, z)) continue;
     const s = 1.9 + R() * 1.5, y = 10.3 + R() * 3.0;
     canopyParts.push({ geo: new THREE.SphereGeometry(s, 12, 9), m: O.M4(x, y, z, 0, R() * 3, 0, 1, 0.62 + R() * 0.2, 1),
@@ -236,6 +237,30 @@ RT.sets.forest = function (stage) {
   }
   const canopyMesh = new THREE.Mesh(O.mergeColored(canopyParts), matLeaf);
   canopyMesh.castShadow = canopyMesh.receiveShadow = true; canopyMesh.userData.ink = 0.4; add(canopyMesh);
+
+  // ---- the air: canopy and trees sway in the wind, loose leaves swing down to the bank (a pure function of t)
+  const drift = [];
+  {
+    const leafG = new THREE.PlaneGeometry(0.22, 0.13);
+    const cols = [0x6f9a2e, 0x8aa93c, 0x4f7a26, 0x9a8a3a];
+    for (let i = 0; i < 24; i++) {
+      const m = new THREE.Mesh(leafG, new THREE.MeshLambertMaterial({ color: cols[i % 4], side: THREE.DoubleSide }));
+      m.userData.ink = 0.3; m.castShadow = false; m.receiveShadow = false;
+      m.userData.f = { x: -15 + R() * 30, y: 8.5 + R() * 4.5, z: 4.8 + R() * 11, ph: R() * 6.28, sp: 0.055 + R() * 0.05, amp: 0.45 + R() * 0.55, spin: 0.9 + R() * 1.4 };
+      root.add(m); drift.push(m);
+    }
+    if (stage && stage.onFrame) stage.onFrame.push((t) => {
+      canopyMesh.position.x = 0.16 * Math.sin(t * 0.8) + 0.07 * Math.sin(t * 1.9 + 1.3);
+      canopyMesh.position.z = 0.10 * Math.sin(t * 0.63 + 0.5);
+      canopyMesh.rotation.z = 0.010 * Math.sin(t * 0.71);
+      treeGroups.forEach((g, i) => { g.rotation.z = 0.0045 * Math.sin(t * 0.85 + i * 1.7); g.rotation.x = 0.0035 * Math.sin(t * 0.66 + i * 2.3); });
+      for (const m of drift) {
+        const f = m.userData.f, k = ((t * f.sp + f.ph / 6.2832) % 1 + 1) % 1;
+        m.position.set(f.x + Math.sin(t * 1.3 + f.ph) * f.amp, f.y * (1 - k), f.z + Math.cos(t * 1.05 + f.ph) * f.amp * 0.6);
+        m.rotation.set(Math.sin(t * f.spin + f.ph) * 0.9, t * f.spin * 0.7, Math.cos(t * f.spin * 0.8 + f.ph) * 0.7);
+      }
+    });
+  }
 
   // hanging lianas in the window edges and round the bank (all shadows off except the big strands)
   // (no free-hanging lianas over the bank: seen from the vista they read as poles; short strands stay inside the crowns)
